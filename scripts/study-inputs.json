@@ -1,0 +1,336 @@
+{
+  "sites": {
+    "B": {
+      "coordinates": [
+        [
+          100.60405512807532,
+          13.794434745375415
+        ],
+        [
+          100.60403389795694,
+          13.794291620964211
+        ],
+        [
+          100.60421695311527,
+          13.794265684852498
+        ],
+        [
+          100.60422624133392,
+          13.79432830177117
+        ],
+        [
+          100.60427200512636,
+          13.794321817719611
+        ],
+        [
+          100.60428394714666,
+          13.794402325180858
+        ]
+      ],
+      "frontEdge": 0,
+      "centroid": [
+        100.60415071846624,
+        13.794352076568481
+      ],
+      "zoneClearance": 98.79,
+      "oldFootprintOverlap": 82.64,
+      "roadObjectId": 37973,
+      "storeys": {
+        "2": 130,
+        "None": 203,
+        "1": 72,
+        "4": 11,
+        "3": 15
+      },
+      "residentialCount": 193,
+      "inventoryCount": 431
+    },
+    "A": {
+      "coordinates": [
+        [
+          100.60339486747115,
+          13.794299762642716
+        ],
+        [
+          100.60324854442604,
+          13.794321312522358
+        ],
+        [
+          100.60322098235038,
+          13.794142554948223
+        ],
+        [
+          100.6032849986411,
+          13.794133126898485
+        ],
+        [
+          100.60327810811961,
+          13.794088437506424
+        ],
+        [
+          100.60336041475404,
+          13.794076315708422
+        ]
+      ],
+      "frontEdge": 0,
+      "centroid": [
+        100.60330974729855,
+        13.794206803505027
+      ],
+      "zoneClearance": 123.99,
+      "oldFootprintOverlap": 0,
+      "roadObjectId": 36735,
+      "storeys": {
+        "3": 7,
+        "None": 186,
+        "2": 133,
+        "1": 70,
+        "4": 3,
+        "7": 1
+      },
+      "residentialCount": 190,
+      "inventoryCount": 400
+    }
+  },
+  "places": [
+    {
+      "key": "school_private",
+      "name": "Thep Sena Nuson School",
+      "source": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/GI_Platform/BMAGI_Thematic/MapServer/88/query?objectIds=544&outFields=*&returnGeometry=false&f=pjson",
+      "coordinates": [
+        100.60452053799794,
+        13.795868720333942
+      ],
+      "distances": {
+        "A": {
+          "center": 225.7,
+          "edge": 212.0
+        },
+        "B": {
+          "center": 172.5,
+          "edge": 164.2
+        }
+      }
+    },
+    {
+      "key": "school_state",
+      "name": "Nawaminthrachinuthit Bodindecha School",
+      "source": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/GI_Platform/BMAGI_Thematic/MapServer/86/query?objectIds=64&outFields=*&returnGeometry=false&f=pjson",
+      "coordinates": [
+        100.6059505108325,
+        13.791806971848642
+      ],
+      "distances": {
+        "A": {
+          "center": 389.9,
+          "edge": 376.1
+        },
+        "B": {
+          "center": 342.3,
+          "edge": 330.3
+        }
+      }
+    },
+    {
+      "key": "registered_market",
+      "name": "Chok Chai 4 Market",
+      "source": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/GI_Platform/BMAGI_Thematic/MapServer/82/query?objectIds=30&outFields=*&returnGeometry=false&f=pjson",
+      "coordinates": [
+        100.59608646098194,
+        13.795036700986499
+      ],
+      "distances": {
+        "A": {
+          "center": 786.4,
+          "edge": 777.7
+        },
+        "B": {
+          "center": 875.2,
+          "edge": 863.3
+        }
+      }
+    },
+    {
+      "key": "park",
+      "name": "Lat Phrao 71 Pond Park",
+      "source": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/GI_Platform/BMAGI_Thematic/MapServer/101/query?objectIds=664&outFields=*&returnGeometry=false&f=pjson",
+      "coordinates": [
+        100.61185556878064,
+        13.794683693773031
+      ],
+      "distances": {
+        "A": {
+          "center": 925.5,
+          "edge": 915.8
+        },
+        "B": {
+          "center": 833.9,
+          "edge": 819.3
+        }
+      }
+    },
+    {
+      "key": "hospital",
+      "name": "Paolo Memorial Hospital",
+      "source": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/GI_Platform/BMAGI_Thematic/MapServer/95/query?objectIds=7&outFields=*&returnGeometry=false&f=pjson",
+      "coordinates": [
+        100.59613298716042,
+        13.80154094896458
+      ],
+      "distances": {
+        "A": {
+          "center": 1122.7,
+          "edge": 1109.0
+        },
+        "B": {
+          "center": 1176.5,
+          "edge": 1162.7
+        }
+      }
+    },
+    {
+      "key": "flood_inventory_segment",
+      "name": "Soi Lat Phrao 64, flood inventory feature",
+      "source": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/GI_Platform/BMAGI_Thematic/MapServer/68/query?objectIds=64&outFields=*&returnGeometry=false&f=pjson",
+      "coordinates": [
+        100.6022451070415,
+        13.794642479826573
+      ],
+      "distances": {
+        "A": {
+          "center": 124.6,
+          "edge": 114.2
+        },
+        "B": {
+          "center": 208.5,
+          "edge": 197.0
+        }
+      }
+    },
+    {
+      "key": "permanent_pond_bank",
+      "name": "Unnamed permanent pond edge",
+      "source": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/GI_Platform/BMAGI_Basemap_2564/MapServer/10/query?objectIds=13609&outFields=*&returnGeometry=false&f=pjson",
+      "coordinates": [
+        100.6044219670535,
+        13.794681292207608
+      ],
+      "distances": {
+        "A": {
+          "center": 131.2,
+          "edge": 118.8
+        },
+        "B": {
+          "center": 46.8,
+          "edge": 34.3
+        }
+      }
+    },
+    {
+      "key": "workshop",
+      "name": "Vehicle body and paint shop",
+      "source": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/GI_Platform/BMAGI_Basemap/MapServer/0/query?objectIds=11703&outFields=*&returnGeometry=false&f=pjson",
+      "coordinates": [
+        100.60323629075599,
+        13.795263290209705
+      ],
+      "distances": {
+        "A": {
+          "center": 117.2,
+          "edge": 104.2
+        },
+        "B": {
+          "center": 141.2,
+          "edge": 127.4
+        }
+      }
+    },
+    {
+      "key": "school_bma",
+      "name": "Wat Samakkhi Tham School",
+      "source": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/GI_Platform/BMAGI_Thematic/MapServer/87/query?objectIds=1842&outFields=*&returnGeometry=false&f=pjson",
+      "coordinates": [
+        100.59994960173597,
+        13.784189228027454
+      ],
+      "distances": {
+        "A": {
+          "center": 1166.3,
+          "edge": 1152.8
+        }
+      }
+    },
+    {
+      "key": "YL03",
+      "name": "Chok Chai 4 YL03",
+      "source": "https://www.openstreetmap.org/node/10867419331",
+      "coordinates": [
+        100.5944302,
+        13.7944253
+      ],
+      "distances": {
+        "A": {
+          "center": 960.4,
+          "edge": 951.0
+        },
+        "B": {
+          "center": 1051.1,
+          "edge": 1038.5
+        }
+      }
+    },
+    {
+      "key": "YL04",
+      "name": "Lat Phrao 71 YL04",
+      "source": "https://www.openstreetmap.org/node/10867419332",
+      "coordinates": [
+        100.6075731,
+        13.787092099999999
+      ],
+      "distances": {
+        "A": {
+          "center": 912.2,
+          "edge": 897.0
+        },
+        "B": {
+          "center": 884.4,
+          "edge": 872.7
+        }
+      }
+    },
+    {
+      "key": "named_canal_bank",
+      "name": "Khlong Song Krathiam",
+      "source": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/GI_Platform/BMAGI_Basemap_2564/MapServer/10/query?objectIds=4108&outFields=*&returnGeometry=false&f=pjson",
+      "coordinates": [
+        100.60417411094026,
+        13.800237204592246
+      ],
+      "distances": {
+        "A": {
+          "center": 661.6,
+          "edge": 648.0
+        },
+        "B": {
+          "center": 651.1,
+          "edge": 641.9
+        }
+      }
+    },
+    {
+      "key": "school_bma",
+      "name": "Khlong Song Krathiam School",
+      "source": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/GI_Platform/BMAGI_Thematic/MapServer/87/query?objectIds=2069&outFields=NAME&returnGeometry=false&f=json",
+      "coordinates": [
+        100.6128104845568,
+        13.800319653359402
+      ],
+      "distances": {
+        "B": {
+          "center": 1145.7,
+          "edge": 1130.7
+        }
+      }
+    }
+  ]
+}

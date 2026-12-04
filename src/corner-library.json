@@ -1,0 +1,163 @@
+{
+  "sites": [
+    {
+      "id": "CORNER-71",
+      "name": "Lat Phrao 71 mapped junction",
+      "roadName": "Lat Phrao 71",
+      "secondRoad": {
+        "edge": 1,
+        "width": 4.9,
+        "status": "assumed",
+        "name": "Unnamed eastern lane"
+      },
+      "plot": [
+        [
+          530.24562,
+          -46.36426
+        ],
+        [
+          535.36181,
+          -14.7759
+        ],
+        [
+          570.89872,
+          -20.53162
+        ],
+        [
+          569.45979,
+          -29.41585
+        ],
+        [
+          566.49838,
+          -28.9362
+        ],
+        [
+          562.82111,
+          -51.64034
+        ]
+      ],
+      "holes": [],
+      "frontEdge": 0,
+      "roadWidth": 21.3,
+      "roadStatus": "assumed",
+      "titleSurveyed": false,
+      "roadEdgesSurveyed": false,
+      "centerLonLat": [
+        100.60923131484067,
+        13.794020610070893
+      ],
+      "refVerifiedZone": true,
+      "zoneClearance": 98.72,
+      "zoneCheckedDate": "2026-12-02",
+      "sourceUrl": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMA_Property/BMA_Property2566/MapServer/7/query?objectIds=7598&outFields=OBJECTID,PBW_TYPE,PBW_NAME&outSR=32647&returnGeometry=true&f=pjson",
+      "retainedBuildings": [
+        {
+          "id": "3779899a-3fc0-47d5-9c70-17e8b2fefdab",
+          "name": "Mapped building (retention scenario)",
+          "ring": [
+            [
+              552.49,
+              -47.73
+            ],
+            [
+              554.15,
+              -36.36
+            ],
+            [
+              563.03,
+              -37.67
+            ],
+            [
+              561.36,
+              -49.03
+            ]
+          ],
+          "holes": [],
+          "height": null,
+          "gfa": null,
+          "source": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/5/query?objectIds=1591690&outFields=OBJECTID,BL_HEIGHT,BL_NSTOREY,UPDATE_DATA&outSR=32647&returnGeometry=true&f=pjson",
+          "heightBasis": "Unknown on retained outline. Nearby BMA record 1591690 reports 5.55 m and one storey. Its polygon overlaps the Overture footprint at 71% IoU. Verify identity and roof datum.",
+          "retentionStatus": "assumed",
+          "footprintSource": "Overture / Google Open Buildings, release 2026-11-18.0",
+          "cityCandidate": {
+            "id": 1591690,
+            "nativeHeight": 5.54807997,
+            "storeys": 1,
+            "attributeYear": 2021,
+            "iou": 0.7107,
+            "frontage": null,
+            "depth": null
+          }
+        }
+      ],
+      "retainedGfaConfirmed": false,
+      "existingFootprint": 489.99,
+      "priorFootprint": 489.99,
+      "frontageLength": 32,
+      "sourceKind": "Scenario",
+      "kind": "scenario",
+      "surveyStatus": "Assumed title boundary",
+      "description": "Two branches of a mapped public right of way meet at this junction. The six-sided 1,083 m² study boundary is hypothetical. Road-width scenarios use cross-sections through the municipal copy of the cadastral sheet. Both street edges are set slightly inside the mapped corners. One of five mapped footprints is selected for a retention study. Ownership, retention consent, floor area, heights and current legal frontages need verification.",
+      "roadEvidence": {
+        "source": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMA_Property/BMA_Property2566/MapServer/7/query?objectIds=7598&outFields=OBJECTID,PBW_TYPE,PBW_NAME&outSR=32647&returnGeometry=true&f=pjson",
+        "physicalRoads": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/7/query?objectIds=16768,49260,49269&outFields=OBJECTID,ROAD_NAME_T,RC_RWIDTH,UPDATE_DATA&outSR=32647&returnGeometry=true&f=pjson",
+        "primaryCrossSections": [
+          {
+            "width": 60.26,
+            "gap": 2.78
+          },
+          {
+            "width": 21.32,
+            "gap": 2.78
+          },
+          {
+            "width": 21.5,
+            "gap": 2.79
+          }
+        ],
+        "secondaryCrossSections": [
+          {
+            "width": 4.98,
+            "gap": 3.29
+          },
+          {
+            "width": 4.94,
+            "gap": 3.29
+          },
+          {
+            "width": 4.9,
+            "gap": 3.3
+          }
+        ],
+        "sampleFractions": [
+          0.2,
+          0.5,
+          0.8
+        ],
+        "reason": "Widths are rounded midpoint observations at modelled frontages. Primary 20% cross-section passes into the opposite branch. Both modelled frontages are inside the mapped near road boundaries; source does not certify the legal lines on the chosen plot."
+      },
+      "retainedEvidence": {
+        "source": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/5/query?objectIds=1591690&outFields=OBJECTID,BL_HEIGHT,BL_NSTOREY,UPDATE_DATA&outSR=32647&returnGeometry=true&f=pjson",
+        "otherRoofs": [
+          {
+            "id": "460d3825-f53a-4d22-8ab1-36d5315ca16d",
+            "overlapM2": 52.39
+          },
+          {
+            "id": "b0ea2d25-0f37-4c70-a341-b2e3061ef468",
+            "overlapM2": 274.53
+          },
+          {
+            "id": "0b7ad9f2-8b01-4d31-91ba-137dabf69d87",
+            "overlapM2": 43.12
+          },
+          {
+            "id": "d37fb233-1aef-4c47-89a0-2ebb703d4f10",
+            "overlapM2": 16.91
+          }
+        ],
+        "qualification": "Other intersecting footprints require retention or removal decisions before any redevelopment. Current permits, title, openings and floor schedules are unknown."
+      }
+    }
+  ]
+}

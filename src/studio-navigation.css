@@ -1,0 +1,78 @@
+/* One header for the modeller and all of its reading views. */
+.ps-header, .ps-header * { box-sizing: border-box; }
+.ps-header {
+  display: block; position: relative; z-index: 5; width: 100%; margin: 0; padding: 0;
+  color: #203c34; background: #fff; border-bottom: 1px solid #cdd6cf;
+  font: 500 14px/1.4 system-ui, -apple-system, sans-serif; text-align: left;
+}
+.ps-header .ps-header-inner {
+  display: grid; grid-template-columns: auto minmax(0,1fr) auto;
+  align-items: center; gap: clamp(20px,3vw,48px); width: 100%; max-width: 1600px;
+  min-height: 60px; padding: 0 clamp(16px,2.4vw,36px); margin: 0 auto;
+}
+.ps-header .ps-brand, .ps-header .ps-sections, .ps-header .ps-tools {
+  display: flex; align-items: center; gap: 0; margin: 0; padding: 0; min-height: 0;
+  background: transparent; border: 0; border-radius: 0; box-shadow: none; flex-wrap: nowrap;
+}
+.ps-header a, .ps-header button {
+  color: #435a50; font: inherit; letter-spacing: normal; text-transform: none;
+  text-decoration: none; border: 0; background: transparent; border-radius: 0;
+  box-shadow: none; cursor: pointer; box-sizing: border-box;
+}
+.ps-header .ps-brand {
+  gap: 8px; color: #173d33; width: max-content; font-size: 20px;
+  font-weight: 650; letter-spacing: -.045em; white-space: nowrap;
+}
+.ps-header .ps-brand svg { display: block; width: 30px; height: 30px; flex: none; }
+.ps-header .ps-export svg { display: block; width: 16px; height: 16px; flex: none; }
+.ps-header .ps-sections { align-self: stretch; gap: clamp(12px,1.7vw,28px); }
+.ps-header .ps-sections a, .ps-header .ps-tools .ps-tool {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  width: auto; margin: 0; padding: 0; min-height: 40px; font: inherit;
+  line-height: 1.25; color: #455b52; white-space: nowrap;
+}
+.ps-header .ps-sections a {
+  align-self: stretch; border-bottom: 2px solid transparent; padding-top: 2px;
+}
+.ps-header .ps-sections a[aria-current="page"] {
+  color: #174c3c; border-bottom-color: #256b50; box-shadow: none; font-weight: inherit;
+}
+.ps-header .ps-tools { gap: clamp(12px,1.6vw,24px); }
+.ps-header .ps-tools .ps-export {
+  color: #fff; background: #234e40; border: 1px solid #234e40;
+  border-radius: 5px; padding: 0 12px; min-height: 36px;
+}
+.ps-header .ps-tools [aria-current="page"], .ps-header .ps-tools [aria-expanded="true"] {
+  text-decoration: underline; text-underline-offset: 4px;
+}
+.ps-header a:hover, .ps-header button:hover { color: #144e38; text-decoration: underline; text-underline-offset: 4px; }
+.ps-header .ps-tools .ps-export:hover { background: #163f32; color: white; text-decoration: none; }
+.ps-header :is(a,button):focus-visible { outline: 2px solid #256b50; outline-offset: 2px; }
+@media (max-width: 880px) {
+  .ps-header .ps-header-inner {
+    grid-template-columns: minmax(0,1fr) auto; gap: 0 12px; min-height: 0; padding: 0 16px;
+  }
+  .ps-header .ps-brand { grid-column: 1; grid-row: 1; font-size: 18px; min-height: 48px; }
+  .ps-header .ps-brand svg { width: 26px; height: 26px; }
+  .ps-header .ps-tools { grid-column: 2; grid-row: 1; gap: 12px; }
+  .ps-header .ps-sections { grid-column: 1 / -1; grid-row: 2; gap: 20px; }
+  .ps-header .ps-sections a { min-height: 41px; }
+}
+@media (max-width: 500px) {
+  .ps-header { font-size: 12px; }
+  .ps-header .ps-header-inner { padding: 0 12px; gap: 0 8px; }
+  .ps-header .ps-brand { gap: 5px; font-size: 17px; }
+  .ps-header .ps-tools { gap: 10px; }
+  .ps-header .ps-tools .ps-export { padding: 0 8px; gap: 4px; min-height: 32px; }
+  .ps-header .ps-sections { justify-content: space-between; gap: 6px; }
+}
+@media (max-width: 374px) {
+  .ps-header .ps-header-inner { padding: 0 9px; }
+  .ps-header .ps-brand { font-size: 15px; gap: 4px; }
+  .ps-header .ps-brand svg { width: 19px; height: 19px; }
+  .ps-header .ps-sections { display: grid; grid-template-columns: .87fr 1fr 1.25fr; gap: 4px; }
+  .ps-header .ps-sections a { min-width: 0; min-height: 43px; text-align: center; white-space: normal; text-wrap: balance; }
+  .ps-header .ps-tools { gap: 8px; }
+  .ps-header .ps-export svg { display: none; }
+}
+@media print { .ps-header { display: none !important; } }

@@ -1,0 +1,24 @@
+Neighborhood reference data for Y.4-28
+Prepared 3 December 2026 using Overture Maps Foundation release 2026-11-18.0.
+https://docs.overturemaps.org/attribution/
+https://docs.overturemaps.org/guides/places/
+
+The Places subset contains 679 records from Meta, Microsoft and Uberall under
+CDLA Permissive 2.0 and 39 records from AllThePlaces under CC0 1.0. Both licence
+texts accompany this notice, and each point retains its upstream provider,
+source date, licence and Overture feature identifier. Processing selects a local
+extent, filters listing confidence and status, groups activity categories and
+transforms WGS84 coordinates to the scene's UTM local metres. It also flags
+possible duplicate nearby listings and computes plot-to-point distances.
+
+The independent building-use lookup references eight Overture building IDs.
+© OpenStreetMap contributors, Overture Maps Foundation and contributors.
+The app's derived footprint database is available under ODbL 1.0.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+
+Bangkok CPUD building-height and use summaries are attributed separately.
+The source supplies the meaning of its inventory codes, the mapped outline and
+recorded attributes. Raw municipal building polygons are requested live.
+https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/5
+https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Bsemap1000Use_2568/MapServer/5

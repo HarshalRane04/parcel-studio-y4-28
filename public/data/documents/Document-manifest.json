@@ -1,0 +1,49 @@
+{
+  "checked": "2026-12-03",
+  "sourceDocuments": [
+    {
+      "file": "Bangkok-plan-2556.pdf",
+      "source": "https://download.asa.or.th/03media/04law/cpa/mr56-bma-full.pdf",
+      "sha256": "90210c6508848f4d9d5716e7da7e3a6be976824092e63918a1954308d0b74fcb",
+      "bytes": 15667653,
+      "pages": 287
+    },
+    {
+      "file": "Bangkok-building-ordinance-2544.pdf",
+      "source": "https://download.asa.or.th/03media/04law/cba/bb/bb44-03.pdf",
+      "sha256": "00c093149488d5c36e9c772a3d22342d20f7caa2af9aa4a44505c4007cb46df5",
+      "bytes": 318295,
+      "pages": 34
+    },
+    {
+      "file": "Ministerial-Regulation-55.pdf",
+      "source": "https://download.asa.or.th/03media/04law/cba/mr/mr43-55-upd68.pdf",
+      "sha256": "0ad89f2d5527339bd911ef67d16a68c88270ccec3f5810ff9cea524c467f8ddb",
+      "bytes": 182925,
+      "pages": 12
+    },
+    {
+      "file": "Ministerial-Regulation-33-film-reference.pdf",
+      "source": "https://download.asa.or.th/03media/04law/cba/mr/mr35-33-upd69.pdf",
+      "sha256": "2eba308ef7a92b745eb2c753ccdfb2ed32b2083f27da027786454cb103c7d47b",
+      "bytes": 192696,
+      "pages": 14
+    },
+    {
+      "file": "Ministerial-Regulation-39.pdf",
+      "source": "https://download.asa.or.th/03media/04law/cba/mr/mr37-39-upd63.pdf",
+      "sha256": "d151bfad82c6a45c4f523335f91ce4455dc487645bd5756221eea33c6f2b1677",
+      "bytes": 148430,
+      "pages": 11
+    }
+  ],
+  "guide": {
+    "source": "https://webportal.bangkok.go.th/public/user_files_editor/354/OIT/9.pdf",
+    "offlineCopy": false,
+    "reason": "Origin returned a browser challenge. Guide indexed by title and contents."
+  },
+  "referencePlan": {
+    "file": "Corner-reference-plan.pdf",
+    "origin": "Original measured scenario diagram. Overture-derived roof outlines under ODbL 1.0. Print at actual size on landscape A4 for 1:400."
+  }
+}

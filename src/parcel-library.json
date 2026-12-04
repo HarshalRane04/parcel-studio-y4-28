@@ -1,0 +1,1948 @@
+{
+  "version": 1,
+  "checkedOn": "2026-12-02",
+  "srid": 32647,
+  "sites": [
+    {
+      "id": "STATE-505",
+      "name": "Lat Phrao 65/1 · กท3125",
+      "titleSurveyed": false,
+      "roadEdgesSurveyed": false,
+      "roadName": "Lat Phrao Road",
+      "roadStatus": "unknown",
+      "roadWidth": 31.56,
+      "observedRoadWidth": 31.56,
+      "frontEdge": 4,
+      "secondRoad": {
+        "edge": 0,
+        "width": 4.0,
+        "name": "Soi Lat Phrao 65/1",
+        "status": "unknown",
+        "source": "BMA mapped road surface 38590",
+        "widthSamplesM": [
+          4.0,
+          4.0,
+          4.0
+        ]
+      },
+      "roadWidthRange": null,
+      "refVerifiedZone": true,
+      "zoneCheckedDate": "2026-12-02",
+      "zoneClearance": 14.43,
+      "centerLonLat": [
+        100.60332197,
+        13.78995113
+      ],
+      "zoneStatus": "Complete archived outline lies within BMA zoning feature 565.",
+      "metrics": {
+        "areaM2": 4686.53,
+        "perimeterM": 342.94,
+        "edgeLengthsM": [
+          143.97,
+          41.46,
+          9.69,
+          71.81,
+          76.01
+        ]
+      },
+      "existingFootprint": null,
+      "priorFootprint": null,
+      "retainedStatus": "unverified",
+      "retainedBuildings": [],
+      "footprintIntersectionCount": 6,
+      "fullyInsideFootprintCount": 4,
+      "widthSamplesM": [
+        31.48,
+        31.56,
+        31.26
+      ],
+      "evidence": {
+        "roadStatus": "Quarter, midpoint and three-quarter widths across the archived public-way polygon are 31.48, 31.56, 31.26 m. The midpoint initializes the scenario. The certified right-of-way is unresolved.",
+        "buildingStatus": "6 bundled mapped footprints intersect by at least 1 m²; 4 lie fully inside. An owner instruction and current measured building survey are required to classify retention. The 2568 city building archive also places asset 1639251 entirely within the parcel. Its mapped footprint is 1,807.89 m², oriented extents 65.70 × 31.11 m and recorded height 24.78 m. The row records data year 2564 (2021). Gross floor area and current retention intent remain unknown.",
+        "notes": [
+          "State-property registration does not establish an applicant’s lease, land-use rights, permission to build or authority to remove an existing use.",
+          "The archive supplies projected map vertices. Signed title survey, control monuments, positional tolerance and current site inspection remain outstanding.",
+          "Adjacent map segments 5 and 1 meet at the western corner. Their midpoints lie about 0.4 m and 1.4 m from the respective BMA mapped road-edge lines.",
+          "Public-way records 7341 and 12826 describe identical Lat Phrao geometry. Soi 65/1 has a 4.00 m mapped surface across all three transects. Its legal public-road status, exact opposite line and continuous legal width remain open.",
+          "OSM parking area 544451439 occupies part of this archive parcel. A small BMA asset outline (1835) crosses it by about 1.05 m². Neither observation establishes retained gross floor area."
+        ],
+        "sources": [
+          {
+            "label": "BMA state-land archive กท3125 / 505",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMA_Property/BMA_Property2566/MapServer/5/query?objectIds=505&outFields=OBJECTID%2CGROUP_REG%2CLAND_AREA1%2CLAND_AREA2%2CLAND_AREA3&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA road geometry 7341",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMA_Property/BMA_Property2566/MapServer/7/query?objectIds=7341&outFields=OBJECTID&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA street centreline 24416",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/7/query?objectIds=24416&outFields=OBJECTID%2CROAD_NAME_T&outSR=32647&returnGeometry=false&f=json"
+          },
+          {
+            "label": "BMA mapped road edge 55952",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/8/query?objectIds=55952&outFields=OBJECTID&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA zoning polygon 565",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/GI_Platform/BMAGI_Planing/MapServer/1/query?objectIds=565&outFields=OBJECTID%2CLUP_SUBZON&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA 2568 building archive 1639251",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/5/query?objectIds=1639251&outFields=OBJECTID%2CBL_HEIGHT%2CBL_FRONTAGE%2CBL_DEPTH%2CBL_NSTOREY%2CUPDATE_DATA%2CBL_AREA%2CBL_AREA_FLAG&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA road geometry 38590",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/9/query?objectIds=38590&outFields=OBJECTID&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "Soi 65/1 BMA centreline 46278",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/7/query?objectIds=46278&outFields=OBJECTID%2CROAD_NAME_T&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "Soi 65/1 BMA road edge 52384",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/8/query?objectIds=52384&outFields=OBJECTID&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "Duplicate Lat Phrao public-way archive 12826",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMA_Property/BMA_Property2566/MapServer/7/query?objectIds=12826&outFields=OBJECTID%2CPBW_NAME&outSR=32647&returnGeometry=true&f=json"
+          }
+        ],
+        "register": {
+          "authority": "BMA / State Property",
+          "registerNumber": "กท3125",
+          "recordId": 505,
+          "rai": 3.0,
+          "ngan": 0.0,
+          "squareWa": 2.0
+        },
+        "areaStatus": "Register 4,808.00 m²; mapped 4,686.53 m². Survey reconciliation required."
+      },
+      "plot": null,
+      "boundaryClass": "municipal-parcel",
+      "geometrySource": {
+        "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMA_Property/BMA_Property2566/MapServer/5/query?objectIds=505&outFields=OBJECTID%2CGROUP_REG%2CLAND_AREA1%2CLAND_AREA2%2CLAND_AREA3&outSR=32647&returnGeometry=true&f=json",
+        "objectId": 505,
+        "format": "esri-json",
+        "registerNumber": "กท3125",
+        "epsg": 32647,
+        "ringCount": 1,
+        "coordinatesSha256": "49d8412c10cf1f2d79c9be35b3ba4824cb9e3221770d91bf5f789d9208bbd745",
+        "bounds": [
+          673232.586,
+          1525049.898,
+          673380.215,
+          1525097.16
+        ],
+        "edgeCount": 5
+      },
+      "dimensionBasis": "BMA 2566 state-property map; projected grid metres",
+      "declaredAreaM2": 4808.0,
+      "currentUse": "State-property archive; specific tenure, occupier and redevelopment authority require separate evidence.",
+      "archiveBuildingCandidate": {
+        "objectId": 1639251,
+        "areaM2": 1807.89,
+        "orientedDimensionsM": [
+          65.7,
+          31.11
+        ],
+        "heightM": 24.78,
+        "storeys": null,
+        "gfaM2": null,
+        "retention": "unverified"
+      }
+    },
+    {
+      "id": "STATE-342",
+      "name": "State land · กท2313",
+      "titleSurveyed": false,
+      "roadEdgesSurveyed": false,
+      "roadName": "Lat Phrao 69 side lane",
+      "roadStatus": "unknown",
+      "roadWidth": 4.16,
+      "observedRoadWidth": 4.16,
+      "frontEdge": 20,
+      "secondRoad": null,
+      "roadWidthRange": null,
+      "refVerifiedZone": true,
+      "zoneCheckedDate": "2026-12-02",
+      "zoneClearance": 215.9,
+      "centerLonLat": [
+        100.60609316,
+        13.79140248
+      ],
+      "zoneStatus": "Complete archived outline lies within BMA zoning feature 565.",
+      "metrics": {
+        "areaM2": 24967.63,
+        "perimeterM": 824.82,
+        "edgeLengthsM": [
+          21.19,
+          22.24,
+          14.18,
+          14.53,
+          15.12,
+          14.45,
+          2.5,
+          12.12,
+          14.54,
+          8.49,
+          8.14,
+          21.69,
+          27.43,
+          72.96,
+          56.84,
+          4.9,
+          56.76,
+          43.97,
+          20.81,
+          36.13,
+          19.13,
+          37.01,
+          32.24,
+          15.76,
+          32.35,
+          31.66,
+          15.58,
+          15.41,
+          14.75,
+          20.27,
+          9.95,
+          6.19,
+          5.96,
+          6.05,
+          6.11,
+          5.42,
+          6.44,
+          6.95,
+          6.4,
+          5.6,
+          5.91,
+          9.7,
+          20.97
+        ]
+      },
+      "existingFootprint": null,
+      "priorFootprint": null,
+      "retainedStatus": "unverified",
+      "retainedBuildings": [],
+      "footprintIntersectionCount": 24,
+      "fullyInsideFootprintCount": 13,
+      "widthSamplesM": [
+        4.0,
+        4.16,
+        4.35
+      ],
+      "evidence": {
+        "roadStatus": "Quarter, midpoint and three-quarter widths across the mapped road surface are 4.00, 4.16, 4.35 m. The midpoint initializes the scenario. The certified right-of-way is unresolved.",
+        "buildingStatus": "24 bundled mapped footprints intersect by at least 1 m²; 13 lie fully inside. An owner instruction and current measured building survey are required to classify retention.",
+        "notes": [
+          "State-property registration does not establish an applicant’s lease, land-use rights, permission to build or authority to remove an existing use.",
+          "The archive supplies projected map vertices. Signed title survey, control monuments, positional tolerance and current site inspection remain outstanding.",
+          "Public-way records 7371 and 7596 approach different parts of the outline. The near-contact patches are about 110 m apart.",
+          "About 23,876 m² overlaps the independently mapped Nawaminthrachinuthit Bodindecha School grounds. The operator lists a nine-storey teaching building and sports facilities on campus. The records do not identify which footprint is the nine-storey building. Confirm ongoing use and authority for any study."
+        ],
+        "sources": [
+          {
+            "label": "BMA state-land archive กท2313 / 342",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMA_Property/BMA_Property2566/MapServer/5/query?objectIds=342&outFields=OBJECTID%2CGROUP_REG%2CLAND_AREA1%2CLAND_AREA2%2CLAND_AREA3&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA road geometry 38606",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/9/query?objectIds=38606&outFields=OBJECTID&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA street centreline 36268",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/7/query?objectIds=36268&outFields=OBJECTID%2CROAD_NAME_T&outSR=32647&returnGeometry=false&f=json"
+          },
+          {
+            "label": "BMA mapped road edge 53831",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/8/query?objectIds=53831&outFields=OBJECTID&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA zoning polygon 565",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/GI_Platform/BMAGI_Planing/MapServer/1/query?objectIds=565&outFields=OBJECTID%2CLUP_SUBZON&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "School operator: existing campus buildings",
+            "url": "https://www.bodin3.ac.th/building"
+          },
+          {
+            "label": "BMA public-way archives 7371 and 7596",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMA_Property/BMA_Property2566/MapServer/7/query?objectIds=7371%2C7596&outFields=OBJECTID%2CPBW_NAME&outSR=32647&returnGeometry=true&f=json"
+          }
+        ],
+        "register": {
+          "authority": "BMA / State Property",
+          "registerNumber": "กท2313",
+          "recordId": 342,
+          "rai": 15.0,
+          "ngan": 2.0,
+          "squareWa": 23.3
+        },
+        "areaStatus": "Register 24,893.20 m²; mapped 24,967.63 m². Survey reconciliation required."
+      },
+      "plot": null,
+      "boundaryClass": "municipal-parcel",
+      "geometrySource": {
+        "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMA_Property/BMA_Property2566/MapServer/5/query?objectIds=342&outFields=OBJECTID%2CGROUP_REG%2CLAND_AREA1%2CLAND_AREA2%2CLAND_AREA3&outSR=32647&returnGeometry=true&f=json",
+        "objectId": 342,
+        "format": "esri-json",
+        "registerNumber": "กท2313",
+        "epsg": 32647,
+        "ringCount": 1,
+        "coordinatesSha256": "4449aedfd1a28eb98d3cefd864151779bf8addf45de1be5b8c152af6a24923cf",
+        "bounds": [
+          673549.152,
+          1525130.269,
+          673719.114,
+          1525386.796
+        ],
+        "edgeCount": 43
+      },
+      "dimensionBasis": "BMA 2566 state-property map; projected grid metres",
+      "declaredAreaM2": 24893.2,
+      "currentUse": "State-property archive; specific tenure, occupier and redevelopment authority require separate evidence."
+    },
+    {
+      "id": "OSM-544451439",
+      "name": "Lat Phrao parking area",
+      "titleSurveyed": false,
+      "roadEdgesSurveyed": false,
+      "roadName": "Lat Phrao Road",
+      "roadStatus": "unknown",
+      "roadWidth": 31.54,
+      "observedRoadWidth": 31.54,
+      "frontEdge": 0,
+      "secondRoad": null,
+      "roadWidthRange": null,
+      "refVerifiedZone": true,
+      "zoneCheckedDate": "2026-12-02",
+      "zoneClearance": 14.44,
+      "centerLonLat": [
+        100.60300405,
+        13.78992672
+      ],
+      "zoneStatus": "Complete archived outline lies within BMA zoning feature 565.",
+      "metrics": {
+        "areaM2": 1244.39,
+        "perimeterM": 157.15,
+        "edgeLengthsM": [
+          47.99,
+          17.4,
+          31.31,
+          54.43,
+          6.02
+        ]
+      },
+      "existingFootprint": null,
+      "priorFootprint": null,
+      "retainedStatus": "unverified",
+      "retainedBuildings": [],
+      "footprintIntersectionCount": 2,
+      "fullyInsideFootprintCount": 2,
+      "widthSamplesM": [
+        31.48,
+        31.54,
+        31.5
+      ],
+      "evidence": {
+        "roadStatus": "Quarter, midpoint and three-quarter widths across the archived public-way polygon are 31.48, 31.54, 31.50 m. The midpoint initializes the scenario. The certified right-of-way is unresolved.",
+        "buildingStatus": "2 bundled mapped footprints intersect by at least 1 m²; 2 lie fully inside. An owner instruction and current measured building survey are required to classify retention.",
+        "notes": [
+          "Closed parking feature, OSM version 1 edited 2017-12-04. Edits to member nodes may be newer. The use area may cover multiple legal parcels.",
+          "Designs are hypothetical scale tests. Verify use restrictions, access authority, every affected title, and continued public or third-party use.",
+          "About 1,241 m² overlaps state parcel กท3125. A mapped service loop runs partly within the parking use area; access and retention require confirmation."
+        ],
+        "sources": [
+          {
+            "label": "OpenStreetMap way 544451439 / version 1",
+            "url": "https://www.openstreetmap.org/way/544451439/history/1"
+          },
+          {
+            "label": "BMA road geometry 7341",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMA_Property/BMA_Property2566/MapServer/7/query?objectIds=7341&outFields=OBJECTID&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA street centreline 24416",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/7/query?objectIds=24416&outFields=OBJECTID%2CROAD_NAME_T&outSR=32647&returnGeometry=false&f=json"
+          },
+          {
+            "label": "BMA mapped road edge 55952",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/8/query?objectIds=55952&outFields=OBJECTID&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA zoning polygon 565",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/GI_Platform/BMAGI_Planing/MapServer/1/query?objectIds=565&outFields=OBJECTID%2CLUP_SUBZON&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "Current way and its member nodes",
+            "url": "https://www.openstreetmap.org/api/0.6/way/544451439/full"
+          },
+          {
+            "label": "OpenStreetMap attribution and ODbL",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "areaStatus": "Area and individual edge lengths describe the mapped use footprint. No title area or certified boundary was supplied."
+      },
+      "plot": [
+        [
+          -156.702722,
+          -484.603126
+        ],
+        [
+          -114.776056,
+          -507.955471
+        ],
+        [
+          -97.377625,
+          -507.983233
+        ],
+        [
+          -99.327032,
+          -476.730305
+        ],
+        [
+          -153.688177,
+          -479.394161
+        ]
+      ],
+      "boundaryClass": "mapped-site",
+      "dimensionBasis": "OSM mapped use outline projected to UTM 47N (grid metres)",
+      "currentUse": "parking"
+    },
+    {
+      "id": "OSM-557975106",
+      "name": "Wang Thong 1 Park",
+      "titleSurveyed": false,
+      "roadEdgesSurveyed": false,
+      "roadName": "Soi Lat Phrao 73",
+      "roadStatus": "unknown",
+      "roadWidth": 5.03,
+      "observedRoadWidth": 5.03,
+      "frontEdge": 1,
+      "secondRoad": {
+        "edge": 3,
+        "width": 15.0,
+        "name": "Soi Lat Phrao 71",
+        "status": "unknown",
+        "source": "BMA mapped road surface 82331",
+        "widthSamplesM": [
+          15.0,
+          15.0,
+          15.0
+        ]
+      },
+      "roadWidthRange": null,
+      "refVerifiedZone": true,
+      "zoneCheckedDate": "2026-12-02",
+      "zoneClearance": 112.86,
+      "centerLonLat": [
+        100.60867036,
+        13.78976422
+      ],
+      "zoneStatus": "Complete archived outline lies within BMA zoning feature 565.",
+      "metrics": {
+        "areaM2": 1919.66,
+        "perimeterM": 213.78,
+        "edgeLengthsM": [
+          84.05,
+          22.85,
+          84.04,
+          22.83
+        ]
+      },
+      "existingFootprint": null,
+      "priorFootprint": null,
+      "retainedStatus": "unverified",
+      "retainedBuildings": [],
+      "footprintIntersectionCount": 3,
+      "fullyInsideFootprintCount": 0,
+      "widthSamplesM": [
+        5.0,
+        5.03,
+        5.0
+      ],
+      "evidence": {
+        "roadStatus": "Quarter, midpoint and three-quarter widths across the mapped road surface are 5.00, 5.03, 5.00 m. The midpoint initializes the scenario. The certified right-of-way is unresolved.",
+        "buildingStatus": "3 bundled mapped footprints intersect by at least 1 m²; 0 lie fully inside. An owner instruction and current measured building survey are required to classify retention.",
+        "notes": [
+          "Closed park feature, OSM version 3 edited 2025-04-14. Edits to member nodes may be newer. The use area may cover multiple legal parcels.",
+          "Designs are hypothetical scale tests. Verify use restrictions, access authority, every affected title, and continued public or third-party use.",
+          "Two opposing mapped sides face Sois 73 and 71. They do not meet at a corner. The second road surface measures 15.00 m on all three transects and overlaps the community-mapped use outline. Neither line fixes the legal boundary. Existing park use requires authority review."
+        ],
+        "sources": [
+          {
+            "label": "OpenStreetMap way 557975106 / version 3",
+            "url": "https://www.openstreetmap.org/way/557975106/history/3"
+          },
+          {
+            "label": "BMA road geometry 82335",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/9/query?objectIds=82335&outFields=OBJECTID&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA street centreline 70994",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/7/query?objectIds=70994&outFields=OBJECTID%2CROAD_NAME_T&outSR=32647&returnGeometry=false&f=json"
+          },
+          {
+            "label": "BMA mapped road edge 52852",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/8/query?objectIds=52852&outFields=OBJECTID&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA zoning polygon 565",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/GI_Platform/BMAGI_Planing/MapServer/1/query?objectIds=565&outFields=OBJECTID%2CLUP_SUBZON&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "Current way and its member nodes",
+            "url": "https://www.openstreetmap.org/api/0.6/way/557975106/full"
+          },
+          {
+            "label": "OpenStreetMap attribution and ODbL",
+            "url": "https://www.openstreetmap.org/copyright"
+          },
+          {
+            "label": "BMA road geometry 82331",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/9/query?objectIds=82331&outFields=OBJECTID&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA Soi Lat Phrao 71 centreline 30916",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/7/query?objectIds=30916&outFields=OBJECTID%2CROAD_NAME_T&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA Soi Lat Phrao 71 mapped edge 52445",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/8/query?objectIds=52445&outFields=OBJECTID&outSR=32647&returnGeometry=true&f=json"
+          }
+        ],
+        "areaStatus": "Area and individual edge lengths describe the mapped use footprint. No title area or certified boundary was supplied."
+      },
+      "plot": [
+        [
+          452.356911,
+          -486.497344
+        ],
+        [
+          535.391546,
+          -499.538778
+        ],
+        [
+          531.790455,
+          -522.099651
+        ],
+        [
+          448.766492,
+          -509.047063
+        ]
+      ],
+      "boundaryClass": "mapped-site",
+      "dimensionBasis": "OSM mapped use outline projected to UTM 47N (grid metres)",
+      "currentUse": "park"
+    },
+    {
+      "id": "OSM-1377349132",
+      "name": "Wang Thong 2 Park",
+      "titleSurveyed": false,
+      "roadEdgesSurveyed": false,
+      "roadName": "Soi Lat Phrao 73",
+      "roadStatus": "unknown",
+      "roadWidth": 5.0,
+      "observedRoadWidth": 5.0,
+      "frontEdge": 1,
+      "secondRoad": {
+        "edge": 3,
+        "width": 15.0,
+        "name": "Soi Lat Phrao 71",
+        "status": "unknown",
+        "source": "BMA mapped road surface 82331",
+        "widthSamplesM": [
+          15.0,
+          15.0,
+          15.0
+        ]
+      },
+      "roadWidthRange": null,
+      "refVerifiedZone": true,
+      "zoneCheckedDate": "2026-12-02",
+      "zoneClearance": 166.2,
+      "centerLonLat": [
+        100.60896919,
+        13.79166274
+      ],
+      "zoneStatus": "Complete archived outline lies within BMA zoning feature 565.",
+      "metrics": {
+        "areaM2": 1919.21,
+        "perimeterM": 213.77,
+        "edgeLengthsM": [
+          84.05,
+          22.85,
+          84.04,
+          22.82
+        ]
+      },
+      "existingFootprint": null,
+      "priorFootprint": null,
+      "retainedStatus": "unverified",
+      "retainedBuildings": [],
+      "footprintIntersectionCount": 3,
+      "fullyInsideFootprintCount": 0,
+      "widthSamplesM": [
+        5.0,
+        5.0,
+        5.0
+      ],
+      "evidence": {
+        "roadStatus": "Quarter, midpoint and three-quarter widths across the mapped road surface are 5.00, 5.00, 5.00 m. The midpoint initializes the scenario. The certified right-of-way is unresolved.",
+        "buildingStatus": "3 bundled mapped footprints intersect by at least 1 m²; 0 lie fully inside. An owner instruction and current measured building survey are required to classify retention.",
+        "notes": [
+          "Closed park feature, OSM version 1 edited 2025-04-14. Edits to member nodes may be newer. The use area may cover multiple legal parcels.",
+          "Designs are hypothetical scale tests. Verify use restrictions, access authority, every affected title, and continued public or third-party use.",
+          "Two opposing mapped sides face Sois 73 and 71. They do not meet at a corner. The second road surface measures 15.00 m on all three transects and overlaps the community-mapped use outline. Neither line fixes the legal boundary. Existing park use requires authority review."
+        ],
+        "sources": [
+          {
+            "label": "OpenStreetMap way 1377349132 / version 1",
+            "url": "https://www.openstreetmap.org/way/1377349132/history/1"
+          },
+          {
+            "label": "BMA road geometry 82335",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/9/query?objectIds=82335&outFields=OBJECTID&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA street centreline 70994",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/7/query?objectIds=70994&outFields=OBJECTID%2CROAD_NAME_T&outSR=32647&returnGeometry=false&f=json"
+          },
+          {
+            "label": "BMA mapped road edge 52852",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/8/query?objectIds=52852&outFields=OBJECTID&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA zoning polygon 565",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/GI_Platform/BMAGI_Planing/MapServer/1/query?objectIds=565&outFields=OBJECTID%2CLUP_SUBZON&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "Current way and its member nodes",
+            "url": "https://www.openstreetmap.org/api/0.6/way/1377349132/full"
+          },
+          {
+            "label": "OpenStreetMap attribution and ODbL",
+            "url": "https://www.openstreetmap.org/copyright"
+          },
+          {
+            "label": "BMA road geometry 82331",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/9/query?objectIds=82331&outFields=OBJECTID&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA Soi Lat Phrao 71 centreline 30916",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/7/query?objectIds=30916&outFields=OBJECTID%2CROAD_NAME_T&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA Soi Lat Phrao 71 mapped edge 52609",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/8/query?objectIds=52609&outFields=OBJECTID&outSR=32647&returnGeometry=true&f=json"
+          }
+        ],
+        "areaStatus": "Area and individual edge lengths describe the mapped use footprint. No title area or certified boundary was supplied."
+      },
+      "plot": [
+        [
+          483.258958,
+          -276.24615
+        ],
+        [
+          566.292961,
+          -289.287414
+        ],
+        [
+          562.691949,
+          -311.848301
+        ],
+        [
+          479.668543,
+          -298.78482
+        ]
+      ],
+      "boundaryClass": "mapped-site",
+      "dimensionBasis": "OSM mapped use outline projected to UTM 47N (grid metres)",
+      "currentUse": "park"
+    },
+    {
+      "id": "OSM-1377349935",
+      "name": "Piam Suk residential estate",
+      "titleSurveyed": false,
+      "roadEdgesSurveyed": false,
+      "roadName": "Soi Lat Phrao 63 Yaek 10 (BMA)",
+      "roadStatus": "unknown",
+      "roadWidth": 4.0,
+      "observedRoadWidth": 4.0,
+      "frontEdge": 0,
+      "secondRoad": null,
+      "roadWidthRange": null,
+      "refVerifiedZone": true,
+      "zoneCheckedDate": "2026-12-02",
+      "zoneClearance": 47.51,
+      "centerLonLat": [
+        100.60209853,
+        13.79133606
+      ],
+      "zoneStatus": "Complete archived outline lies within BMA zoning feature 565.",
+      "metrics": {
+        "areaM2": 8952.1,
+        "perimeterM": 419.14,
+        "edgeLengthsM": [
+          60.97,
+          150.04,
+          58.55,
+          25.58,
+          123.99
+        ]
+      },
+      "existingFootprint": null,
+      "priorFootprint": null,
+      "retainedStatus": "unverified",
+      "retainedBuildings": [],
+      "footprintIntersectionCount": 39,
+      "fullyInsideFootprintCount": 30,
+      "widthSamplesM": [
+        4.01,
+        4.0,
+        4.06
+      ],
+      "evidence": {
+        "roadStatus": "Quarter, midpoint and three-quarter widths across the mapped road surface are 4.01, 4.00, 4.06 m. The midpoint initializes the scenario. The certified right-of-way is unresolved.",
+        "buildingStatus": "39 bundled mapped footprints intersect by at least 1 m²; 30 lie fully inside. An owner instruction and current measured building survey are required to classify retention.",
+        "notes": [
+          "Closed residential estate feature, OSM version 1 edited 2025-04-14. Edits to member nodes may be newer. The use area may cover multiple legal parcels.",
+          "Designs are hypothetical scale tests. Verify use restrictions, access authority, every affected title, and continued public or third-party use.",
+          "The city centreline uses Soi Lat Phrao 63 Yaek 10; the community map shortens the name to Soi Lat Phrao 63. Confirm street identity on site."
+        ],
+        "sources": [
+          {
+            "label": "OpenStreetMap way 1377349935 / version 1",
+            "url": "https://www.openstreetmap.org/way/1377349935/history/1"
+          },
+          {
+            "label": "BMA road geometry 83494",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/9/query?objectIds=83494&outFields=OBJECTID&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA street centreline 67019",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/7/query?objectIds=67019&outFields=OBJECTID%2CROAD_NAME_T&outSR=32647&returnGeometry=false&f=json"
+          },
+          {
+            "label": "BMA mapped road edge 57381",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/8/query?objectIds=57381&outFields=OBJECTID&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA zoning polygon 565",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/GI_Platform/BMAGI_Planing/MapServer/1/query?objectIds=565&outFields=OBJECTID%2CLUP_SUBZON&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "Current way and its member nodes",
+            "url": "https://www.openstreetmap.org/api/0.6/way/1377349935/full"
+          },
+          {
+            "label": "OpenStreetMap attribution and ODbL",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "areaStatus": "Area and individual edge lengths describe the mapped use footprint. No title area or certified boundary was supplied."
+      },
+      "plot": [
+        [
+          -147.283765,
+          -299.909801
+        ],
+        [
+          -143.569035,
+          -360.768395
+        ],
+        [
+          -293.370236,
+          -369.224094
+        ],
+        [
+          -296.463184,
+          -310.751126
+        ],
+        [
+          -270.94606,
+          -308.899374
+        ]
+      ],
+      "boundaryClass": "mapped-site",
+      "dimensionBasis": "OSM mapped use outline projected to UTM 47N (grid metres)",
+      "currentUse": "residential estate"
+    },
+    {
+      "id": "OSM-1377349936",
+      "name": "Suk San 1 residential estate",
+      "titleSurveyed": false,
+      "roadEdgesSurveyed": false,
+      "roadName": "Soi Lat Phrao 63 Yaek 10 (BMA)",
+      "roadStatus": "unknown",
+      "roadWidth": 4.0,
+      "observedRoadWidth": 4.0,
+      "frontEdge": 13,
+      "secondRoad": null,
+      "roadWidthRange": null,
+      "refVerifiedZone": true,
+      "zoneCheckedDate": "2026-12-02",
+      "zoneClearance": 12.65,
+      "centerLonLat": [
+        100.60368754,
+        13.79182935
+      ],
+      "zoneStatus": "Complete archived outline lies within BMA zoning feature 565.",
+      "metrics": {
+        "areaM2": 105071.5,
+        "perimeterM": 1754.85,
+        "edgeLengthsM": [
+          41.2,
+          43.62,
+          385.16,
+          11.75,
+          181.55,
+          37.81,
+          54.49,
+          300.93,
+          83.06,
+          60.43,
+          94.81,
+          125.03,
+          123.99,
+          60.97,
+          150.04
+        ]
+      },
+      "existingFootprint": null,
+      "priorFootprint": null,
+      "retainedStatus": "unverified",
+      "retainedBuildings": [],
+      "footprintIntersectionCount": 415,
+      "fullyInsideFootprintCount": 367,
+      "widthSamplesM": [
+        4.01,
+        4.0,
+        4.06
+      ],
+      "evidence": {
+        "roadStatus": "Quarter, midpoint and three-quarter widths across the mapped road surface are 4.01, 4.00, 4.06 m. The midpoint initializes the scenario. The certified right-of-way is unresolved.",
+        "buildingStatus": "415 bundled mapped footprints intersect by at least 1 m²; 367 lie fully inside. An owner instruction and current measured building survey are required to classify retention.",
+        "notes": [
+          "Closed residential estate feature, OSM version 1 edited 2025-04-14. Edits to member nodes may be newer. The use area may cover multiple legal parcels.",
+          "Designs are hypothetical scale tests. Verify use restrictions, access authority, every affected title, and continued public or third-party use.",
+          "The city centreline uses Soi Lat Phrao 63 Yaek 10; the community map shortens the name to Soi Lat Phrao 63. Confirm street identity on site."
+        ],
+        "sources": [
+          {
+            "label": "OpenStreetMap way 1377349936 / version 1",
+            "url": "https://www.openstreetmap.org/way/1377349936/history/1"
+          },
+          {
+            "label": "BMA road geometry 83494",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/9/query?objectIds=83494&outFields=OBJECTID&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA street centreline 67019",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/7/query?objectIds=67019&outFields=OBJECTID%2CROAD_NAME_T&outSR=32647&returnGeometry=false&f=json"
+          },
+          {
+            "label": "BMA mapped road edge 57381",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/8/query?objectIds=57381&outFields=OBJECTID&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA zoning polygon 565",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/GI_Platform/BMAGI_Planing/MapServer/1/query?objectIds=565&outFields=OBJECTID%2CLUP_SUBZON&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "Current way and its member nodes",
+            "url": "https://www.openstreetmap.org/api/0.6/way/1377349936/full"
+          },
+          {
+            "label": "OpenStreetMap attribution and ODbL",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "areaStatus": "Area and individual edge lengths describe the mapped use footprint. No title area or certified boundary was supplied."
+      },
+      "plot": [
+        [
+          -293.370236,
+          -369.224094
+        ],
+        [
+          -291.441567,
+          -410.379125
+        ],
+        [
+          -252.66263,
+          -430.356098
+        ],
+        [
+          131.136114,
+          -398.033626
+        ],
+        [
+          142.832406,
+          -399.139298
+        ],
+        [
+          159.866196,
+          -218.388701
+        ],
+        [
+          196.918602,
+          -225.929903
+        ],
+        [
+          204.408035,
+          -171.955426
+        ],
+        [
+          -94.67318,
+          -138.670878
+        ],
+        [
+          -177.518562,
+          -132.673898
+        ],
+        [
+          -182.956094,
+          -192.863335
+        ],
+        [
+          -277.357883,
+          -184.03335
+        ],
+        [
+          -270.94606,
+          -308.899374
+        ],
+        [
+          -147.283765,
+          -299.909801
+        ],
+        [
+          -143.569035,
+          -360.768395
+        ]
+      ],
+      "boundaryClass": "mapped-site",
+      "dimensionBasis": "OSM mapped use outline projected to UTM 47N (grid metres)",
+      "currentUse": "residential estate"
+    },
+    {
+      "id": "OSM-1377349937",
+      "name": "Nawaminthrachinuthit Bodindecha School",
+      "titleSurveyed": false,
+      "roadEdgesSurveyed": false,
+      "roadName": "Unnamed mapped lane",
+      "roadStatus": "unknown",
+      "roadWidth": 4.01,
+      "observedRoadWidth": 4.01,
+      "frontEdge": 7,
+      "secondRoad": null,
+      "roadWidthRange": null,
+      "refVerifiedZone": true,
+      "zoneCheckedDate": "2026-12-02",
+      "zoneClearance": 216.12,
+      "centerLonLat": [
+        100.60609552,
+        13.7915064
+      ],
+      "zoneStatus": "Complete archived outline lies within BMA zoning feature 565.",
+      "metrics": {
+        "areaM2": 27127.0,
+        "perimeterM": 750.85,
+        "edgeLengthsM": [
+          21.22,
+          122.18,
+          194.41,
+          27.02,
+          56.87,
+          55.3,
+          54.49,
+          37.81,
+          181.55
+        ]
+      },
+      "existingFootprint": null,
+      "priorFootprint": null,
+      "retainedStatus": "unverified",
+      "retainedBuildings": [],
+      "footprintIntersectionCount": 21,
+      "fullyInsideFootprintCount": 12,
+      "widthSamplesM": [
+        4.01,
+        4.01,
+        4.01
+      ],
+      "evidence": {
+        "roadStatus": "Quarter, midpoint and three-quarter widths across the mapped road surface are 4.01, 4.01, 4.01 m. The midpoint initializes the scenario. The certified right-of-way is unresolved.",
+        "buildingStatus": "21 bundled mapped footprints intersect by at least 1 m²; 12 lie fully inside. An owner instruction and current measured building survey are required to classify retention.",
+        "notes": [
+          "Closed school feature, OSM version 2 edited 2025-05-28. Edits to member nodes may be newer. The use area may cover multiple legal parcels.",
+          "Designs are hypothetical scale tests. Verify use restrictions, access authority, every affected title, and continued public or third-party use.",
+          "About 23,876 m² overlaps state parcel กท2313. The school grounds mapping and state-property register use different boundaries."
+        ],
+        "sources": [
+          {
+            "label": "OpenStreetMap way 1377349937 / version 2",
+            "url": "https://www.openstreetmap.org/way/1377349937/history/2"
+          },
+          {
+            "label": "BMA road geometry 83495",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/9/query?objectIds=83495&outFields=OBJECTID&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA street centreline 49314",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/7/query?objectIds=49314&outFields=OBJECTID%2CROAD_NAME_T&outSR=32647&returnGeometry=false&f=json"
+          },
+          {
+            "label": "BMA mapped road edge 57381",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/8/query?objectIds=57381&outFields=OBJECTID&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA zoning polygon 565",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/GI_Platform/BMAGI_Planing/MapServer/1/query?objectIds=565&outFields=OBJECTID%2CLUP_SUBZON&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "Current way and its member nodes",
+            "url": "https://www.openstreetmap.org/api/0.6/way/1377349937/full"
+          },
+          {
+            "label": "OpenStreetMap attribution and ODbL",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "areaStatus": "Area and individual edge lengths describe the mapped use footprint. No title area or certified boundary was supplied."
+      },
+      "plot": [
+        [
+          142.832406,
+          -399.139298
+        ],
+        [
+          142.033332,
+          -420.342654
+        ],
+        [
+          263.731379,
+          -431.223619
+        ],
+        [
+          278.773866,
+          -237.397819
+        ],
+        [
+          251.936666,
+          -234.258162
+        ],
+        [
+          259.388313,
+          -177.883088
+        ],
+        [
+          204.408035,
+          -171.955426
+        ],
+        [
+          196.918602,
+          -225.929903
+        ],
+        [
+          159.866196,
+          -218.388701
+        ]
+      ],
+      "boundaryClass": "mapped-site",
+      "dimensionBasis": "OSM mapped use outline projected to UTM 47N (grid metres)",
+      "currentUse": "school"
+    },
+    {
+      "id": "OSM-1377349939",
+      "name": "Lat Phrao 69 orchard",
+      "titleSurveyed": false,
+      "roadEdgesSurveyed": false,
+      "roadName": "Lat Phrao 69 side lane",
+      "roadStatus": "unknown",
+      "roadWidth": 4.01,
+      "observedRoadWidth": 4.01,
+      "frontEdge": 3,
+      "secondRoad": null,
+      "roadWidthRange": null,
+      "refVerifiedZone": true,
+      "zoneCheckedDate": "2026-12-02",
+      "zoneClearance": 278.81,
+      "centerLonLat": [
+        100.60668724,
+        13.79251547
+      ],
+      "zoneStatus": "Complete archived outline lies within BMA zoning feature 565.",
+      "metrics": {
+        "areaM2": 1936.38,
+        "perimeterM": 239.19,
+        "edgeLengthsM": [
+          24.29,
+          6.61,
+          29.39,
+          15.73,
+          30.42,
+          48.87,
+          27.02,
+          56.87
+        ]
+      },
+      "existingFootprint": null,
+      "priorFootprint": null,
+      "retainedStatus": "unverified",
+      "retainedBuildings": [],
+      "footprintIntersectionCount": 2,
+      "fullyInsideFootprintCount": 1,
+      "widthSamplesM": [
+        4.01,
+        4.01,
+        4.01
+      ],
+      "evidence": {
+        "roadStatus": "Quarter, midpoint and three-quarter widths across the mapped road surface are 4.01, 4.01, 4.01 m. The midpoint initializes the scenario. The certified right-of-way is unresolved.",
+        "buildingStatus": "2 bundled mapped footprints intersect by at least 1 m²; 1 lie fully inside. An owner instruction and current measured building survey are required to classify retention.",
+        "notes": [
+          "Closed orchard feature, OSM version 1 edited 2025-04-14. Edits to member nodes may be newer. The use area may cover multiple legal parcels.",
+          "Designs are hypothetical scale tests. Verify use restrictions, access authority, every affected title, and continued public or third-party use.",
+          "The city centreline is labelled Yaek 1 and OpenStreetMap gives Yaek 3. A mapped track enters the use area; public legal access is unknown."
+        ],
+        "sources": [
+          {
+            "label": "OpenStreetMap way 1377349939 / version 1",
+            "url": "https://www.openstreetmap.org/way/1377349939/history/1"
+          },
+          {
+            "label": "BMA road geometry 38606",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/9/query?objectIds=38606&outFields=OBJECTID&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA street centreline 36268",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/7/query?objectIds=36268&outFields=OBJECTID%2CROAD_NAME_T&outSR=32647&returnGeometry=false&f=json"
+          },
+          {
+            "label": "BMA mapped road edge 53831",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/Basemap_Service/CPUD_Basemap_2568/MapServer/8/query?objectIds=53831&outFields=OBJECTID&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA zoning polygon 565",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/GI_Platform/BMAGI_Planing/MapServer/1/query?objectIds=565&outFields=OBJECTID%2CLUP_SUBZON&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "Current way and its member nodes",
+            "url": "https://www.openstreetmap.org/api/0.6/way/1377349939/full"
+          },
+          {
+            "label": "OpenStreetMap attribution and ODbL",
+            "url": "https://www.openstreetmap.org/copyright"
+          }
+        ],
+        "areaStatus": "Area and individual edge lengths describe the mapped use footprint. No title area or certified boundary was supplied."
+      },
+      "plot": [
+        [
+          259.388313,
+          -177.883088
+        ],
+        [
+          283.600625,
+          -179.812215
+        ],
+        [
+          283.815955,
+          -173.205751
+        ],
+        [
+          313.202644,
+          -172.765806
+        ],
+        [
+          313.30787,
+          -188.497675
+        ],
+        [
+          282.89235,
+          -188.701097
+        ],
+        [
+          278.773866,
+          -237.397819
+        ],
+        [
+          251.936666,
+          -234.258162
+        ]
+      ],
+      "boundaryClass": "mapped-site",
+      "dimensionBasis": "OSM mapped use outline projected to UTM 47N (grid metres)",
+      "currentUse": "orchard"
+    },
+    {
+      "id": "TR-2149220",
+      "name": "Land no. 1 · sheet 7224-8",
+      "plot": null,
+      "metrics": null,
+      "boundaryClass": "registry-only",
+      "titleSurveyed": false,
+      "roadEdgesSurveyed": false,
+      "roadName": null,
+      "roadWidth": null,
+      "frontEdge": null,
+      "secondRoad": null,
+      "dimensionBasis": "Individual boundary, legal frontage, area and dimensions absent from this record.",
+      "zoneStatus": "Both published sheet outlines lie inside feature 565. An individual parcel may cross its map-sheet boundary.",
+      "evidence": {
+        "register": {
+          "authority": "Thailand Treasury Department",
+          "landNumber": 1,
+          "recordId": 2149220,
+          "sheet": "5136 IV / 7224-8",
+          "scale": 1000
+        },
+        "roadStatus": "Individual frontage, public-road status, access, alignment and width unresolved.",
+        "buildingStatus": "Individual location and existing or retained structures unresolved.",
+        "areaStatus": "This open row has no coordinates, dimensions, area, title number or tenure.",
+        "notes": [
+          "The Treasury land number is an identifier on the named sheet. No surveyed boundary or individual site pin is available."
+        ],
+        "sources": [
+          {
+            "label": "Treasury Bangkok land-number record 2149220",
+            "url": "https://gdcatalog.go.th/api/3/action/datastore_search?resource_id=ee0a3992-98b6-4a67-8599-0822044ceab2&filters=%7B%22_id%22%3A2149220%7D&fields=_id%2CUTMMAP1%2CUTMMAP2%2CUTMMAP3%2CUTMMAP4%2CUTMSCALE%2CLAND_NO&sort=_id+asc&limit=1"
+          },
+          {
+            "label": "BMA Indian 1975 1:1,000 map-sheet index 2650",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMAIndexIndian1975Map/MapServer/0/query?objectIds=2650&outFields=OBJECTID%2CSH50000%2CSH4000%2CSH1000&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA WGS 1984 1:1,000 map-sheet index 5442",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMAIndexWGS1984Map/MapServer/0/query?objectIds=5442&outFields=OBJECTID%2CSH50000%2CSH4000%2CSH1000&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "DOL parcel-data access procedure",
+            "url": "https://gdcatalog.go.th/dataset/gdpublish-mapland-parcel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TR-2090178",
+      "name": "Land no. 4050 · sheet 7224-8",
+      "plot": null,
+      "metrics": null,
+      "boundaryClass": "registry-only",
+      "titleSurveyed": false,
+      "roadEdgesSurveyed": false,
+      "roadName": null,
+      "roadWidth": null,
+      "frontEdge": null,
+      "secondRoad": null,
+      "dimensionBasis": "Individual boundary, legal frontage, area and dimensions absent from this record.",
+      "zoneStatus": "Both published sheet outlines lie inside feature 565. An individual parcel may cross its map-sheet boundary.",
+      "evidence": {
+        "register": {
+          "authority": "Thailand Treasury Department",
+          "landNumber": 4050,
+          "recordId": 2090178,
+          "sheet": "5136 IV / 7224-8",
+          "scale": 1000
+        },
+        "roadStatus": "Individual frontage, public-road status, access, alignment and width unresolved.",
+        "buildingStatus": "Individual location and existing or retained structures unresolved.",
+        "areaStatus": "This open row has no coordinates, dimensions, area, title number or tenure.",
+        "notes": [
+          "The Treasury land number is an identifier on the named sheet. No surveyed boundary or individual site pin is available."
+        ],
+        "sources": [
+          {
+            "label": "Treasury Bangkok land-number record 2090178",
+            "url": "https://gdcatalog.go.th/api/3/action/datastore_search?resource_id=ee0a3992-98b6-4a67-8599-0822044ceab2&filters=%7B%22_id%22%3A2090178%7D&fields=_id%2CUTMMAP1%2CUTMMAP2%2CUTMMAP3%2CUTMMAP4%2CUTMSCALE%2CLAND_NO&sort=_id+asc&limit=1"
+          },
+          {
+            "label": "BMA Indian 1975 1:1,000 map-sheet index 2650",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMAIndexIndian1975Map/MapServer/0/query?objectIds=2650&outFields=OBJECTID%2CSH50000%2CSH4000%2CSH1000&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA WGS 1984 1:1,000 map-sheet index 5442",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMAIndexWGS1984Map/MapServer/0/query?objectIds=5442&outFields=OBJECTID%2CSH50000%2CSH4000%2CSH1000&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "DOL parcel-data access procedure",
+            "url": "https://gdcatalog.go.th/dataset/gdpublish-mapland-parcel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TR-1140838",
+      "name": "Land no. 4115 · sheet 7224-8",
+      "plot": null,
+      "metrics": null,
+      "boundaryClass": "registry-only",
+      "titleSurveyed": false,
+      "roadEdgesSurveyed": false,
+      "roadName": null,
+      "roadWidth": null,
+      "frontEdge": null,
+      "secondRoad": null,
+      "dimensionBasis": "Individual boundary, legal frontage, area and dimensions absent from this record.",
+      "zoneStatus": "Both published sheet outlines lie inside feature 565. An individual parcel may cross its map-sheet boundary.",
+      "evidence": {
+        "register": {
+          "authority": "Thailand Treasury Department",
+          "landNumber": 4115,
+          "recordId": 1140838,
+          "sheet": "5136 IV / 7224-8",
+          "scale": 1000
+        },
+        "roadStatus": "Individual frontage, public-road status, access, alignment and width unresolved.",
+        "buildingStatus": "Individual location and existing or retained structures unresolved.",
+        "areaStatus": "This open row has no coordinates, dimensions, area, title number or tenure.",
+        "notes": [
+          "The Treasury land number is an identifier on the named sheet. No surveyed boundary or individual site pin is available."
+        ],
+        "sources": [
+          {
+            "label": "Treasury Bangkok land-number record 1140838",
+            "url": "https://gdcatalog.go.th/api/3/action/datastore_search?resource_id=ee0a3992-98b6-4a67-8599-0822044ceab2&filters=%7B%22_id%22%3A1140838%7D&fields=_id%2CUTMMAP1%2CUTMMAP2%2CUTMMAP3%2CUTMMAP4%2CUTMSCALE%2CLAND_NO&sort=_id+asc&limit=1"
+          },
+          {
+            "label": "BMA Indian 1975 1:1,000 map-sheet index 2650",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMAIndexIndian1975Map/MapServer/0/query?objectIds=2650&outFields=OBJECTID%2CSH50000%2CSH4000%2CSH1000&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA WGS 1984 1:1,000 map-sheet index 5442",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMAIndexWGS1984Map/MapServer/0/query?objectIds=5442&outFields=OBJECTID%2CSH50000%2CSH4000%2CSH1000&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "DOL parcel-data access procedure",
+            "url": "https://gdcatalog.go.th/dataset/gdpublish-mapland-parcel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TR-1995991",
+      "name": "Land no. 4181 · sheet 7224-8",
+      "plot": null,
+      "metrics": null,
+      "boundaryClass": "registry-only",
+      "titleSurveyed": false,
+      "roadEdgesSurveyed": false,
+      "roadName": null,
+      "roadWidth": null,
+      "frontEdge": null,
+      "secondRoad": null,
+      "dimensionBasis": "Individual boundary, legal frontage, area and dimensions absent from this record.",
+      "zoneStatus": "Both published sheet outlines lie inside feature 565. An individual parcel may cross its map-sheet boundary.",
+      "evidence": {
+        "register": {
+          "authority": "Thailand Treasury Department",
+          "landNumber": 4181,
+          "recordId": 1995991,
+          "sheet": "5136 IV / 7224-8",
+          "scale": 1000
+        },
+        "roadStatus": "Individual frontage, public-road status, access, alignment and width unresolved.",
+        "buildingStatus": "Individual location and existing or retained structures unresolved.",
+        "areaStatus": "This open row has no coordinates, dimensions, area, title number or tenure.",
+        "notes": [
+          "The Treasury land number is an identifier on the named sheet. No surveyed boundary or individual site pin is available."
+        ],
+        "sources": [
+          {
+            "label": "Treasury Bangkok land-number record 1995991",
+            "url": "https://gdcatalog.go.th/api/3/action/datastore_search?resource_id=ee0a3992-98b6-4a67-8599-0822044ceab2&filters=%7B%22_id%22%3A1995991%7D&fields=_id%2CUTMMAP1%2CUTMMAP2%2CUTMMAP3%2CUTMMAP4%2CUTMSCALE%2CLAND_NO&sort=_id+asc&limit=1"
+          },
+          {
+            "label": "BMA Indian 1975 1:1,000 map-sheet index 2650",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMAIndexIndian1975Map/MapServer/0/query?objectIds=2650&outFields=OBJECTID%2CSH50000%2CSH4000%2CSH1000&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA WGS 1984 1:1,000 map-sheet index 5442",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMAIndexWGS1984Map/MapServer/0/query?objectIds=5442&outFields=OBJECTID%2CSH50000%2CSH4000%2CSH1000&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "DOL parcel-data access procedure",
+            "url": "https://gdcatalog.go.th/dataset/gdpublish-mapland-parcel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TR-1382341",
+      "name": "Land no. 4242 · sheet 7224-8",
+      "plot": null,
+      "metrics": null,
+      "boundaryClass": "registry-only",
+      "titleSurveyed": false,
+      "roadEdgesSurveyed": false,
+      "roadName": null,
+      "roadWidth": null,
+      "frontEdge": null,
+      "secondRoad": null,
+      "dimensionBasis": "Individual boundary, legal frontage, area and dimensions absent from this record.",
+      "zoneStatus": "Both published sheet outlines lie inside feature 565. An individual parcel may cross its map-sheet boundary.",
+      "evidence": {
+        "register": {
+          "authority": "Thailand Treasury Department",
+          "landNumber": 4242,
+          "recordId": 1382341,
+          "sheet": "5136 IV / 7224-8",
+          "scale": 1000
+        },
+        "roadStatus": "Individual frontage, public-road status, access, alignment and width unresolved.",
+        "buildingStatus": "Individual location and existing or retained structures unresolved.",
+        "areaStatus": "This open row has no coordinates, dimensions, area, title number or tenure.",
+        "notes": [
+          "The Treasury land number is an identifier on the named sheet. No surveyed boundary or individual site pin is available."
+        ],
+        "sources": [
+          {
+            "label": "Treasury Bangkok land-number record 1382341",
+            "url": "https://gdcatalog.go.th/api/3/action/datastore_search?resource_id=ee0a3992-98b6-4a67-8599-0822044ceab2&filters=%7B%22_id%22%3A1382341%7D&fields=_id%2CUTMMAP1%2CUTMMAP2%2CUTMMAP3%2CUTMMAP4%2CUTMSCALE%2CLAND_NO&sort=_id+asc&limit=1"
+          },
+          {
+            "label": "BMA Indian 1975 1:1,000 map-sheet index 2650",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMAIndexIndian1975Map/MapServer/0/query?objectIds=2650&outFields=OBJECTID%2CSH50000%2CSH4000%2CSH1000&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA WGS 1984 1:1,000 map-sheet index 5442",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMAIndexWGS1984Map/MapServer/0/query?objectIds=5442&outFields=OBJECTID%2CSH50000%2CSH4000%2CSH1000&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "DOL parcel-data access procedure",
+            "url": "https://gdcatalog.go.th/dataset/gdpublish-mapland-parcel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TR-366720",
+      "name": "Land no. 4304 · sheet 7224-8",
+      "plot": null,
+      "metrics": null,
+      "boundaryClass": "registry-only",
+      "titleSurveyed": false,
+      "roadEdgesSurveyed": false,
+      "roadName": null,
+      "roadWidth": null,
+      "frontEdge": null,
+      "secondRoad": null,
+      "dimensionBasis": "Individual boundary, legal frontage, area and dimensions absent from this record.",
+      "zoneStatus": "Both published sheet outlines lie inside feature 565. An individual parcel may cross its map-sheet boundary.",
+      "evidence": {
+        "register": {
+          "authority": "Thailand Treasury Department",
+          "landNumber": 4304,
+          "recordId": 366720,
+          "sheet": "5136 IV / 7224-8",
+          "scale": 1000
+        },
+        "roadStatus": "Individual frontage, public-road status, access, alignment and width unresolved.",
+        "buildingStatus": "Individual location and existing or retained structures unresolved.",
+        "areaStatus": "This open row has no coordinates, dimensions, area, title number or tenure.",
+        "notes": [
+          "The Treasury land number is an identifier on the named sheet. No surveyed boundary or individual site pin is available."
+        ],
+        "sources": [
+          {
+            "label": "Treasury Bangkok land-number record 366720",
+            "url": "https://gdcatalog.go.th/api/3/action/datastore_search?resource_id=ee0a3992-98b6-4a67-8599-0822044ceab2&filters=%7B%22_id%22%3A366720%7D&fields=_id%2CUTMMAP1%2CUTMMAP2%2CUTMMAP3%2CUTMMAP4%2CUTMSCALE%2CLAND_NO&sort=_id+asc&limit=1"
+          },
+          {
+            "label": "BMA Indian 1975 1:1,000 map-sheet index 2650",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMAIndexIndian1975Map/MapServer/0/query?objectIds=2650&outFields=OBJECTID%2CSH50000%2CSH4000%2CSH1000&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA WGS 1984 1:1,000 map-sheet index 5442",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMAIndexWGS1984Map/MapServer/0/query?objectIds=5442&outFields=OBJECTID%2CSH50000%2CSH4000%2CSH1000&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "DOL parcel-data access procedure",
+            "url": "https://gdcatalog.go.th/dataset/gdpublish-mapland-parcel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TR-1608612",
+      "name": "Land no. 4368 · sheet 7224-8",
+      "plot": null,
+      "metrics": null,
+      "boundaryClass": "registry-only",
+      "titleSurveyed": false,
+      "roadEdgesSurveyed": false,
+      "roadName": null,
+      "roadWidth": null,
+      "frontEdge": null,
+      "secondRoad": null,
+      "dimensionBasis": "Individual boundary, legal frontage, area and dimensions absent from this record.",
+      "zoneStatus": "Both published sheet outlines lie inside feature 565. An individual parcel may cross its map-sheet boundary.",
+      "evidence": {
+        "register": {
+          "authority": "Thailand Treasury Department",
+          "landNumber": 4368,
+          "recordId": 1608612,
+          "sheet": "5136 IV / 7224-8",
+          "scale": 1000
+        },
+        "roadStatus": "Individual frontage, public-road status, access, alignment and width unresolved.",
+        "buildingStatus": "Individual location and existing or retained structures unresolved.",
+        "areaStatus": "This open row has no coordinates, dimensions, area, title number or tenure.",
+        "notes": [
+          "The Treasury land number is an identifier on the named sheet. No surveyed boundary or individual site pin is available."
+        ],
+        "sources": [
+          {
+            "label": "Treasury Bangkok land-number record 1608612",
+            "url": "https://gdcatalog.go.th/api/3/action/datastore_search?resource_id=ee0a3992-98b6-4a67-8599-0822044ceab2&filters=%7B%22_id%22%3A1608612%7D&fields=_id%2CUTMMAP1%2CUTMMAP2%2CUTMMAP3%2CUTMMAP4%2CUTMSCALE%2CLAND_NO&sort=_id+asc&limit=1"
+          },
+          {
+            "label": "BMA Indian 1975 1:1,000 map-sheet index 2650",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMAIndexIndian1975Map/MapServer/0/query?objectIds=2650&outFields=OBJECTID%2CSH50000%2CSH4000%2CSH1000&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA WGS 1984 1:1,000 map-sheet index 5442",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMAIndexWGS1984Map/MapServer/0/query?objectIds=5442&outFields=OBJECTID%2CSH50000%2CSH4000%2CSH1000&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "DOL parcel-data access procedure",
+            "url": "https://gdcatalog.go.th/dataset/gdpublish-mapland-parcel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TR-389708",
+      "name": "Land no. 4429 · sheet 7224-8",
+      "plot": null,
+      "metrics": null,
+      "boundaryClass": "registry-only",
+      "titleSurveyed": false,
+      "roadEdgesSurveyed": false,
+      "roadName": null,
+      "roadWidth": null,
+      "frontEdge": null,
+      "secondRoad": null,
+      "dimensionBasis": "Individual boundary, legal frontage, area and dimensions absent from this record.",
+      "zoneStatus": "Both published sheet outlines lie inside feature 565. An individual parcel may cross its map-sheet boundary.",
+      "evidence": {
+        "register": {
+          "authority": "Thailand Treasury Department",
+          "landNumber": 4429,
+          "recordId": 389708,
+          "sheet": "5136 IV / 7224-8",
+          "scale": 1000
+        },
+        "roadStatus": "Individual frontage, public-road status, access, alignment and width unresolved.",
+        "buildingStatus": "Individual location and existing or retained structures unresolved.",
+        "areaStatus": "This open row has no coordinates, dimensions, area, title number or tenure.",
+        "notes": [
+          "The Treasury land number is an identifier on the named sheet. No surveyed boundary or individual site pin is available."
+        ],
+        "sources": [
+          {
+            "label": "Treasury Bangkok land-number record 389708",
+            "url": "https://gdcatalog.go.th/api/3/action/datastore_search?resource_id=ee0a3992-98b6-4a67-8599-0822044ceab2&filters=%7B%22_id%22%3A389708%7D&fields=_id%2CUTMMAP1%2CUTMMAP2%2CUTMMAP3%2CUTMMAP4%2CUTMSCALE%2CLAND_NO&sort=_id+asc&limit=1"
+          },
+          {
+            "label": "BMA Indian 1975 1:1,000 map-sheet index 2650",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMAIndexIndian1975Map/MapServer/0/query?objectIds=2650&outFields=OBJECTID%2CSH50000%2CSH4000%2CSH1000&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA WGS 1984 1:1,000 map-sheet index 5442",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMAIndexWGS1984Map/MapServer/0/query?objectIds=5442&outFields=OBJECTID%2CSH50000%2CSH4000%2CSH1000&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "DOL parcel-data access procedure",
+            "url": "https://gdcatalog.go.th/dataset/gdpublish-mapland-parcel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TR-1799166",
+      "name": "Land no. 4492 · sheet 7224-8",
+      "plot": null,
+      "metrics": null,
+      "boundaryClass": "registry-only",
+      "titleSurveyed": false,
+      "roadEdgesSurveyed": false,
+      "roadName": null,
+      "roadWidth": null,
+      "frontEdge": null,
+      "secondRoad": null,
+      "dimensionBasis": "Individual boundary, legal frontage, area and dimensions absent from this record.",
+      "zoneStatus": "Both published sheet outlines lie inside feature 565. An individual parcel may cross its map-sheet boundary.",
+      "evidence": {
+        "register": {
+          "authority": "Thailand Treasury Department",
+          "landNumber": 4492,
+          "recordId": 1799166,
+          "sheet": "5136 IV / 7224-8",
+          "scale": 1000
+        },
+        "roadStatus": "Individual frontage, public-road status, access, alignment and width unresolved.",
+        "buildingStatus": "Individual location and existing or retained structures unresolved.",
+        "areaStatus": "This open row has no coordinates, dimensions, area, title number or tenure.",
+        "notes": [
+          "The Treasury land number is an identifier on the named sheet. No surveyed boundary or individual site pin is available."
+        ],
+        "sources": [
+          {
+            "label": "Treasury Bangkok land-number record 1799166",
+            "url": "https://gdcatalog.go.th/api/3/action/datastore_search?resource_id=ee0a3992-98b6-4a67-8599-0822044ceab2&filters=%7B%22_id%22%3A1799166%7D&fields=_id%2CUTMMAP1%2CUTMMAP2%2CUTMMAP3%2CUTMMAP4%2CUTMSCALE%2CLAND_NO&sort=_id+asc&limit=1"
+          },
+          {
+            "label": "BMA Indian 1975 1:1,000 map-sheet index 2650",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMAIndexIndian1975Map/MapServer/0/query?objectIds=2650&outFields=OBJECTID%2CSH50000%2CSH4000%2CSH1000&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA WGS 1984 1:1,000 map-sheet index 5442",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMAIndexWGS1984Map/MapServer/0/query?objectIds=5442&outFields=OBJECTID%2CSH50000%2CSH4000%2CSH1000&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "DOL parcel-data access procedure",
+            "url": "https://gdcatalog.go.th/dataset/gdpublish-mapland-parcel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TR-1293274",
+      "name": "Land no. 4554 · sheet 7224-8",
+      "plot": null,
+      "metrics": null,
+      "boundaryClass": "registry-only",
+      "titleSurveyed": false,
+      "roadEdgesSurveyed": false,
+      "roadName": null,
+      "roadWidth": null,
+      "frontEdge": null,
+      "secondRoad": null,
+      "dimensionBasis": "Individual boundary, legal frontage, area and dimensions absent from this record.",
+      "zoneStatus": "Both published sheet outlines lie inside feature 565. An individual parcel may cross its map-sheet boundary.",
+      "evidence": {
+        "register": {
+          "authority": "Thailand Treasury Department",
+          "landNumber": 4554,
+          "recordId": 1293274,
+          "sheet": "5136 IV / 7224-8",
+          "scale": 1000
+        },
+        "roadStatus": "Individual frontage, public-road status, access, alignment and width unresolved.",
+        "buildingStatus": "Individual location and existing or retained structures unresolved.",
+        "areaStatus": "This open row has no coordinates, dimensions, area, title number or tenure.",
+        "notes": [
+          "The Treasury land number is an identifier on the named sheet. No surveyed boundary or individual site pin is available."
+        ],
+        "sources": [
+          {
+            "label": "Treasury Bangkok land-number record 1293274",
+            "url": "https://gdcatalog.go.th/api/3/action/datastore_search?resource_id=ee0a3992-98b6-4a67-8599-0822044ceab2&filters=%7B%22_id%22%3A1293274%7D&fields=_id%2CUTMMAP1%2CUTMMAP2%2CUTMMAP3%2CUTMMAP4%2CUTMSCALE%2CLAND_NO&sort=_id+asc&limit=1"
+          },
+          {
+            "label": "BMA Indian 1975 1:1,000 map-sheet index 2650",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMAIndexIndian1975Map/MapServer/0/query?objectIds=2650&outFields=OBJECTID%2CSH50000%2CSH4000%2CSH1000&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA WGS 1984 1:1,000 map-sheet index 5442",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMAIndexWGS1984Map/MapServer/0/query?objectIds=5442&outFields=OBJECTID%2CSH50000%2CSH4000%2CSH1000&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "DOL parcel-data access procedure",
+            "url": "https://gdcatalog.go.th/dataset/gdpublish-mapland-parcel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TR-2254235",
+      "name": "Land no. 4615 · sheet 7224-8",
+      "plot": null,
+      "metrics": null,
+      "boundaryClass": "registry-only",
+      "titleSurveyed": false,
+      "roadEdgesSurveyed": false,
+      "roadName": null,
+      "roadWidth": null,
+      "frontEdge": null,
+      "secondRoad": null,
+      "dimensionBasis": "Individual boundary, legal frontage, area and dimensions absent from this record.",
+      "zoneStatus": "Both published sheet outlines lie inside feature 565. An individual parcel may cross its map-sheet boundary.",
+      "evidence": {
+        "register": {
+          "authority": "Thailand Treasury Department",
+          "landNumber": 4615,
+          "recordId": 2254235,
+          "sheet": "5136 IV / 7224-8",
+          "scale": 1000
+        },
+        "roadStatus": "Individual frontage, public-road status, access, alignment and width unresolved.",
+        "buildingStatus": "Individual location and existing or retained structures unresolved.",
+        "areaStatus": "This open row has no coordinates, dimensions, area, title number or tenure.",
+        "notes": [
+          "The Treasury land number is an identifier on the named sheet. No surveyed boundary or individual site pin is available."
+        ],
+        "sources": [
+          {
+            "label": "Treasury Bangkok land-number record 2254235",
+            "url": "https://gdcatalog.go.th/api/3/action/datastore_search?resource_id=ee0a3992-98b6-4a67-8599-0822044ceab2&filters=%7B%22_id%22%3A2254235%7D&fields=_id%2CUTMMAP1%2CUTMMAP2%2CUTMMAP3%2CUTMMAP4%2CUTMSCALE%2CLAND_NO&sort=_id+asc&limit=1"
+          },
+          {
+            "label": "BMA Indian 1975 1:1,000 map-sheet index 2650",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMAIndexIndian1975Map/MapServer/0/query?objectIds=2650&outFields=OBJECTID%2CSH50000%2CSH4000%2CSH1000&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA WGS 1984 1:1,000 map-sheet index 5442",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMAIndexWGS1984Map/MapServer/0/query?objectIds=5442&outFields=OBJECTID%2CSH50000%2CSH4000%2CSH1000&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "DOL parcel-data access procedure",
+            "url": "https://gdcatalog.go.th/dataset/gdpublish-mapland-parcel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TR-2261042",
+      "name": "Land no. 4676 · sheet 7224-8",
+      "plot": null,
+      "metrics": null,
+      "boundaryClass": "registry-only",
+      "titleSurveyed": false,
+      "roadEdgesSurveyed": false,
+      "roadName": null,
+      "roadWidth": null,
+      "frontEdge": null,
+      "secondRoad": null,
+      "dimensionBasis": "Individual boundary, legal frontage, area and dimensions absent from this record.",
+      "zoneStatus": "Both published sheet outlines lie inside feature 565. An individual parcel may cross its map-sheet boundary.",
+      "evidence": {
+        "register": {
+          "authority": "Thailand Treasury Department",
+          "landNumber": 4676,
+          "recordId": 2261042,
+          "sheet": "5136 IV / 7224-8",
+          "scale": 1000
+        },
+        "roadStatus": "Individual frontage, public-road status, access, alignment and width unresolved.",
+        "buildingStatus": "Individual location and existing or retained structures unresolved.",
+        "areaStatus": "This open row has no coordinates, dimensions, area, title number or tenure.",
+        "notes": [
+          "The Treasury land number is an identifier on the named sheet. No surveyed boundary or individual site pin is available."
+        ],
+        "sources": [
+          {
+            "label": "Treasury Bangkok land-number record 2261042",
+            "url": "https://gdcatalog.go.th/api/3/action/datastore_search?resource_id=ee0a3992-98b6-4a67-8599-0822044ceab2&filters=%7B%22_id%22%3A2261042%7D&fields=_id%2CUTMMAP1%2CUTMMAP2%2CUTMMAP3%2CUTMMAP4%2CUTMSCALE%2CLAND_NO&sort=_id+asc&limit=1"
+          },
+          {
+            "label": "BMA Indian 1975 1:1,000 map-sheet index 2650",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMAIndexIndian1975Map/MapServer/0/query?objectIds=2650&outFields=OBJECTID%2CSH50000%2CSH4000%2CSH1000&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA WGS 1984 1:1,000 map-sheet index 5442",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMAIndexWGS1984Map/MapServer/0/query?objectIds=5442&outFields=OBJECTID%2CSH50000%2CSH4000%2CSH1000&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "DOL parcel-data access procedure",
+            "url": "https://gdcatalog.go.th/dataset/gdpublish-mapland-parcel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TR-997574",
+      "name": "Land no. 4740 · sheet 7224-8",
+      "plot": null,
+      "metrics": null,
+      "boundaryClass": "registry-only",
+      "titleSurveyed": false,
+      "roadEdgesSurveyed": false,
+      "roadName": null,
+      "roadWidth": null,
+      "frontEdge": null,
+      "secondRoad": null,
+      "dimensionBasis": "Individual boundary, legal frontage, area and dimensions absent from this record.",
+      "zoneStatus": "Both published sheet outlines lie inside feature 565. An individual parcel may cross its map-sheet boundary.",
+      "evidence": {
+        "register": {
+          "authority": "Thailand Treasury Department",
+          "landNumber": 4740,
+          "recordId": 997574,
+          "sheet": "5136 IV / 7224-8",
+          "scale": 1000
+        },
+        "roadStatus": "Individual frontage, public-road status, access, alignment and width unresolved.",
+        "buildingStatus": "Individual location and existing or retained structures unresolved.",
+        "areaStatus": "This open row has no coordinates, dimensions, area, title number or tenure.",
+        "notes": [
+          "The Treasury land number is an identifier on the named sheet. No surveyed boundary or individual site pin is available."
+        ],
+        "sources": [
+          {
+            "label": "Treasury Bangkok land-number record 997574",
+            "url": "https://gdcatalog.go.th/api/3/action/datastore_search?resource_id=ee0a3992-98b6-4a67-8599-0822044ceab2&filters=%7B%22_id%22%3A997574%7D&fields=_id%2CUTMMAP1%2CUTMMAP2%2CUTMMAP3%2CUTMMAP4%2CUTMSCALE%2CLAND_NO&sort=_id+asc&limit=1"
+          },
+          {
+            "label": "BMA Indian 1975 1:1,000 map-sheet index 2650",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMAIndexIndian1975Map/MapServer/0/query?objectIds=2650&outFields=OBJECTID%2CSH50000%2CSH4000%2CSH1000&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA WGS 1984 1:1,000 map-sheet index 5442",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMAIndexWGS1984Map/MapServer/0/query?objectIds=5442&outFields=OBJECTID%2CSH50000%2CSH4000%2CSH1000&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "DOL parcel-data access procedure",
+            "url": "https://gdcatalog.go.th/dataset/gdpublish-mapland-parcel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TR-819282",
+      "name": "Land no. 4801 · sheet 7224-8",
+      "plot": null,
+      "metrics": null,
+      "boundaryClass": "registry-only",
+      "titleSurveyed": false,
+      "roadEdgesSurveyed": false,
+      "roadName": null,
+      "roadWidth": null,
+      "frontEdge": null,
+      "secondRoad": null,
+      "dimensionBasis": "Individual boundary, legal frontage, area and dimensions absent from this record.",
+      "zoneStatus": "Both published sheet outlines lie inside feature 565. An individual parcel may cross its map-sheet boundary.",
+      "evidence": {
+        "register": {
+          "authority": "Thailand Treasury Department",
+          "landNumber": 4801,
+          "recordId": 819282,
+          "sheet": "5136 IV / 7224-8",
+          "scale": 1000
+        },
+        "roadStatus": "Individual frontage, public-road status, access, alignment and width unresolved.",
+        "buildingStatus": "Individual location and existing or retained structures unresolved.",
+        "areaStatus": "This open row has no coordinates, dimensions, area, title number or tenure.",
+        "notes": [
+          "The Treasury land number is an identifier on the named sheet. No surveyed boundary or individual site pin is available."
+        ],
+        "sources": [
+          {
+            "label": "Treasury Bangkok land-number record 819282",
+            "url": "https://gdcatalog.go.th/api/3/action/datastore_search?resource_id=ee0a3992-98b6-4a67-8599-0822044ceab2&filters=%7B%22_id%22%3A819282%7D&fields=_id%2CUTMMAP1%2CUTMMAP2%2CUTMMAP3%2CUTMMAP4%2CUTMSCALE%2CLAND_NO&sort=_id+asc&limit=1"
+          },
+          {
+            "label": "BMA Indian 1975 1:1,000 map-sheet index 2650",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMAIndexIndian1975Map/MapServer/0/query?objectIds=2650&outFields=OBJECTID%2CSH50000%2CSH4000%2CSH1000&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA WGS 1984 1:1,000 map-sheet index 5442",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMAIndexWGS1984Map/MapServer/0/query?objectIds=5442&outFields=OBJECTID%2CSH50000%2CSH4000%2CSH1000&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "DOL parcel-data access procedure",
+            "url": "https://gdcatalog.go.th/dataset/gdpublish-mapland-parcel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TR-223716",
+      "name": "Land no. 10251 · sheet 7224-8",
+      "plot": null,
+      "metrics": null,
+      "boundaryClass": "registry-only",
+      "titleSurveyed": false,
+      "roadEdgesSurveyed": false,
+      "roadName": null,
+      "roadWidth": null,
+      "frontEdge": null,
+      "secondRoad": null,
+      "dimensionBasis": "Individual boundary, legal frontage, area and dimensions absent from this record.",
+      "zoneStatus": "Both published sheet outlines lie inside feature 565. An individual parcel may cross its map-sheet boundary.",
+      "evidence": {
+        "register": {
+          "authority": "Thailand Treasury Department",
+          "landNumber": 10251,
+          "recordId": 223716,
+          "sheet": "5136 IV / 7224-8",
+          "scale": 1000
+        },
+        "roadStatus": "Individual frontage, public-road status, access, alignment and width unresolved.",
+        "buildingStatus": "Individual location and existing or retained structures unresolved.",
+        "areaStatus": "This open row has no coordinates, dimensions, area, title number or tenure.",
+        "notes": [
+          "The Treasury land number is an identifier on the named sheet. No surveyed boundary or individual site pin is available."
+        ],
+        "sources": [
+          {
+            "label": "Treasury Bangkok land-number record 223716",
+            "url": "https://gdcatalog.go.th/api/3/action/datastore_search?resource_id=ee0a3992-98b6-4a67-8599-0822044ceab2&filters=%7B%22_id%22%3A223716%7D&fields=_id%2CUTMMAP1%2CUTMMAP2%2CUTMMAP3%2CUTMMAP4%2CUTMSCALE%2CLAND_NO&sort=_id+asc&limit=1"
+          },
+          {
+            "label": "BMA Indian 1975 1:1,000 map-sheet index 2650",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMAIndexIndian1975Map/MapServer/0/query?objectIds=2650&outFields=OBJECTID%2CSH50000%2CSH4000%2CSH1000&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "BMA WGS 1984 1:1,000 map-sheet index 5442",
+            "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMAIndexWGS1984Map/MapServer/0/query?objectIds=5442&outFields=OBJECTID%2CSH50000%2CSH4000%2CSH1000&outSR=32647&returnGeometry=true&f=json"
+          },
+          {
+            "label": "DOL parcel-data access procedure",
+            "url": "https://gdcatalog.go.th/dataset/gdpublish-mapland-parcel"
+          }
+        ]
+      }
+    }
+  ],
+  "mapSheets": [
+    {
+      "datum": "Indian 1975",
+      "objectId": 2650,
+      "zoneMarginM": 14.67
+    },
+    {
+      "datum": "WGS 1984",
+      "objectId": 5442,
+      "zoneMarginM": 40.55
+    }
+  ],
+  "treasurySheetRecords": 865,
+  "uniqueTreasuryLandNumbers": 858,
+  "evidenceSources": [
+    {
+      "label": "Thailand Treasury / Bangkok resource",
+      "url": "https://gdcatalog.go.th/dataset/gdpublish-land-valuation"
+    },
+    {
+      "label": "Treasury filtered land-number records",
+      "url": "https://gdcatalog.go.th/api/3/action/datastore_search?resource_id=ee0a3992-98b6-4a67-8599-0822044ceab2&filters=%7B%22UTMMAP1%22%3A5136%2C%22UTMMAP2%22%3A4%2C%22UTMMAP3%22%3A7224%2C%22UTMMAP4%22%3A8%2C%22UTMSCALE%22%3A1000%7D&fields=_id%2CUTMMAP1%2CUTMMAP2%2CUTMMAP3%2CUTMMAP4%2CUTMSCALE%2CLAND_NO&sort=_id+asc&limit=1000"
+    },
+    {
+      "label": "BMA Indian 1975 1:1,000 map-sheet index 2650",
+      "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMAIndexIndian1975Map/MapServer/0/query?objectIds=2650&outFields=OBJECTID%2CSH50000%2CSH4000%2CSH1000&outSR=32647&returnGeometry=true&f=json"
+    },
+    {
+      "label": "BMA WGS 1984 1:1,000 map-sheet index 5442",
+      "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMAIndexWGS1984Map/MapServer/0/query?objectIds=5442&outFields=OBJECTID%2CSH50000%2CSH4000%2CSH1000&outSR=32647&returnGeometry=true&f=json"
+    },
+    {
+      "label": "Official BMA state-property archive",
+      "url": "https://cpudgiapp.bangkok.go.th/arcgis/rest/services/BMA_Property/BMA_Property2566/MapServer"
+    },
+    {
+      "label": "OSM/ODbL",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "label": "DOL parcel-data application",
+      "url": "https://gdcatalog.go.th/dataset/gdpublish-mapland-parcel"
+    }
+  ]
+}
