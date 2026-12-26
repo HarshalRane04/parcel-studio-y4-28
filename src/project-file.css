@@ -1,0 +1,36 @@
+#project-file {display:none!important}
+.transfer-row .rv-tools {flex:none}
+#project-dialog {position:fixed;inset:0;margin:auto;max-width:none;max-height:92dvh;width:min(740px,96vw);
+  padding:0;overflow:hidden;border:1px solid #c6d4cb;border-radius:14px;background:white;
+  color:inherit;font:inherit;box-shadow:0 24px 86px #0b242046;overflow-wrap:anywhere}
+#project-dialog[open] {display:flex;flex-direction:column}
+#project-dialog::backdrop {background:#0a221e80}
+#project-dialog .rv-top {border-bottom:1px solid var(--line);padding-bottom:12px}
+#project-dialog h2:focus {outline:none}
+#project-dialog .walk-content>p {color:#40584d;line-height:1.55}
+.transfer-list {margin:17px 0;border-top:1px solid var(--line)}
+#project-dialog .transfer-option {display:grid;grid-template-columns:18px 94px minmax(0,1fr) auto;gap:13px;
+  padding:14px 10px;align-items:center;border-bottom:1px solid var(--line);cursor:pointer;font-size:14px}
+#project-dialog .transfer-option:has(:checked) {background:#f1f6ee}
+#project-dialog .transfer-option:has(:disabled) {opacity:.72;cursor:default}
+#project-dialog .transfer-option:has(:focus-visible) {outline:2px solid var(--green);outline-offset:-2px}
+#project-dialog input[type=checkbox] {appearance:auto;min-height:0;width:17px;height:17px;padding:0;accent-color:var(--green)}
+#project-dialog small,.transfer-empty,.transfer-option em {display:block;color:#53675e;font-size:12.5px;font-weight:450;font-style:normal}
+#project-dialog small {margin-top:3px}
+.transfer-empty {text-align:center}
+.transfer-count {display:flex;gap:10px;align-items:center}
+.transfer-count .text-btn {font-size:13px;flex-shrink:0}
+@media(max-width:805px){
+  .transfer-row {align-items:flex-start;flex-direction:column;gap:9px}
+  .transfer-row .rv-tools {max-width:100%}
+}
+@media(max-width:620px){
+  #project-dialog {height:100dvh;width:100%;max-height:100dvh;border:none;border-radius:0}
+  #project-dialog .transfer-option {grid-template-columns:18px minmax(0,1fr);gap:5px 12px}
+  .transfer-option .rv-graphic,.transfer-option .transfer-empty {display:none}
+  .transfer-option em {grid-column:2;color:var(--green)}
+  .transfer-count {justify-content:space-between}
+  #project-dialog .rv-top h2 {font-size:21px}
+  .transfer-row .rv-tools {display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .transfer-row .rv-tools button:last-child:nth-child(3) {grid-column:1 / -1}
+}

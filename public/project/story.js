@@ -1,5 +1,10 @@
 (() => {
   'use strict'
+  if(location.protocol==='file:'){
+    const local=document.createElement('script')
+    local.src='./project/portable.js'
+    document.head.append(local)
+  }
   const $=id=>document.getElementById(id)
   const {designs,cases,planting}=JSON.parse($('project-data').textContent)
   let index=1,mode='mass',level=0

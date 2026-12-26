@@ -1,4 +1,5 @@
 import './review.css'
+import {createProjectTool} from './project-view.js'
 import {createVisitTool} from './visit-view.js'
 import {hasWalk} from './visit-file.js'
 import {stages,progress,esc,measure,showDate,types,changes,changedChecks,comparisonBasis,sameBoundary,measurementRows,taskCount,pastDue,actionQueue,surveyFields,fieldValue} from './review-core.js'
@@ -29,7 +30,7 @@ function savedCard(s){
     '<div class="rv-card-info"><div><small>Plot</small><b>'+measure(s.siteArea)+'</b></div><div><small>New area</small><b>'+measure(s.gross)+'</b></div>'+
     '<div><small>Height</small><b>'+measure(s.height,'m')+'</b></div><div>'+tag(s)+'<small>'+esc(counts(s))+'</small></div></div>'+
     (s.notes?'<p class="rv-memo">'+esc(s.notes)+'</p>':'')+
-    '<div class="rv-row"><small>'+esc(shortDate(s.created))+'</small><div class="rv-tools">'+
+    '<div class="rv-row"><small>'+esc((s.imported?'Imported · ':'')+shortDate(s.created))+'</small><div class="rv-tools">'+
     button('tasks','Actions ('+taskCount(s)+')'+(late?' · '+late+' overdue':''),s.id,'plain'+(late?' late':''))+
     button('edit','Edit',s.id,'plain')+button('against','Compare',s.id)+button('restore','Reopen',s.id,'primary')+'</div></div></article>'
 }
@@ -112,7 +113,7 @@ const csvType='text/csv;charset=utf-8'
 const htmlType='text/html;charset=utf-8'
 const basename='Parcel-Studio-'
 
-export function createReviewDesk({capture,restore,notice}){
+export function createReviewDesk({capture,restore,notice,catalog}){
   const dialog=document.getElementById('review-dialog')
   const count=document.getElementById('review-count')
   const store=reviewStore()
@@ -125,6 +126,14 @@ export function createReviewDesk({capture,restore,notice}){
   let filter='all',stage='any',query='',stale=false,version=0
   const get=id=>id==='live'?live:alternatives.find(s=>s.id===id)??store.get(id)
   const say=text=>{feedback.textContent=text}
+  const projects=createProjectTool({store,catalog,notice:say,onImport:({added,copies,duplicates,temporary})=>{
+    query='';stage='any'
+    const feedback=[added+(added===1?' option added.':' options added.')]
+    if(copies)feedback.push(copies+(copies===1?' separate copy.':' separate copies.'))
+    if(duplicates)feedback.push(duplicates+' already saved.')
+    if(temporary)feedback.push('Storage full. Keep the file for temporary options.')
+    render(feedback.join(' '),true)
+  }})
   const visits=createVisitTool({store,notice:say,onApply:(study,n)=>{
     selected=study.id;tab='actions';filter='field'
     render(n+(n===1?' visit field updated.':' visit fields updated.'),true)
@@ -147,14 +156,15 @@ export function createReviewDesk({capture,restore,notice}){
     const current='<section class="rv-live"><div><small>Current study</small>'+cardTitle(s)+'</div>'+
       '<div class="rv-tools">'+button('tasks','View actions',s.id)+(alternatives.length||store.size?button('tab','Compare options','compare'):'')+
       button('new','Save option','','primary')+'</div></section>'
-    const imports='<div class="rv-walk-row">'+msg('Bring field notes back from another device. Open a visit file to check new measurements before saving them.')+
-      button('open-visit','Open visit file')+'</div>'
+    const imports='<div class="rv-walk-row transfer-row">'+msg('Project files carry saved options and notes. Visit files carry field observations.')+
+      '<div class="rv-tools">'+button('open-visit','Open visit file')+button('open-project','Open project file')+
+      (store.size?button('download-project','Download project'):'')+'</div></div>'
     if(!store.size)return current+imports+'<div class="rv-empty"><h3>Keep a design before changing the brief</h3>'+
       '<p>Save the current option with a name and decision notes. Try another footprint, road width or site, then compare the two and assign the next checks.</p></div>'
-    return current+'<div class="rv-search"><label>Search studies<input type="search" data-search placeholder="Plot, option or note" value="'+esc(query)+'"></label>'+
+    return current+imports+'<div class="rv-search"><label>Search studies<input type="search" data-search placeholder="Plot, option or note" value="'+esc(query)+'"></label>'+
       choose('stage','Review stage',[['any','All stages'],...stages.map(k=>[k,k])],stage)+
       '<div class="rv-tools">'+button('register','Register CSV')+button('queue','Action list')+'</div></div>'+
-      '<div class="rv-deck"></div>'+imports
+      '<div class="rv-deck"></div>'
   }
   const compare=()=>{
     const list=[live,...alternatives,...store.all()].map(s=>[s.id,title(s)])
@@ -296,6 +306,8 @@ export function createReviewDesk({capture,restore,notice}){
         dialog.close()
         restore(s)
         break
+      case 'open-project':projects.pick();break
+      case 'download-project':projects.prepare();break
       case 'open-visit':visits.open();break
       case 'make-visit':visits.prepare(s);break
       case 'register':download(basename+'studies.csv',registerCSV(store.all()),csvType);exported('Exported all saved studies.');break
@@ -364,7 +376,11 @@ export function createReviewDesk({capture,restore,notice}){
     body.querySelector('[data-select="'+key+'"]')?.focus({preventScroll:true})
   })
   dialog.addEventListener('cancel',e=>{if(editing&&!direct){e.preventDefault();done()}})
-  dialog.addEventListener('close',()=>{body.replaceChildren();editing=null;live=null;alternatives=[]})
+  dialog.addEventListener('close',()=>{
+    // A same-page shared link can have opened the next review already.
+    if(dialog.open)return
+    body.replaceChildren();editing=null;live=null;alternatives=[]
+  })
   document.getElementById('save-option').addEventListener('click',()=>open('save'))
   document.getElementById('review-options').addEventListener('click',()=>open())
   window.addEventListener('storage',()=>{if(!dialog.open){store.load();sync()}})

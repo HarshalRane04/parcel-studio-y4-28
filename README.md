@@ -23,7 +23,11 @@ The tool studies residential zone Y.4-28, Wang Thonglang. It compares four stand
 3. Under **Follow-up**, use a saved option to record an owner, due date and document reference. **Action list** brings the active studies together in due-date order. Marking a task reviewed leaves the rule checks unchanged. Export a CSV to take to a meeting.
 4. For a site visit, open **Field notebook** on the saved option. Download the visit JSON. On a second device, use **Project review → Saved studies → Open visit file**. Enter observations, download the completed file, and open it again on the original device. Review each proposed change. The original value is kept when edits conflict unless you select the incoming value.
 
-Records live in this browser on this device. The example sites look up a map window around the plot in Bangkok’s building inventory. Drawn and imported custom plots use the local map until you choose **Site context → Check city buildings**. If the city service is unavailable, choose **Retry city lookup** after reconnecting. Private browsing and storage limits may make them temporary. No invitations or emails are sent. A visit file includes the option label, road and gate assumptions, mapped reference names, assignees and site notes. Share it only with the project team. It omits geometry, private decision notes, rule calculations and the other saved options. A CSV or a visit file cannot restore a complete study. Use the GeoJSON for custom geometry.
+5. For a design handoff, choose **Project review → Saved studies → Download project**. Select the options to take with you. Open the resulting `.project.json` on another device with **Open project file**. The preview identifies existing options. An exact match is skipped. A changed version can be added as a separate copy. Reopening runs the current checks. Municipal boundaries still require a fresh lookup.
+
+Project files contain private study details including editable coordinates, internal notes, assignments and recorded observations. Keep them within the team. Use a visit file to collect field notes without sharing the full design. A file can include up to 64 options and 4 MB of data. Each comparison and check in a received file is a dated observation supplied by its author.
+
+Records live in this browser on this device. The example sites look up a map window around the plot in Bangkok’s building inventory. Drawn and imported custom plots use the local map until you choose **Site context → Check city buildings**. If the city service is unavailable, choose **Retry city lookup** after reconnecting. Private browsing and storage limits may make them temporary. No invitations or emails are sent. A visit file includes the option label, road and gate assumptions, mapped reference names, assignees and site notes. Share it only with the project team. It omits geometry, private decision notes, rule calculations and the other saved options. Use a project file to resume the saved options, a CSV for a meeting register and GeoJSON for exchanging a single boundary.
 
 ### Drawing handoff
 
@@ -110,6 +114,9 @@ node tests/story-browser.mjs http://127.0.0.1:4173/
 node tests/source-browser.mjs http://127.0.0.1:4173/
 node tests/nearby-browser.mjs http://127.0.0.1:4173/
 node tests/visit-browser.mjs http://127.0.0.1:4173/
+node tests/project-browser.mjs http://127.0.0.1:4173/
+# Requires Chrome and the Playwright WebKit runtime
+node tests/quantity-browser.mjs http://127.0.0.1:4173/
 drawings=$(mktemp -d)
 Y4_QA_OUTPUT="$drawings" node tests/print-browser.mjs http://127.0.0.1:4173/
 uv run tests/check_drawing_scale.py "$drawings"

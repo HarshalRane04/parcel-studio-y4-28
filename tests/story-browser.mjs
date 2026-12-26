@@ -32,7 +32,18 @@ try {
     const pos=await p.locator('#practice h2').boundingBox()
     assert.ok(pos.y>=0 && pos.y<400,JSON.stringify({role,pos}))
     await fit(p)
+    await shot(p,'practice-'+role)
     if(role==='developer')await shot(p,'developer-deeplink')
+    const download=p.waitForEvent('download')
+    await p.locator('[data-example]:visible .case-file [download]').click()
+    const example=await download
+    const file=JSON.parse(await readFile(await example.path(),'utf8'))
+    assert.equal(file.format,'Parcel Studio project 1')
+    const sourceName={developer:'shortlist',architect:'entrance',site:'gates'}[role]
+    const source=await readFile(new URL('../public/project/'+sourceName+'.project.json',import.meta.url))
+    assert.deepEqual(await readFile(await example.path()),source,'example file bytes')
+    assert.equal(file.studies.length,{developer:2,site:4,architect:3}[role])
+    assert.ok(file.studies.every(s=>!s.visit&&s.actions.every(a=>a.state==='Open'&&!a.due&&!a.note)))
   }
   await p.locator('button[data-job=developer]').click()
   if(!p.url().startsWith('file:'))assert.equal(new URL(p.url()).searchParams.get('role'),'developer')
@@ -54,6 +65,7 @@ try {
   const bytes=await readFile(await pdf.path())
   assert.equal(bytes.subarray(0,5).toString(),'%PDF-')
   assert.ok(bytes.length>100000)
+  assert.deepEqual(bytes,await readFile(new URL('../public/project/brief.pdf',import.meta.url)),'project brief bytes')
   const offline=await context(false)
   await offline.goto(story())
   await offline.locator('noscript .design-tile').first().waitFor()

@@ -132,6 +132,15 @@
     <div class="rv-fresh" hidden>Model evidence changed while this review was open.<button type="button" class="text-btn" data-rv="refresh">Refresh study</button></div>
     <div class="rv-content"></div>
     <div class="rv-foot"><span role="status"></span><span class="rv-local"></span></div>
+    <input hidden type="file" id="project-file" accept=".json,application/json" aria-label="Select a project file">
+    <dialog id="project-dialog" aria-labelledby="transfer-title">
+      <div class="rv-top"><h2 tabindex="-1" id="transfer-title">Project file</h2><button type="button" class="quiet-icon" data-transfer="cancel" aria-label="Close project transfer"><i data-lucide="x"></i></button></div>
+      <div class="walk-content"></div>
+      <div class="walk-foot">
+        <div class="transfer-count"><span role="status"></span><button type="button" class="text-btn" data-transfer="all">Select all</button></div>
+        <div class="rv-tools"><button type="button" class="rv-btn" data-transfer="cancel">Cancel</button><button type="button" class="rv-btn primary" data-transfer="apply">Download file</button></div>
+      </div>
+    </dialog>
     <input hidden type="file" id="visit-file" accept=".json,application/json" aria-label="Select a visit file">
     <dialog id="visit-dialog" aria-labelledby="visit-title">
       <div class="rv-top"><h2 tabindex="-1" id="visit-title">Site visit</h2><button type="button" class="quiet-icon" data-walk="close" aria-label="Close visit"><i data-lucide="x"></i></button></div>

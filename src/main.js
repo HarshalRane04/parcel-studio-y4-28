@@ -622,13 +622,13 @@ function undoOrRedo(back){
   if(!from.length){notice(back?'No earlier edit.':'No later edit.');return;}
   to.push(clone(input));input=from.pop();editStart=null;editRing=-1;mode='orbit';recalculate();scene?.fit();
 }
-async function preset(id,brief=null){
+async function preset(id,brief=null,fromLink=false){
   parcelRequest?.abort();
   const s=data.sites.find(v=>v.id===id);if(!s)return;
   mode='orbit';editStart=null;editRing=-1;view='3d';highlight=null;
   const fetchBoundary=!s.plot?.length&&s.boundaryClass==='municipal-parcel';
   if(fetchBoundary)boundaryStatus.set(id,'loading');
-  change(()=>{input={...defaults(s),use:input.use,target:input.target,development:input.development};
+  change(()=>{input=fromLink?defaults(s):{...defaults(s),use:input.use,target:input.target,development:input.development};
     if(brief)try{input=readBrief(brief,input)??input;}
     catch{notice('The shared settings could not be read. Showing the original study plot.');}
   });scene?.fit();
@@ -1015,8 +1015,23 @@ document.addEventListener('click',e=>{
     case 'save-cad':case 'save-sheets':case 'save-brief':case 'save-plot':case 'save-report':case 'save-csv':save(action);break;
   }
 });
-document.addEventListener('focusin',e=>{if(e.target.matches('input[type=number]'))gestureStart=clone(input);});
-document.addEventListener('focusout',e=>{if(e.target.matches('input[type=number]')){remember(gestureStart);gestureStart=null;}});
+// A trackpad scroll can pass over a focused number and silently step it.
+// Commit the edit before scrolling, preserving the normal page and model gestures.
+function finishNumberEdit(event) {
+  if (!event.ctrlKey && event.deltaY && document.activeElement?.matches('input[type=number]')) {
+    document.activeElement.blur();
+  }
+}
+document.addEventListener('focusin',e=>{
+  if(!e.target.matches('input[type=number]'))return;
+  gestureStart=clone(input);
+  document.addEventListener('wheel',finishNumberEdit,{capture:true,passive:true});
+});
+document.addEventListener('focusout',e=>{
+  if(!e.target.matches('input[type=number]'))return;
+  document.removeEventListener('wheel',finishNumberEdit,true);
+  remember(gestureStart);gestureStart=null;
+});
 document.addEventListener('input',e=>{
   const el=e.target;
   if(el.id in numericIds){updateProp(numericIds[el.id],numericField(el));recalculate();}
@@ -1168,7 +1183,8 @@ function reopenObservation(s){
   window.scrollTo({top:0,behavior:'instant'});
   notice('Reopened '+s.label+'. Checks use the current evidence.');
 }
-const reviewDesk=createReviewDesk({capture:captureReview,restore:reopenObservation,notice});
+const reviewDesk=createReviewDesk({capture:captureReview,restore:reopenObservation,notice,
+  catalog:{origin:initialData.origin,sites:[...originalSites,...studySites]}});
 const entry=new URLSearchParams(location.search);
 unitView=createCornerUnitView($('corner-unit-plans'),{
   onChange:choice=>selectUnitChoice(choice),
@@ -1181,8 +1197,6 @@ window.addEventListener('popstate',()=>{
   if(params.get('panel')==='units')openUnitStudy(unitChoiceFrom(params),false);
   else closeUnitStudy(false);
 });
-const requestedPlot=data.sites.find(site=>site.id===entry.get('plot'));
-const requestedDesign=entry.get('design');
 const resumed=returnedWorkspace(entry);
 if(resumed){
   if(resumed.supplied?.boundaryClass==='supplied'&&resumed.supplied.id===resumed.input.siteId){
@@ -1197,21 +1211,53 @@ if(resumed){
   if(resumed.unitChoice)unitChoice=resumed.unitChoice;
   recalculate();scene.fit();
   if(entry.get('panel')==='units')openUnitStudy(unitChoice,false);
-}else{
-if(['low','step','court','pavilion','local-court','local-bar'].includes(requestedDesign))designId=requestedDesign;
-if(requestedPlot)preset(requestedPlot.id,entry.get('panel')==='units'?null:location.hash);else recalculate();
-if(['3d','plan','section','floors'].includes(entry.get('view'))){
-  view=entry.get('view');if(view==='floors'){floorIndex=Math.max(0,parseInt(entry.get('floor'),10)-1||0);cutaway=entry.get('cut')==='1';}
-  if(committed===revision)render();
+}else applyStudyLink(entry);
+
+function applyStudyLink(params){
+  const site=data.sites.find(s=>s.id===params.get('plot'));
+  const id=params.get('design');
+  const units=params.get('panel')==='units';
+  designId=['low','step','court','pavilion','local-court','local-bar'].includes(id)?id:'low';
+  floorIndex=0;cutaway=false;
+  if(site)preset(site.id,units?null:location.hash,true);
+  else recalculate();
+  if(['3d','plan','section','floors'].includes(params.get('view'))){
+    view=params.get('view');
+    if(view==='floors'){
+      floorIndex=Math.max(0,parseInt(params.get('floor'),10)-1||0);
+      cutaway=params.get('cut')==='1';
+    }
+    if(committed===revision)render();
+  }
+  if(params.get('plot')==='custom')notice('The edited boundary is unavailable in this tab. Showing the Soi 13 starting plot.');
+  const variant=params.get('variant');
+  if(site&&id?.startsWith('local-')&&/^[a-zA-Z0-9-]{1,100}$/.test(variant??'')){
+    input.reviewedOptions={[id]:variant};recalculate();
+  }
+  if(params.get('existing')==='assume-removal'){input.contextClearance='assume-removal';recalculate();}
+  if(units)openUnitStudy(unitChoiceFrom(params),false);
 }
-if(entry.get('plot')==='custom')notice('The edited boundary is unavailable in this tab. Showing the Soi 13 starting plot.');
-const selectedVariant=entry.get('variant');
-if(requestedPlot&&requestedDesign?.startsWith('local-')&&/^[a-zA-Z0-9-]{1,100}$/.test(selectedVariant??'')){
-  input.reviewedOptions={[requestedDesign]:selectedVariant};recalculate();
-}
-if(entry.get('existing')==='assume-removal'){input.contextClearance='assume-removal';recalculate();}
-if(entry.get('panel')==='units')openUnitStudy(unitChoiceFrom(entry),false);
-}
+
+// Two shared briefs can have the same path and query. In that case the
+// browser keeps this document, including the previous model, on navigation.
+window.addEventListener('hashchange',event=>{
+  const old=new URL(event.oldURL),next=new URL(event.newURL);
+  const isBrief=u=>new URLSearchParams(u.hash.slice(1)).get('study')==='1';
+  if(next.href!==location.href||old.search!==next.search||old.pathname!==next.pathname)return;
+  if(!isBrief(next)&&(next.hash||!isBrief(old)))return;
+  const params=next.searchParams;
+  if(params.get('panel')==='units'||!data.sites.some(s=>s.id===params.get('plot')&&s.boundaryClass!=='supplied'))return;
+  if(mode!=='orbit'||document.querySelector('.rv-edit-form,#visit-dialog[open],#project-dialog[open]')){
+    notice('Finish the current edit before opening a shared study.');
+    try{history.replaceState(history.state,'',old.href);}catch{}
+    return;
+  }
+  document.activeElement?.blur();
+  clearMapReference();hidePicker();closePanel();
+  if($('review-dialog').open)$('review-dialog').close();
+  entryTool=params.get('panel');
+  applyStudyLink(params);
+});
 if(entry.has('studyReturn')){
   const url=new URL(location.href);url.searchParams.delete('studyReturn');
   if(unitMode)setUnitUrl();
