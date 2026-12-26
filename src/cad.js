@@ -9,7 +9,7 @@ import clipping from 'polygon-clipping'
 import {intersectingBuildings} from './parcel-controls.js'
 
 const colours={
-  SITE:7,HOLE:1,FRONTAGE:30,SECOND:5,WATER:4,KEPT:14,MAPPED:8,APPROACH:40,NOTE:7,
+  SITE:7,HOLE:1,FRONTAGE:30,SECOND:5,WATER:4,KEPT:14,'KEPT-VOID':14,MAPPED:8,APPROACH:40,NOTE:7,
   PLATE:3,VOID:1,DOOR:30,GLASS:4,WALL:7,STAIR:34,ROOM:94,FIXTURE:9,SERVICE:5,COMMON:8,TEXT:7
 }
 const angle=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI
@@ -65,7 +65,7 @@ export function cadDrawing({input,result,design,unit,activeFloor=0,data}){
   const kept=new Set()
   for(const b of input.retainedBuildings??[]){
     loop(b.ring,'KEPT')
-    for(const r of b.holes??[])loop(r,'HOLE')
+    for(const r of b.holes??[])loop(r,'KEPT-VOID')
     kept.add(b.id)
   }
   // Use only the distributable base layer for map context. The transient city

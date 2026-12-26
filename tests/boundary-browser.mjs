@@ -1,0 +1,198 @@
+// Exercise typed, pasted, exported and imported boundaries in the built app.
+import assert from 'node:assert/strict'
+import {chromium,webkit} from '@playwright/test'
+import {readFile,mkdir,mkdtemp} from 'node:fs/promises'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import data from '../src/site-data.json' with {type:'json'}
+import registry from '../src/parcel-library.json' with {type:'json'}
+import {boundaryCSV} from '../src/boundary-file.js'
+
+const root=process.argv[2]||'http://127.0.0.1:4373/'
+const folder=process.env.Y4_QA_OUTPUT||await mkdtemp(join(tmpdir(),'parcel-boundary-'))
+await mkdir(folder,{recursive:true})
+const engine=process.env.Y4_QA_BROWSER==='webkit'?webkit:chromium
+const browser=await engine.launch(engine===chromium&&process.platform==='darwin'?{channel:'chrome'}:{})
+const ctx=await browser.newContext({viewport:{width:1380,height:946},acceptDownloads:true,reducedMotion:'reduce'})
+const page=await ctx.newPage()
+const errors=[],calls=[]
+page.on('pageerror',e=>errors.push(e.message))
+await ctx.route('**/*',r=>{
+  const url=new URL(r.request().url())
+  if(url.origin===new URL(root).origin||!/^https?:/.test(url.protocol))return r.continue()
+  calls.push(url.pathname)
+  return r.fulfill({status:503,headers:{'access-control-allow-origin':'*'},body:'{}'})
+})
+page.setDefaultTimeout(6500)
+const el=s=>page.locator(s)
+const sub=s=>el('#boundary-dialog '+s)
+const action=x=>el('[data-action="'+x+'"]').click()
+const button=x=>sub('[data-bf='+x+']')
+const ready=()=>el('#app[data-calculating=false]').waitFor()
+const open=async()=>{
+  await action('plot-menu')
+  await el('#menu [data-action="boundary-file"]').click()
+  await el('#boundary-dialog[open]').waitFor()
+}
+const snap=async k=>page.screenshot({path:join(folder,k+'.png')})
+const download=async actionId=>{
+  await el('[data-nav-tool=export]').click()
+  const pending=page.waitForEvent('download')
+  await action(actionId)
+  const file=await pending
+  return {name:file.suggestedFilename(),mimeType:'application/octet-stream',buffer:await readFile(await file.path())}
+}
+const upload=async file=>{
+  const pending=page.waitForEvent('filechooser')
+  await button('pick').click()
+  await (await pending).setFiles(file)
+}
+const widths=async name=>{
+  for(const width of [1350,780,751,720,390,320]){
+    await page.setViewportSize({width,height:width<700?783:920})
+    if(width===390||width===1350)await snap(name+width)
+    const errors=await page.evaluate(()=>[...document.querySelectorAll('#boundary-dialog,#boundary-dialog header,#boundary-dialog footer,.bf-body,.bf-drawing,.bf-fields,.bf-front,.bf-plan,.bf-metrics,.bf-drawing details')]
+      .filter(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+1).map(e=>[e.className||e.tagName,e.clientWidth,e.scrollWidth]))
+    assert.deepEqual(errors,[],width+' px · '+name)
+  }
+  await page.setViewportSize({width:1380,height:946})
+}
+const read=async s=>(await el(s).innerText()).trim()
+const load=async params=>{
+  await page.goto(new URL('?plot='+params,root).href)
+  await ready()
+  await page.evaluate(()=>document.fonts.ready)
+}
+const apply=async()=>{
+  assert.equal(await button('next').isDisabled(),true)
+  await sub('[name=confirm]').check()
+  assert.equal(await button('next').isDisabled(),false)
+  await button('next').click()
+  await el('#boundary-dialog').waitFor({state:'hidden'})
+  await ready()
+}
+try{
+  await load('B&panel=boundary&example=shift')
+  await sub('.bf-plan').waitFor()
+  assert.match(await read('#bf-title'),/Same area/)
+  assert.match(await read('.bf-delta'),/19.00 m² added · 19.00 m² removed/)
+  await widths('example')
+  await apply()
+  assert.equal(await el('#site-select').inputValue(),'custom')
+  await load('B')
+  const points=await download('save-points')
+  const dxf=await download('save-cad')
+  assert.match(points.name,/EPSG32647\.csv$/)
+  assert.match(dxf.name,/\.dxf$/)
+  assert.equal(points.buffer.toString('utf8').trim(),boundaryCSV(data.sites[0],data.origin).trim())
+  await open()
+  await widths('start')
+  await sub('textarea').fill('1,2\n3,4\n5,6')
+  await button('next').click()
+  assert.match(await read('#boundary-dialog [role=status]'),/Outside/)
+  await upload({...dxf,buffer:Buffer.from(dxf.buffer.toString().replace(/\$INSUNITS\s+70\s+6/,'$INSUNITS\n70\n4'))})
+  await sub('.bf-error').filter({hasText:'metres'}).waitFor()
+  await upload(dxf)
+  await sub('.bf-plan').waitFor()
+  assert.match(await read('.bf-source'),/C-SITE/)
+  assert.equal(await sub('[name=front]').inputValue(),'0')
+  assert.equal(await sub('[name=width]').inputValue(),'5.4')
+  await sub('summary').click()
+  await widths('dxf')
+  await button('back').click()
+  await upload(points)
+  await sub('.bf-plan').waitFor()
+  await page.keyboard.press('Escape')
+  assert.equal(await el('#site-select').inputValue(),'B')
+  await open()
+  await button('example').click()
+  await button('next').click()
+  await sub('[name=confirm]').check()
+  await sub('[data-line="1"]').click()
+  assert.equal(await sub('[name=confirm]').isChecked(),false)
+  assert.equal(await sub('[name=front]').inputValue(),'1')
+  await sub('[name=front]').selectOption('0')
+  await button('back').click()
+  const before=data.sites[0]
+  const shift={plot:before.plot.map(([x,y])=>[x+1,y]),holes:[]}
+  await sub('textarea').fill(boundaryCSV(shift,data.origin))
+  await button('next').click()
+  assert.equal(await sub('[name=front]').inputValue(),'')
+  assert.equal(await sub('[name=width]').inputValue(),'')
+  assert.doesNotMatch(await read('.bf-delta'),/0\.00 m² added/)
+  await sub('[name=front]').selectOption('0')
+  await sub('[name=width]').fill('5.2')
+  await widths('shift')
+  calls.length=0
+  await apply()
+  assert.equal(await el('#site-select').inputValue(),'custom')
+  assert.equal(await el('#road-status').inputValue(),'unknown')
+  assert.equal(await el('#road-width').inputValue(),'5.2')
+  assert.match(await read('#parcel-area'),/365/)
+  assert.match(await read('#boundary-basis'),/unverified/i)
+  const report=JSON.parse((await download('save-report')).buffer)
+  assert.equal(report.result.designs.length,6)
+  assert.ok(report.result.designs.every(d=>d.checks.length>0))
+  assert.equal(report.parcel.properties.site,'custom')
+  assert.equal(report.parcel.properties.settings.roadWidth,5.2)
+  assert.ok(!page.url().includes('67339'))
+  assert.deepEqual(calls.filter(c=>/CPUD_Basemap/i.test(c)),[])
+  await action('plot-menu')
+  await action('undo')
+  await ready()
+  assert.equal(await el('#site-select').inputValue(),'B')
+  assert.equal(await el('#road-status').inputValue(),'registered')
+  await load('CORNER-71')
+  const corner=await download('save-cad')
+  await open()
+  await upload(corner)
+  await sub('.bf-plan').waitFor()
+  assert.match(await read('.bf-impact'),/1 retained building/)
+  assert.equal(await sub('[name=second]').inputValue(),'1')
+  await sub('[name=second]').selectOption('0')
+  await sub('[name=confirm]').check()
+  assert.equal(await button('next').isDisabled(),true)
+  await sub('[name=second]').selectOption('1')
+  await widths('corner')
+  await apply()
+  const revised=JSON.parse((await download('save-report')).buffer)
+  assert.equal(revised.parcel.properties.settings.retainedBuildings.length,1)
+  assert.equal(revised.parcel.properties.settings.secondRoad.status,'unknown')
+  assert.equal(revised.parcel.properties.settings.retainedGfaConfirmed,false)
+  await open()
+  await upload(points)
+  await sub('.bf-plan').waitFor()
+  assert.equal(await sub('[name=basis]').inputValue(),'new')
+  assert.equal(await sub('[name=second]').isVisible(),false)
+  await sub('[name=front]').selectOption('0')
+  await sub('[name=width]').fill('5.4')
+  await apply()
+  const replaced=JSON.parse((await download('save-report')).buffer)
+  assert.equal(replaced.parcel.properties.settings.retainedBuildings.length,0)
+  assert.equal(replaced.parcel.properties.settings.secondRoad,null)
+  assert.equal(replaced.parcel.properties.settings.roadStatus,'unknown')
+  const slot=registry.sites.find(s=>s.boundaryClass==='registry-only')
+  await load(slot.id)
+  await open()
+  await upload(points)
+  await sub('.bf-plan').waitFor()
+  assert.equal(await sub('[name=basis]').inputValue(),'new')
+  await sub('[name=basis]').selectOption('attach')
+  assert.ok((await read('.bf-impact')).includes(slot.name))
+  await sub('[name=front]').selectOption('1')
+  await sub('[name=width]').fill('6.25')
+  await apply()
+  assert.equal(await el('#site-select').inputValue(),'user-'+slot.id)
+  assert.equal(await el('#road-status').inputValue(),'unknown')
+  assert.equal(await el('#road-width').inputValue(),'6.25')
+  assert.match(await read('#boundary-basis'),/unverified/i)
+  const attached=JSON.parse((await download('save-report')).buffer)
+  assert.equal(attached.parcel.properties.originSite,slot.id)
+  assert.equal(attached.parcel.properties.settings.frontEdge,1)
+  assert.deepEqual(errors,[])
+  console.log('Boundary preview, CSV, DXF, shifted site, undo, corner retention, new site and privacy passed')
+}catch(err){
+  await snap('failure')
+  console.error(await sub('[role=status]').innerText().catch(()=>''),errors)
+  throw err
+}finally{await browser.close()}

@@ -1,0 +1,100 @@
+#boundary-dialog {
+  --pad:24px; width:min(530px,95vw); max-width:none; max-height:94dvh;
+  background:#fffefa; color:#17372f; border:1px solid #c7d2c8; padding:0;
+  border-radius:12px; font-size:14px; line-height:1.48; margin:auto; inset:0;
+  box-shadow:0 15px 70px #00160e32; font-variant-numeric:tabular-nums
+}
+#boundary-dialog.bf-review {width:min(890px,95vw)}
+#boundary-dialog[open] {display:flex;flex-direction:column}
+#boundary-dialog::backdrop {background:#071e1b80}
+#boundary-dialog header,#boundary-dialog footer,.bf-paste,.bf-file {
+  display:flex;align-items:center;justify-content:space-between;gap:12px
+}
+#boundary-dialog header {padding:12px var(--pad);border-bottom:1px solid var(--line)}
+#boundary-dialog h2 {font-size:21px;font-weight:660;letter-spacing:-.6px;margin:0;outline:none}
+#boundary-dialog header button {font-size:25px;width:34px;height:34px;line-height:1;border-radius:5px}
+#boundary-dialog header button:hover {background:#e8eee9}
+.bf-body {min-height:0;overflow:auto;overscroll-behavior:contain;padding:20px var(--pad)}
+#boundary-dialog p {margin:0;color:#496157;overflow-wrap:anywhere}
+#boundary-dialog label {display:grid;gap:5px;font-weight:640;min-width:0}
+#boundary-dialog .bf-btn {
+  min-height:38px;padding:8px 14px;border-radius:6px;font-weight:650;white-space:nowrap;
+  border:1px solid #b6c3b9;background:white;color:var(--deep);font-size:13.5px
+}
+#boundary-dialog .bf-btn:hover:not(:disabled) {background:#f3f6f2;border-color:var(--green)}
+#boundary-dialog .bf-primary {background:#163e35;border-color:#163e35;color:white}
+#boundary-dialog .bf-primary:hover:not(:disabled) {background:#235648}
+.bf-file {padding:16px;margin:17px 0 21px;border:1px solid #cbd6cb;border-radius:8px;background:#f2f5ef}
+#boundary-dialog small {display:block;font-size:12.5px;color:#4e6359;font-weight:480}
+.bf-paste button {text-decoration:underline;text-underline-offset:3px;color:var(--green);font-weight:650;font-size:13px;padding:3px 0}
+#boundary-dialog textarea,#boundary-dialog select,#boundary-dialog input[type=number] {
+  min-width:0;width:100%;background:white;border:1px solid #aebfb3;color:#1c3b32;border-radius:5px;
+  font:inherit;font-weight:490;padding:8px;min-height:40px
+}
+#boundary-dialog textarea {margin:6px 0 0;height:115px;resize:vertical;line-height:1.6;font-size:13px;font-family:ui-monospace,monospace}
+#boundary-dialog textarea:focus {outline:2px solid var(--green);outline-offset:1px}
+#boundary-dialog details {font-size:13px;margin-top:12px}
+#boundary-dialog summary {font-weight:660;color:#245847;cursor:pointer;padding:4px 0}
+#boundary-dialog details p {margin:8px 0}
+#boundary-dialog footer {border-top:1px solid var(--line);padding:13px var(--pad);font-size:13px}
+#boundary-dialog footer>div {display:flex;gap:8px}
+#boundary-dialog .bf-error {color:#973406;font-weight:550}
+.bf-layout {display:grid;grid-template-columns:1.13fr 1fr;gap:24px;align-items:start}
+.bf-layout>div {min-width:0}
+.bf-plan {
+  background-color:#eef2e9;
+  background-image:linear-gradient(to right,#2c574312 1px,transparent 1px),linear-gradient(to bottom,#2c574312 1px,transparent 1px);
+  background-size:20px 20px;border:1px solid #ccd7cc;border-radius:7px 7px 0 0;overflow:hidden
+}
+.bf-plan svg {width:100%;display:block;font-size:11px;font-weight:700}
+.bf-plan [data-line] {cursor:pointer}
+.bf-plan [data-line]:hover {stroke:#b953233b;stroke-width:13}
+.bf-legend {padding:9px 12px;display:flex;align-items:center;gap:7px 14px;flex-wrap:wrap;background:white;font-size:12px;
+  border:1px solid #ccd7cc;border-top:0;border-radius:0 0 7px 7px;font-weight:600}
+.bf-legend span {display:inline-flex;align-items:center;gap:6px}
+.bf-legend span:before {content:"";width:13px;border-top:3px solid var(--key,#174f3a)}
+.bf-legend .bf-before:before {border-top:2px dashed #435d71}
+.bf-legend .bf-kept:before {border:1px solid #88755e;background:#d6c2a5;height:8px;width:10px}
+.bf-metrics {display:grid;grid-template-columns:1.15fr 1fr;margin:17px 0}
+.bf-metrics>div+div {border-left:1px solid var(--line);padding-left:18px}
+.bf-metrics b {font-weight:650;letter-spacing:-.7px;font-size:clamp(20px,2.2vw,26px);overflow-wrap:anywhere}
+.bf-delta {display:flex;gap:4px 12px;justify-content:space-between;flex-wrap:wrap;
+  font-size:12.5px;border-block:1px solid var(--line);color:#40534c;padding:9px 0}
+.bf-fields {display:flex;flex-direction:column;gap:13px;font-size:13.5px}
+#boundary-dialog .bf-source {color:var(--deep);font-size:15px;margin-bottom:-9px}
+.bf-front {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(120px,1fr);gap:10px}
+#boundary-dialog .bf-check {grid-template-columns:18px auto;font-weight:520;gap:9px;align-items:start;cursor:pointer;
+  border-top:1px solid var(--line);padding-top:15px}
+#boundary-dialog .bf-check input {margin:1px 0;appearance:auto;height:17px;width:17px;accent-color:#174638}
+#boundary-dialog table {border-collapse:collapse;width:100%;font-size:12px}
+#boundary-dialog :is(th,td) {font-weight:500;padding:6px 2px;text-align:right;border-bottom:1px solid var(--line)}
+#boundary-dialog th {font-weight:700}
+#boundary-dialog :is(th,td):first-child {text-align:left}
+@media(max-width:750px) {
+  #boundary-dialog {--pad:16px;max-height:95dvh}
+  #boundary-dialog header {padding-block:9px}
+  #boundary-dialog h2 {font-size:19px}
+  .bf-body {padding-block:16px}
+  .bf-layout {grid-template-columns:minmax(0,1fr);gap:20px}
+  #boundary-dialog footer {align-items:stretch;flex-direction:column;gap:8px;padding-block:10px}
+  #boundary-dialog footer>div {justify-content:end}
+  .bf-review footer .bf-primary {flex:1}
+  #boundary-dialog table {font-size:11px}
+  #boundary-dialog .bf-paste {flex-wrap:wrap;gap:4px 8px}
+  .bf-file {padding:12px;gap:8px;flex-wrap:wrap}
+  #boundary-dialog .bf-front {grid-template-columns:1.2fr 1fr;font-size:13px}
+  #boundary-dialog select,#boundary-dialog input[type=number],#boundary-dialog textarea {font-size:16px}
+}
+@media(max-width:380px) {
+  #boundary-dialog {--pad:12px}
+  #boundary-dialog .bf-front {grid-template-columns:1fr}
+  #boundary-dialog table {font-size:10px}
+}
+@media(max-height:530px) and (orientation:landscape) {
+  #boundary-dialog {max-height:98dvh}
+  #boundary-dialog header,#boundary-dialog footer {padding-block:6px}
+  #boundary-dialog footer {align-items:center;flex-direction:row}
+}
+#menu.popup {max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:contain}
+.bf-legend :is(.bf-gain,.bf-loss):before {background:#6eb093;height:9px;width:11px;border:none}
+.bf-legend .bf-loss:before {background:repeating-linear-gradient(135deg,#ffe7cb 0,#ffe7cb 3px,#c68056 3px,#c68056 4px)}

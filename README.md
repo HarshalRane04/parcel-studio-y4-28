@@ -1,8 +1,8 @@
 # Parcel Studio
 
-[Open the project story](https://y4-bangkok-parcel-studio.oculus-rex-6266.chatgpt.site/project.html) · [Launch the studio](https://y4-bangkok-parcel-studio.oculus-rex-6266.chatgpt.site/) · [Read the two-page brief](public/project/brief.pdf)
+[Open the project story](https://y4-bangkok-parcel-studio.oculus-rex-6266.chatgpt.site/project) · [Launch the studio](https://y4-bangkok-parcel-studio.oculus-rex-6266.chatgpt.site/) · [Read the two-page brief](public/project/brief.pdf)
 
-[![A dimensioned three-storey housing proposal on the illustrative Soi 13 plot](public/project/cover.png)](https://y4-bangkok-parcel-studio.oculus-rex-6266.chatgpt.site/project.html)
+[![A dimensioned three-storey housing proposal on the illustrative Soi 13 plot](public/project/cover.png)](https://y4-bangkok-parcel-studio.oculus-rex-6266.chatgpt.site/project)
 
 I built Parcel Studio to help a landowner decide which idea to take to an architect. On Sangkhom Songkhro Soi 13 in Bangkok, four concepts reach the requested 200 m². All four overlap mapped roofs. Keeping the buildings changes the question to whether a new building and its entrance can fit together.
 
@@ -35,6 +35,25 @@ Records live in this browser on this device. The example sites look up a map win
 - **Export** offers HTML drawing sets for printing. Use A4 at **100%** with browser headers off. Measure the 50 mm calibration bar before scaling a print. At 200 m², the illustrated Soi 13 floor plans use 1:100 for the garden and stepped blocks, 1:125 for the side court and 1:150 for the pavilion. The corner sets use 1:400 site drawings and 1:50 floor plans. Read the scale on each sheet when the design changes.
 - Open the DXF in model space using metres. Coordinates are eastings and northings in WGS 84 / UTM zone 47N (EPSG:32647). Only the selected floor is initially visible. Thaw the other `A-Lnn-*` layers to inspect the remaining levels. A grid coordinate does not establish survey precision.
 - The office and visit workflows draw on [AIA guidance about schematic design](https://www.aia.org/resource-center/defining-the-architects-basic-services) and the site due diligence questions in [RICS guidance, Appendix A](https://www.rics.org/content/dam/ricsglobal/documents/to-be-sorted/valuation-of-development-property---first-edition.pdf). The Bangkok rule sources are listed separately under [data and survey evidence](DATA.md). This project makes no cost or valuation estimates.
+
+### Reviewing a revised boundary
+
+[Move the Soi 13 outline one metre east](https://y4-bangkok-parcel-studio.oculus-rex-6266.chatgpt.site/?plot=B&view=plan&panel=boundary&example=shift) to see why comparing area alone can miss a problem. Both outlines measure 365 m². The simulated revision takes in 19 m² of new ground and leaves out 19 m² from the previous plot. Test the selected road edge and check the building conflicts again.
+
+1. Save the current option. For a template choose **Export → Boundary points · CSV**. Beside **Edit plot**, open **More plot actions → Import DXF or coordinates**.
+2. Use a drawing or table in WGS 84 / UTM zone 47N (EPSG:32647), in metres. Confirm the datum with the source. This reader covers up to 500 vertices and files up to 2 MB within 7.5 km east or west and north or south of the study origin. The rule set still covers only Y.4-28.
+3. Preview the net area and exclusions. The dashed line marks the current outline. Green shows ground gained and orange hatching shows ground lost. Pick the frontage on the plan or by edge number. A matching edge may be preselected. For a register entry with no outline, choose **Attach to** only if the source matches its land number and sheet. The association remains unverified. Enter the width for any changed street and check any second road or water edge.
+4. **Revise this site** keeps the located buildings fixed in map coordinates and takes all boundary exclusions from the new file. Overlap makes this choice available. Check that both drawings refer to the same land. **Start a new site** takes the use, requested area, unit count and programme assumptions into a separate study. It clears previous road, bank, paving and retained inputs. Re-enter anything relevant.
+5. Confirm the source, apply the boundary and save a second option. The imported site stays custom. Check road status, retained floor area and current survey evidence independently. Use **Undo edit** to revert the change. The city building query stays off until requested for the custom site.
+
+| Input | Supported geometry |
+|---|---|
+| Spreadsheet | Paste two columns of easting and northing or open comma- or tab-separated rows. Optional headers include `Easting,Northing` and `Point,Easting,Northing`. Use a decimal point. Row order defines the boundary, and the studio closes the ring. |
+| Boundary CSV with exclusions | Use `Ring,Point,Easting,Northing` with the outer ring marked `C-SITE`. Put each exclusion in a separate contiguous group, starting with `C-HOLE-1` and continuing in order. Point IDs are labels. |
+| DXF | Use one isolated closed, straight, zero-width LWPOLYLINE in model space on the world XY plane at Z = 0. In a larger drawing, put the plot on `C-SITE` and title exclusions on `C-HOLE`. Other layers, including roof and road lines, stay out of the parcel. Retained-building voids export separately on `C-KEPT-VOID`. |
+| Other exchange formats | Choose **Import GeoJSON** for a WGS 84 polygon with longitude first, or **Open project file** for complete saved options. |
+
+CAD checks follow the Autodesk references for [polyline groups and bulges](https://help.autodesk.com/view/ACD/2025/ENU/?guid=GUID-748FC305-F3F2-4F74-825A-61F04D757A50), [drawing spaces](https://help.autodesk.com/cloudhelp/2024/ENU/AutoCAD-DXF/files/GUID-3610039E-27D1-4E23-B6D3-7E60B22BB5BD.htm) and [insertion units](https://help.autodesk.com/cloudhelp/2025/ENU/AutoCAD-Core/files/GUID-A58A87BB-482B-4042-A00A-EEF55A2B4FD8.htm). The studio requires an ASCII DXF with `$INSUNITS = 6` and absolute metre coordinates. Request a converted file when the source is a local grid, DWG, unitless drawing, curved parcel or another datum.
 
 ## Three cases to inspect
 
@@ -71,7 +90,7 @@ Open `dist/index.html` in a current desktop browser. In the portable download, u
 - Calculations and rendering use WGS 84 / UTM 47N grid metres. Buildings and roads use the same scale as the parcel. The planar section uses equal horizontal and vertical units. The ground surface and road datum are assumed level.
 - Each floor is clipped to the applicable envelope. A concave parcel can split into multiple buildable components. The single-building generator chooses a connected floor plate and preserves interior voids. Setback curves have a conservative polygonal approximation with less than 15 mm excess at a 3 m radius.
 - The four generic massing families use 3.2 m floor-to-floor heights. Context-specific massing uses its own recorded storey heights, and the measured corner dwelling plans use 3 m per storey. The office profile targets at most 240 m² and the housing profile at most 2,000 m², including declared retained floor area in each size budget. These are bounded concept studies. The generator does not establish the maximum development yield.
-- The interactive parcel supports a simple polygon with disjoint interior exclusions, up to 500 total vertices. The file chooser accepts WGS 84 Polygon geometry or individual Polygon features in a collection. Split separate land parcels before import. Invalid intersections and title exclusions produce a reason. Imports use longitude first. Export normalizes polygon winding and preserves the physical frontage and bank.
+- The interactive parcel supports a simple polygon with disjoint interior exclusions, up to 500 total vertices. The GeoJSON file chooser accepts WGS 84 Polygon geometry or individual Polygon features in a collection. Split separate land parcels before import. Invalid intersections and title exclusions produce a reason. GeoJSON imports use longitude first. Export normalizes polygon winding and preserves the physical frontage and bank.
 - Road widths, classifications, water-bank coincidence and the location of retained buildings need site evidence. The second-street flag refers corner and multi-road conditions for review. Unsupported occupancy, mixed uses, parking layouts, fire design, easements, survey grade and permit decisions require separate assessment. A failed design target and an unresolved legal check are displayed separately.
 - The Soi 13 outline is illustrative. The city register gives the street a 5.40–5.65 m width range. It does not fix either legal road edge at the plot. The site is shown with clearance assumed for redevelopment. Neighbouring heights come from estimates where supported and are shown flat where unknown. See [data and survey evidence](DATA.md) for dates, distances, sources and licences.
 
@@ -111,6 +130,7 @@ uv run tests/check_cad.py
 node tests/studio-browser.mjs http://127.0.0.1:4173/
 node tests/review-browser.mjs http://127.0.0.1:4173/
 node tests/story-browser.mjs http://127.0.0.1:4173/
+node tests/boundary-browser.mjs http://127.0.0.1:4173/
 node tests/source-browser.mjs http://127.0.0.1:4173/
 node tests/nearby-browser.mjs http://127.0.0.1:4173/
 node tests/visit-browser.mjs http://127.0.0.1:4173/
@@ -122,7 +142,7 @@ Y4_QA_OUTPUT="$drawings" node tests/print-browser.mjs http://127.0.0.1:4173/
 uv run tests/check_drawing_scale.py "$drawings"
 ```
 
-The geometry tests compare output coordinates against independent GEOS calculations. The drawing tests read the emitted DXFs and measure the rendered PDFs. They check consistency with the inputs, which can include illustrative or unverified data.
+The geometry tests compare output coordinates against independent GEOS calculations. The drawing tests re-import the emitted DXFs, open separately generated CAD examples, and measure the rendered PDFs. They check consistency with the inputs, which can include illustrative or unverified data.
 
 The pure solver and rule ledger are in `src/engine.js`. The metric model, software fallback and section are in `src/scene.js`. The source and evidence panel is in `src/inspect.js`. The data recipe and original study inputs are under `scripts/`. Runtime source links and the local map licence accompany every build.
 

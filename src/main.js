@@ -17,6 +17,8 @@ import { createScene,designAccent,renderPlanThumbnail } from './scene.js';
 import { renderInspector,renderMeasurements } from './inspect.js';
 import { resolveOfficialZone } from './zone-source.js';
 import { thaiLandArea,centre, geographic, exportedFeature, polygonChoices, importPlot, download } from './exchange.js';
+import {createBoundaryTool} from './boundary-view.js';
+import {boundaryCSV} from './boundary-file.js';
 import {createParcelControls} from './parcel-controls.js';
 import {loadBuildingArchive} from './building-archive.js';
 import {renderLegalReview,legalReviewRows} from './legal-review.js';
@@ -238,6 +240,10 @@ function finish(next,id){
     const tool=entryTool;entryTool=null;
     queueMicrotask(()=>reviewDesk.open(tool,true,entry.get('against')));
   }
+  if(entryTool==='boundary'){
+    entryTool=null;
+    queueMicrotask(()=>openBoundary(input,document.querySelector('[data-action=plot-menu]'),entry.get('example')==='shift',readSite()));
+  }
   if(['context','sources','export'].includes(entryTool)){
     const tool=entryTool;entryTool=null;
     queueMicrotask(()=>openPanel(tool,document.querySelector('.ps-tools [data-nav-tool="'+tool+'"]')));
@@ -264,7 +270,7 @@ function selectSites(){
   const option=new Option('Custom plot','custom');option.disabled=true;select.add(option);
 }
 function showParcelProof(){
-  const host=$('parcel-proof'),site=readSite(),signature=JSON.stringify([input.siteId,input.plot,result.valid,data.buildingArchive?.status,boundaryStatus.get(input.siteId)]);
+  const host=$('parcel-proof'),site=readSite(),signature=JSON.stringify([input.siteId,input.plot,input.holes,result.valid,data.buildingArchive?.status,boundaryStatus.get(input.siteId)]);
   if(host.dataset.key===signature)return;
   host.dataset.key=signature;host.replaceChildren();
   const disclosure=document.createElement('details'),title=document.createElement('summary');title.textContent='Plot dimensions & evidence';disclosure.append(title);
@@ -285,7 +291,9 @@ function showParcelProof(){
   ].filter(pair=>pair[1]).map(([label,url])=>({label,url})),...(site?.sourceUrl?[{label:'Original site record',url:site.sourceUrl}]:[])];
   for(const ref of links){if(!/^https?:\/\//.test(ref.url))continue;const a=document.createElement('a');a.href=ref.url;a.rel='noopener';a.target='_blank';a.textContent=ref.label??'Source record';disclosure.append(a);}
   if(site&&site.boundaryClass==='registry-only'){
-    const btn=document.createElement('button');btn.className='text-btn';btn.textContent='Attach a measured boundary';btn.dataset.action='import';disclosure.append(btn);
+    for(const [key,caption] of [['import','Attach a measured boundary'],['boundary-file','Import DXF or coordinates']]){
+      const btn=document.createElement('button');btn.className='text-btn';btn.textContent=caption;btn.dataset.action=key;disclosure.append(btn);
+    }
   }
   if(site?.id==='CORNER-71'){
     const map=document.createElement('a');map.href='./data/documents/Corner-reference-plan.pdf';map.target='_blank';map.rel='noopener';map.textContent='Open 1:400 corner reference plan (A4)';disclosure.append(map);
@@ -751,6 +759,10 @@ function openPanel(tab,opener=document.activeElement){
       const hasLevels=unitMode||floorStudy?.levels?.length;
       drawing.innerHTML='<b>'+(hasLevels?'CAD floor layers':'CAD site outline')+' · DXF</b><small>Metres · WGS 84 / UTM 47N. '+(hasLevels?'Level '+(level+1)+' is visible. Thaw the other A-L layers to switch floors.':'Parcel and frontage only. No footprint was placed.')+' Check the survey before use.</small>';
       content.querySelector('.export-choices')?.insertBefore(drawing,content.querySelector('[data-action=save-brief],[data-action=save-unit-layout]'));
+      const points=document.createElement('button');
+      points.dataset.action='save-points';
+      points.innerHTML='<b>Boundary points · CSV</b><small>Easting and northing in metres, EPSG:32647. Includes title exclusions. Review a revised file under More plot actions.</small>';
+      drawing.after(points);
     }
   }else if(tab!=='import')panelBody();
   if(!dialog.open){dialog.showModal();dialog.scrollTop=0;}
@@ -790,13 +802,13 @@ function showMenu(anchor,kind){
       const l=document.createElement('label');const c=document.createElement('input');c.type='checkbox';c.checked=layers[key];c.dataset.layer=key;l.append(c,document.createTextNode(label));menu.append(l);
     }
   }else {
-    const actions=[['draw','pen-tool','Draw new plot'],['draw-hole','vector-square','Draw title exclusion'],['import','file-up','Import GeoJSON'],['undo','undo-2','Undo edit'],['redo','redo-2','Redo edit'],['reset','rotate-ccw','Reset study']];
+    const actions=[['draw','pen-tool','Draw new plot'],['draw-hole','vector-square','Draw title exclusion'],['import','file-up','Import GeoJSON'],['boundary-file','table-2','Import DXF or coordinates'],['undo','undo-2','Undo edit'],['redo','redo-2','Redo edit'],['reset','rotate-ccw','Reset study']];
     for(const [key,icon,label] of actions){const b=document.createElement('button');b.dataset.action=key;b.innerHTML='<i data-lucide="'+icon+'"></i>'+label;b.disabled=(key==='undo'&&!undoStack.length)||(key==='redo'&&!redoStack.length);menu.append(b);}
     paintIcons(menu);
   }
   menu.hidden=false;const r=anchor.getBoundingClientRect();
   menu.style.left=Math.max(8,Math.min(innerWidth-menu.offsetWidth-8,r.right-menu.offsetWidth))+'px';
-  menu.style.top=Math.max(8,r.bottom+menu.offsetHeight>innerHeight-8?r.top-menu.offsetHeight-4:r.bottom+4)+'px';
+  menu.style.top=Math.max(8,Math.min(innerHeight-8-menu.offsetHeight,r.bottom+menu.offsetHeight>innerHeight-8?r.top-menu.offsetHeight-4:r.bottom+4))+'px';
 }
 function save(kind){
   if(committed!==revision){requestedExport={kind,siteId:input.siteId};notice('Finishing the current design calculation for export…');return;}
@@ -828,6 +840,7 @@ function save(kind){
     download(name+'-'+designId+'-drawings.html',study,'text/html;charset=utf-8');
   }
   if(kind==='save-brief')download(name+'-comparison.html',clientStudy({input,result,data,development}), 'text/html;charset=utf-8');
+  if(kind==='save-points')download(name+'-EPSG32647.csv','\ufeff'+boundaryCSV(input,data.origin),'text/csv;charset=utf-8');
   if(kind==='save-plot')download(name+'.geojson',JSON.stringify(exportedFeature(input,data.origin),null,2),'application/geo+json');
   if(kind==='save-report')download(name+'-results.json',JSON.stringify({format:'Y4 Studio feasibility 2',siteEvidence:reviewSite()?{origin:input.originSiteId??reviewSite().id,edited:!readSite()||readSite()?.boundaryClass==='supplied',evidence:reviewSite().evidence??null}:null,buildingArchive:data.buildingArchive??null,legalReview:Object.fromEntries(result.designs.map(d=>[d.id,legalReviewRows({result,input,designId:d.id,site:reviewSite()})])),created:new Date().toISOString(),zone:'Y.4-28',sceneSource:data.provenance,zoneEvidence:data.zoneKind,policyMismatch:!!data.policyMismatch,development,developmentAssumptions:input.development??{},interpretation:'Conditional on stated road, retained structure and project assumptions; review open checks before relying on capacities.',geometryCoordinates:'Floor rings in metres east/north relative to origin in EPSG:32647',origin:data.origin,parcel:exportedFeature(input,data.origin),result},null,2),'application/json');
   if(kind==='save-csv'){
@@ -841,6 +854,27 @@ function save(kind){
   }
   notice('Download prepared.');closePanel();
 }
+function attachBoundary(candidate,reference){
+  const {plot,holes,frontEdge,roadWidth}=candidate;
+  const attached={...reference,id:'user-'+reference.id,name:reference.name+' · supplied boundary',boundaryClass:'supplied',
+    titleSurveyed:false,roadEdgesSurveyed:false,refVerifiedZone:false,plot,holes,frontEdge,roadWidth,roadStatus:'unknown',
+    description:'User-supplied polygon associated with '+reference.name+'. The relationship to this register entry requires confirmation from the title survey.'};
+  data={...data,sites:[...data.sites.filter(s=>s.id!==attached.id),attached]};
+  candidate.siteId=attached.id;candidate.originSiteId=reference.id;candidate.roadStatus='unknown';selectSites();
+}
+const openBoundary=createBoundaryTool({origin:data.origin,apply(candidate,snapshot,reference){
+  if(JSON.stringify(input)!==snapshot)throw Error('The site changed during review. Reopen the updated boundary to compare it.');
+  const checked=solve(candidate,evidence(candidate));
+  if(!checked.valid)throw Error(checked.issues[0]);
+  if(reference)attachBoundary(candidate,reference);
+  parcelRequest?.abort();
+  clearMapReference();
+  closePanel();
+  mode='orbit';highlight=null;view='plan';editStart=null;editRing=-1;
+  change(()=>{input=candidate;});
+  scene?.fit();
+  notice('Custom boundary applied. Check road rights and existing buildings.');
+}});
 async function readRetained(file){
   if(!file)return;
   try{
@@ -874,12 +908,7 @@ async function readImport(file) {
         const candidate={...defaults(match??{id:'custom'}),siteId:match?.id??'custom',plot,holes,roadStatus:match?.roadStatus??'unknown',...settings};
         if(importedReference)candidate.originSiteId=importedReference.id;
         const checked=solve(candidate,evidence(candidate));if(!checked.valid)throw Error(checked.issues[0]);
-        if(reference){
-          const attached={...reference,id:'user-'+reference.id,name:reference.name+' · supplied boundary',boundaryClass:'supplied',
-            titleSurveyed:false,roadEdgesSurveyed:false,refVerifiedZone:false,plot,holes,
-            description:'User-supplied polygon associated with '+reference.name+'. The relationship to this register entry requires confirmation from the title survey.'};
-          data={...data,sites:[...data.sites.filter(s=>s.id!==attached.id),attached]};candidate.siteId=attached.id;candidate.originSiteId=reference.id;selectSites();
-        }
+        if(reference)attachBoundary(candidate,reference);
         closePanel();mode='orbit';editStart=null;editRing=-1;change(()=>{input=candidate;});scene.fit();notice('Parcel imported.');
       }catch(e){notice(e.message);}
     };
@@ -1010,9 +1039,13 @@ document.addEventListener('click',e=>{
     case 'reset':mode='orbit';editStart=null;editRing=-1;view='3d';designId='low';change(()=>{input=defaults(data.sites[0]);});scene.fit();break;
     case 'undo':undoOrRedo(true);break;case 'redo':undoOrRedo(false);break;
     case 'import':$('import-file').click();break;
+    case 'boundary-file':
+      if(mode!=='orbit'||unitMode){notice('Finish editing or return to the massing study first.');break;}
+      closePanel();
+      openBoundary(input,document.querySelector('[data-action=plot-menu]'),false,readSite());break;
     case 'expand':{const expanded=$('model-panel').classList.toggle('expanded');trigger.setAttribute('aria-label',expanded?'Restore model size':'Expand model');trigger.title=trigger.getAttribute('aria-label');trigger.replaceChildren(createElement(expanded?Minimize2:Maximize2,{class:'lucide','aria-hidden':'true'}));break;}
     case 'clear-highlight':highlight=null;render();break;
-    case 'save-cad':case 'save-sheets':case 'save-brief':case 'save-plot':case 'save-report':case 'save-csv':save(action);break;
+    case 'save-cad':case 'save-points':case 'save-sheets':case 'save-brief':case 'save-plot':case 'save-report':case 'save-csv':save(action);break;
   }
 });
 // A trackpad scroll can pass over a focused number and silently step it.
@@ -1059,7 +1092,7 @@ document.addEventListener('change',e=>{
   if(el.dataset.layer){layers[el.dataset.layer]=el.checked;model();}
 });
 document.addEventListener('keydown',e=>{
-  if($('review-dialog').open)return;
+  if($('review-dialog').open||$('boundary-dialog').open)return;
   if(e.key==='Escape'){if(pendingPicker||!$('design-picker').hidden)hidePicker(true);else if(!menu.hidden)closeMenu();else if(!dialog.open&&$('model-panel').classList.contains('expanded'))document.querySelector('[data-action=expand]').click();else if(!dialog.open&&mode!=='orbit')finishEdit(true);}
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'&&!e.target.matches('input,select,textarea')&&!dialog.open){e.preventDefault();undoOrRedo(!e.shiftKey);}
 });
@@ -1247,7 +1280,7 @@ window.addEventListener('hashchange',event=>{
   if(!isBrief(next)&&(next.hash||!isBrief(old)))return;
   const params=next.searchParams;
   if(params.get('panel')==='units'||!data.sites.some(s=>s.id===params.get('plot')&&s.boundaryClass!=='supplied'))return;
-  if(mode!=='orbit'||document.querySelector('.rv-edit-form,#visit-dialog[open],#project-dialog[open]')){
+  if(mode!=='orbit'||document.querySelector('.rv-edit-form,#visit-dialog[open],#project-dialog[open],#boundary-dialog[open]')){
     notice('Finish the current edit before opening a shared study.');
     try{history.replaceState(history.state,'',old.href);}catch{}
     return;

@@ -82,7 +82,10 @@ export function importPlot(feature,data) {
       return [e-data.origin.easting,n-data.origin.northing];
     });
   });
-  const match=data.sites.find(site=>ringOrder(plot,site.plot)&&matchingHoles(holes,site.holes));
+  // A private working copy must stay custom on re-import, even if its vertices
+  // reproduce a named site. Named studies can query public records on load.
+  const localCopy=feature.properties?.format==='Y4 Studio scenario v1'&&feature.properties.site==='custom';
+  const match=localCopy?undefined:data.sites.find(site=>ringOrder(plot,site.plot)&&matchingHoles(holes,site.holes));
   const settings={};
   if(feature.properties?.format==='Y4 Studio scenario v1') {
     for(const key of localFields)if(Object.hasOwn(feature.properties.settings??{},key))settings[key]=feature.properties.settings[key];

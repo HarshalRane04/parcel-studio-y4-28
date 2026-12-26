@@ -2,6 +2,7 @@
 import {writeFile,mkdir} from 'node:fs/promises'
 import {join} from 'node:path'
 import {cadDrawing} from '../src/cad.js'
+import {readBoundary,matchingEdge} from '../src/boundary-file.js'
 import {solveStudy} from '../src/solve-study.js'
 import {applyCityPlacementReview} from '../src/placement-records.js'
 import {cornerUnitCases} from '../src/corner-unit-layouts.js'
@@ -19,6 +20,11 @@ async function save(input,result,design,unit){
   const name=unit?'corner-'+unit.id:input.siteId+'-'+input.use+'-'+design.id
   const code=cadDrawing({data,input,result,design,unit,activeFloor})
   assert.doesNotMatch(code,/\bNaN\b|undefined|Infinity/)
+  const restored=readBoundary(code,'dxf',data.origin)
+  assert.equal(restored.holes.length,input.holes?.length??0)
+  assert.equal(restored.plot.length,input.plot.length)
+  for(const i of input.plot.keys())assert.equal(matchingEdge(input,restored,i),i)
+  assert.ok(Math.abs(restored.net-result.area)<.0002)
   await writeFile(join(folder,name+'.dxf'),code)
   const floors=unit?unit.floors.map(f=>({z:f.elevation,ring:unit.worldRing,rooms:f.spaces.filter(a=>a.kind==='unit').map(a=>a.area)})):
     design.floors.map((f,i)=>({z:f.bottom,ring:f.ring,rooms:(design.interiorSchedule?.rooms??[]).filter(a=>a.level===i+1).map(a=>a.interiorM2)}))

@@ -14,10 +14,50 @@ import ezdxf
 from shapely.geometry import Polygon
 
 
+def check_import(directory, origin):
+    # Write third-party CAD files from scratch. Both a plot and its exclusion
+    # survive model-space import. Paper space and building voids stay separate.
+    x, y = origin["easting"], origin["northing"]
+    outer = [(x-13.25,y+10), (x+12.1,y+8.12), (x+12.1,y-3.3),
+             (x+8.2,y-4.12), (x+7.8,y-9), (x-12.3,y-7.6)]
+    inner = [(x+1,y-1), (x-1,y-1), (x-1,y+1), (x+1,y+1)]
+    fixtures = []
+    for version in ["R2000", "R2007", "R2018"]:
+        for layered in [True, False]:
+            doc = ezdxf.new(version, units=6)
+            model = doc.modelspace()
+            name = directory / (version + ("-layers" if layered else "-single") + ".dxf")
+            model.add_lwpolyline(outer, close=True, dxfattribs={"layer": "C-SITE" if layered else "0"})
+            if layered:
+                model.add_lwpolyline(inner, close=True, dxfattribs={"layer": "C-HOLE"})
+                model.add_lwpolyline(outer, close=True, dxfattribs={"layer": "A-L01-PLATE"})
+                doc.layout().add_lwpolyline(inner, close=True, dxfattribs={"layer": "C-SITE"})
+            doc.saveas(name)
+            fixtures.append((name, Polygon(outer, [inner] if layered else []), layered))
+    script = """
+        import {readFileSync} from 'node:fs'
+        import {readBoundary} from './src/boundary-file.js'
+        import base from './src/site-data.json' with {type:'json'}
+        console.log(JSON.stringify(process.argv.slice(1).map(path=>
+          readBoundary(readFileSync(path,'utf8'),'dxf',base.origin))))
+    """
+    loaded = json.loads(subprocess.check_output([
+        "node", "--input-type=module", "-e", script, *[str(f[0]) for f in fixtures]
+    ]))
+    assert len(loaded) == len(fixtures)
+    for actual, (name, expected, layered) in zip(loaded, fixtures):
+        assert len(actual["holes"]) == int(layered), name
+        assert abs(actual["net"] - expected.area) < 0.000001, name
+        for local, world in zip(actual["plot"], outer):
+            assert math.dist((local[0]+x,local[1]+y),world)<0.000001, name
+    print("Read six independent ezdxf drawings from R2000 to R2018")
+
+
 def check(directory):
     subprocess.run(["node", "tests/cad-samples.mjs", str(directory)], check=True)
     ref = json.loads((directory / "reference.json").read_text())
     origin = ref["origin"]
+    check_import(directory, origin)
     points = 0
     largest = 0.
     room_count = 0
