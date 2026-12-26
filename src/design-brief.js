@@ -275,6 +275,13 @@ const venueNames = (p) =>
     .normalize('NFKC')
     .toLowerCase()
     .replace(/[\s.,’'()-]/g, '');
+// The workspace can inspect the full radius without adding every venue to
+// the solver messages, saved studies or printed design summaries.
+export function allNearbyUses(input, data) {
+  if (!goodRing(input?.plot)) return [];
+  return nearbyUses([input.plot, ...(input.holes ?? [])], data)
+    .map(({position,...record})=>({...record,point:position}));
+}
 function nearbyUses(rings, data) {
   const box = boundingBox(rings[0]),
     middle = centre(rings[0], rings.slice(1)),

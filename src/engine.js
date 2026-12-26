@@ -9,6 +9,7 @@ import {ringOrder} from './ring-order.js';
 
 const EPS = 1e-7;
 const AREA_EPS = 1e-4;
+export const MIN_DWELLING_M2 = 20;
 const FLOOR = 3.2;
 const PLAN = 'https://download.asa.or.th/03media/04law/cpa/mr56-bma-full.pdf';
 const BMA = 'https://download.asa.or.th/03media/04law/cba/bb/bb44-03.pdf';
@@ -620,9 +621,9 @@ function makeDesign(ctx,form,env) {
   checks.push(check('fire','Fire and egress','review',num(floors.length)+' storeys','Detailed fire review','Flat roofs without an accessible roof deck. Verify stairs, travel distances, equipment, accessible routes and core layout before architectural design.',MR));
   checks.push(check('overlays','Site-specific overlays','review',['A','B'].includes(ctx.knownSite)?'Retail control area 2':'Parcel check required','Site and actual use',['A','B'].includes(ctx.knownSite)?'BMA retail/wholesale overlay 101 intersects this plot. The scenario has no retail floor area. Independently check heritage, utilities, easements and airspace.':'Changed geometry needs a parcel-level overlay check including road reservations, legal banks, water, utilities, heritage and airspace.',PLAN));
   if(use==='residential'){
-    const minDwellingArea=20*units, insufficient=gfa+AREA_EPS<minDwellingArea;
-    checks.push(check('dwelling-program','Dwelling programme',insufficient?'fail':'review',`${m2(unitArea)} gross / new unit`,`≥20 m² internal per unit · ${m2(minDwellingArea)} combined`,
-      `MR55 §19 sets the minimum internal area of each collective-housing unit at 20 m². ${insufficient?'The new gross area falls below the minimum combined internal area even before deducting shared space.':'The gross total can cover the minimum combined area. Each unit still needs a measured internal area and a dimensioned layout.'} The ${m2(gfa)} new GFA includes common circulation, walls, cores and services. Verify bedroom dimensions under §20 separately.`,MR+'#page=4'));
+    const minDwellingArea=MIN_DWELLING_M2*units, insufficient=gfa+AREA_EPS<minDwellingArea;
+    checks.push(check('dwelling-program','Dwelling programme',insufficient?'fail':'review',`${m2(unitArea)} gross / new unit`,`≥${MIN_DWELLING_M2} m² internal per unit · ${m2(minDwellingArea)} combined`,
+      `MR55 §19 sets the minimum internal area of each collective-housing unit at ${MIN_DWELLING_M2} m². ${insufficient?'The new gross area falls below the minimum combined internal area even before deducting shared space.':'The gross total can cover the minimum combined area. Each unit still needs a measured internal area and a dimensioned layout.'} The ${m2(gfa)} new GFA includes common circulation, walls, cores and services. Verify bedroom dimensions under §20 separately.`,MR+'#page=4'));
     checks.push(check('eia','Environmental screening',units>=80||totalGfa>=4000?'review':'na',num(units)+' units','80 units or 4,000 m² usable area','Ordinary collective housing EIA threshold. Protected-area and project-aggregation checks remain separate.',EIA));
   }
   if(ctx.retained.gfaUnknown){

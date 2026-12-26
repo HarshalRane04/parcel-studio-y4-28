@@ -1,9 +1,17 @@
 import './studio.css';
-import { createElement, Layers3, MapPin, LandPlot, SlidersHorizontal, ChevronDown, Ellipsis, Download, Box, VectorSquare, Settings2, Maximize2, Minimize2, Layers, Plus, Minus, Focus, Info, X, Cuboid, Building2, ListChecks, Undo2, Redo2, FileUp, PenTool, RotateCcw, MousePointer2, FileJson, Table2 } from 'lucide';
+import {massingDrawing} from './axonometric.js';
+import {buildFloorStudy} from './floor-study.js';
+import {showReadout,showFloors,fillPicker,drawingFile} from './model-panel.js';
+import { Folders, BookmarkPlus, ChevronRight, createElement, Layers3, MapPin, LandPlot, SlidersHorizontal, ChevronDown, Ellipsis, Download, Box, VectorSquare, Settings2, Maximize2, Minimize2, Layers, Plus, Minus, Focus, Info, X, Cuboid, Building2, ListChecks, Undo2, Redo2, FileUp, PenTool, RotateCcw, MousePointer2, FileJson, Table2 } from 'lucide';
 import initialData from './site-data.json';
 import { solveStudy as solve } from './solve-study.js';
 import {makeRoadIndex,matchFrontage} from './study-evidence.js';
 import {clientStudy} from './client-study.js';
+import {cornerSheets} from './corner-sheets.js';
+import cornerInk from './corner-linework.css?raw';
+import {designSheets} from './design-sheets.js';
+import {cadDrawing} from './cad.js';
+import {readBrief,studyLink,linkControls} from './study-links.js';
 import {createDevelopmentPanel,getDevelopmentRanges} from './development.js';
 import { createScene,designAccent,renderPlanThumbnail } from './scene.js';
 import { renderInspector,renderMeasurements } from './inspect.js';
@@ -18,15 +26,20 @@ import {loadParcelBoundary} from './parcel-source.js';
 const libraries=[parcelLibrary,cornerLibrary];
 import neighborhood from './neighborhood-context.json';
 import {deriveDesignBrief} from './design-brief.js';
-import {applyCityPlacementReview} from './placement-records.js';
+import {applyCityPlacementReview,cityOverlap} from './placement-records.js';
 import {retainedCaseLink} from './retained-retest.js';
 import {cornerUnitCases} from './corner-unit-layouts.js';
 import {createCornerUnitView} from './corner-unit-view.js';
 import {cornerUnitRestriction} from './corner-unit-context.js';
 import {reportDestination,returnedWorkspace} from './report-return.js';
 import GeometryWorker from './solve-worker.js?worker&inline';
+import './workspace.css';
+import {snapshot as saveObservation} from './review-core.js';
+import {defaults} from './study-input.js';
+import {exampleStudy} from './review-example.js';
+import {createReviewDesk} from './review-desk.js';
 
-const icons={Layers3,MapPin,LandPlot,SlidersHorizontal,ChevronDown,Ellipsis,Download,Box,VectorSquare,Settings2,Maximize2,Minimize2,Layers,Plus,Minus,Focus,Info,X,Cuboid,Building2,ListChecks,Undo2,Redo2,FileUp,PenTool,RotateCcw,MousePointer2,FileJson,Table2};
+const icons={Folders,BookmarkPlus,ChevronRight,Layers3,MapPin,LandPlot,SlidersHorizontal,ChevronDown,Ellipsis,Download,Box,VectorSquare,Settings2,Maximize2,Minimize2,Layers,Plus,Minus,Focus,Info,X,Cuboid,Building2,ListChecks,Undo2,Redo2,FileUp,PenTool,RotateCcw,MousePointer2,FileJson,Table2};
 function paintIcons(root=document) {
   for(const node of root.querySelectorAll('i[data-lucide]')) {
     const name=node.dataset.lucide.split('-').map(s=>s[0].toUpperCase()+s.slice(1)).join('');
@@ -41,9 +54,27 @@ const studySites=libraries.flatMap(l=>l.sites??[]);
 let data={...initialData,neighborhood,baseBuildings:initialData.buildings,places:initialData.places.filter(p=>p.name!=='Lat Phrao 71 Pond Park'),sites:[...originalSites,...studySites]};
 let developmentPanel=null,parcelControls=null,parcelRequest=null;
 const boundaryStatus=new Map();
-let archiveTimer,archiveController,archiveKey='';
+let archiveTimer,archiveController,archiveKey='',onDemand=false;
+function retryBuildings(){
+  if(input.plot.length<3)return;
+  archiveKey='';
+  onDemand=true;
+  recalculate();
+}
+// A page going into the browser history cache can return with the same
+// geometry. Resume a pending lookup rather than leaving "Checking" stuck.
+window.addEventListener('pagehide',()=>{
+  clearTimeout(archiveTimer);
+  archiveController?.abort();
+});
+window.addEventListener('pageshow',e=>{
+  if(e.persisted&&data.buildingArchive?.status==='loading')retryBuildings();
+});
 let referenceSelection=null,returnToReference=null,openNeighborhoodOnEntry=new URLSearchParams(location.search).get('panel')==='neighborhood';
 let entryTool=new URLSearchParams(location.search).get('panel');
+if(entryTool==='units'&&['field','compare','actions'].includes(new URLSearchParams(location.search).get('review'))){
+  entryTool=new URLSearchParams(location.search).get('review');
+}
 function refreshBuildings(){
   const c=input.plot.length>=3?centre(input.plot,input.holes):null,xs=input.plot.map(p=>p[0]),ys=input.plot.map(p=>p[1]);
   const key=c?[input.siteId,Math.round(c[0]/55),Math.round(c[1]/55),Math.round((Math.max(...xs)-Math.min(...xs))/75),Math.round((Math.max(...ys)-Math.min(...ys))/75)].join('/'):'';
@@ -51,6 +82,19 @@ function refreshBuildings(){
   archiveKey=key;clearTimeout(archiveTimer);archiveController?.abort();
   data={...data,buildings:initialData.buildings,neighborhoodBuildings:null,neighborhoodBounds:null,buildingArchive:{status:key?'loading':'unlocated'}};
   if(!key)return;
+  // Querying the public inventory reveals a geographic window around the
+  // parcel. For drawn or supplied sites ask first, once per query window.
+  const personal=input.siteId==='custom'||readSite()?.boundaryClass==='supplied';
+  const consent=onDemand;
+  onDemand=false;
+  if(personal&&!consent){
+    data={...data,buildingArchive:{status:'manual'}};
+    return;
+  }
+  if(!navigator.onLine){
+    data={...data,buildingArchive:{status:'offline'}};
+    return;
+  }
   const polygon=clone(input.plot),controller=new AbortController();archiveController=controller;
   archiveTimer=setTimeout(async()=>{
     try{
@@ -62,17 +106,12 @@ function refreshBuildings(){
       data={...data,buildingArchive:{status:'unavailable'}};
     }
     recalculate();
-  },220);
+  },consent?0:350);
 }
 const roadIndex=makeRoadIndex(data.roads,data.sites.filter(s=>s.roadOsmWay));
-const defaults=site=>({
-  plot:clone(site.plot??[]),holes:clone(site.holes??[]),frontEdge:site.frontEdge??0,roadWidth:site.roadWidth??(site.boundaryClass==='registry-only'?null:5),roadStatus:site.roadStatus??'unknown',
-  use:'residential',target:200,siteId:site.id,originSiteId:site.id==='custom'?null:site.id,paving:0,retainedGfa:site.retainedGfa??0,retainedFootprint:site.retainedFootprint??0,units:4,
-  waterEdge:null,waterKind:'unknown',additionalFrontage:!!site.secondRoad,secondRoad:clone(site.secondRoad??null),
-  retainedBuildings:clone(site.retainedBuildings??[]),retainedGfaConfirmed:false,contextClearance:'keep-mapped'
-});
 let input=defaults(data.sites.find(s=>s.id==='B')), result, revision=0, committed=0;
 let designId='low',view='3d',mode='orbit',highlight=null,dialogTab=null,editStart=null,menuAnchor=null,gestureStart=null,toastHandle=null,scene=null;
+let floorStudy=null,floorSource=null,floorIndex=0,cutaway=false,pendingPicker=false;
 let editRing=-1,editHistoryStart=0,northAngle=0;
 const activePoints=()=>editRing<0?input.plot:input.holes[editRing]??[];
 function setPoints(ring){if(editRing<0)input.plot=ring;else input.holes=input.holes.map((p,i)=>i===editRing?ring:p);}
@@ -89,6 +128,7 @@ function setUnitUrl(push=false){
   const url=new URL(location.href);
   if(unitMode){
     url.searchParams.set('plot','CORNER-71');url.searchParams.set('panel','units');
+    url.searchParams.delete('review');
     url.searchParams.set('homes',unitChoice.units);url.searchParams.set('gate',unitChoice.gate);url.searchParams.set('floor',unitChoice.floor+1);
     if(unitChoice.storeys)url.searchParams.set('storeys',unitChoice.storeys);else url.searchParams.delete('storeys');
     for(const k of ['design','existing','variant'])url.searchParams.delete(k);
@@ -113,7 +153,8 @@ function selectUnitChoice(choice,updateUrl=true){
   if(result&&committed===revision){render();if(unitMode&&(!sameChoice||unitChoice.storeys!==prior.storeys))scene?.fitUnit?.();}
 }
 function openUnitStudy(choice,updateUrl=true){
-  if(!unitMode)previousWorkspace={input:clone(input),designId,view};
+  if(!unitMode)previousWorkspace={input:clone(input),designId,view,floorIndex,cutaway};
+  if(view==='floors')view='3d';
   clearMapReference();closePanel();unitMode=true;mode='orbit';highlight=null;editStart=null;editRing=-1;
   if(choice)selectUnitChoice(choice,false);
   if(input.siteId!=='CORNER-71'&&input.originSiteId!=='CORNER-71')input=defaults(cornerSite);
@@ -125,7 +166,7 @@ function openUnitStudy(choice,updateUrl=true){
 function closeUnitStudy(updateUrl=true){
   if(!unitMode)return;
   unitMode=false;closePanel();
-  if(previousWorkspace){({input,designId,view}=previousWorkspace);previousWorkspace=null;}
+  if(previousWorkspace){({input,designId,view,floorIndex,cutaway}=previousWorkspace);previousWorkspace=null;}
   recalculate();if(updateUrl)setUnitUrl(true);scene?.fit?.();
 }
 const undoStack=[],redoStack=[];
@@ -192,6 +233,11 @@ function finish(next,id){
   if(!input.plot.length&&readSite())result={...result,issues:[missingBoundaryMessage(readSite())]};
   if(result.valid&&!result.designs.some(d=>d.id===designId))designId='low';
   committed=id;app.dataset.revision=String(id);app.dataset.calculating='false';render();
+  reviewDesk.changed(committed);
+  if(['review','compare','actions','field'].includes(entryTool)&&(!entry.has('review')||entry.get('panel')!=='units'||unitMode)){
+    const tool=entryTool;entryTool=null;
+    queueMicrotask(()=>reviewDesk.open(tool,true,entry.get('against')));
+  }
   if(['context','sources','export'].includes(entryTool)){
     const tool=entryTool;entryTool=null;
     queueMicrotask(()=>openPanel(tool,document.querySelector('.ps-tools [data-nav-tool="'+tool+'"]')));
@@ -315,6 +361,7 @@ function overlapNote(placement){
   return 'Mapped roof overlap · '+conflicts.join(' and ')+'.'+approach;
 }
 const openRationales=new Set();
+const axonometricCache=new WeakMap();
 function makeCard(d) {
   const title=escapeLabel(d.name);
   const card=document.createElement('article');
@@ -330,7 +377,19 @@ function makeCard(d) {
   card.innerHTML='<button class="concept-select" data-action="design" data-design="'+d.id+'" aria-pressed="'+(designId===d.id)+'"><span class="concept-symbol"><i data-lucide="'+(d.id==='low'?'cuboid':'building-2')+'"></i></span><strong>'+title+'</strong><span class="radio-dot"></span></button>'+
     '<div class="concept-metrics"><div><small>Floor area</small><b>'+metric(held?NaN:d.gfa,'m²')+'</b></div><div><small>Height</small><b>'+metric(held?NaN:d.height,'m')+'</b></div><div><small>Open ground</small><b>'+metric(d.open,'m²')+'</b></div></div>'+
     '<div class="concept-bottom"><span class="case-state '+(fail||conflict?'fail':'')+'">'+checkLabel+'</span><button data-action="rules" data-design="'+d.id+'" aria-label="Rule checks for '+title+'"><i data-lucide="list-checks"></i>Rule checks</button></div>';
-  if(result.valid)card.querySelector('.concept-symbol').replaceChildren(renderPlanThumbnail(input,d));
+  if(result.valid){
+    const symbol=card.querySelector('.concept-symbol');
+    // Keep the actual site diagram for irregular or occupied sites. A small
+    // axonometric makes regular height and step differences easier to compare.
+    const simple=d.floors?.length&&!d.siting&&!input.retainedBuildings?.length&&!input.holes?.length
+      &&input.plot.length<=18&&d.floors.every(f=>f.ring.length<=12&&!f.holes?.length);
+    if(simple){
+      const pic=document.createElement('img');pic.alt='';pic.className='design-axonometric';
+      if(!axonometricCache.has(d))axonometricCache.set(d,'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(massingDrawing(input,d,{mini:true})));
+      pic.src=axonometricCache.get(d);
+      symbol.replaceChildren(pic);
+    }else symbol.replaceChildren(renderPlanThumbnail(input,d));
+  }
   if(d.isCustom||d.id.startsWith('local-')){
     const rationale=document.createElement('details');rationale.className='design-rationale';
     const reasonKey=input.siteId+'/'+d.id;
@@ -379,7 +438,8 @@ function makeCard(d) {
 function model(){
   const clear=$('clear-highlight');if(clear)clear.hidden=!highlight;
   document.querySelector('[data-action=envelope]').setAttribute('aria-pressed',String(layers.envelope));
-  if(committed===revision)scene?.update({input,result,data,designId:unitMode?'corner-unit':designId,mode,view,
+  if(committed===revision)scene?.update({input,result,data,designId:unitMode?'corner-unit':designId,mode,
+    view:view==='floors'?'3d':view,floorStudy:unitMode?null:floorStudy,floorIndex,cutaway:view==='floors'&&cutaway&&!unitMode,
     layers:unitMode?{...layers,envelope:false,planting:false}:layers,highlight,editRing,
     unitScheme:unitMode&&!unitReason?selectedUnitCase():null,unitFloor:unitChoice.floor});
 }
@@ -422,15 +482,36 @@ function render(){
   $('comparison-body').replaceChildren(renderMeasurements({input,result,designId}));
   developmentPanel?.update({result,input,assumptions:input.development??{}});
   const selected=design();
+  if(selected!==floorSource){
+    floorSource=selected;
+    floorStudy=result.valid&&selected?buildFloorStudy(input,selected):null;
+  }
+  if(view==='floors'&&(!floorStudy||unitMode))view='3d';
+  floorIndex=Math.min(floorIndex,Math.max(0,(floorStudy?.levels.length??1)-1));
+  if(!floorStudy?.levels[floorIndex]?.plan)cutaway=false;
+  const floorTab=document.querySelector('[data-view=floors]');
+  floorTab.hidden=unitMode;floorTab.disabled=!floorStudy;
+  floorTab.title=floorStudy?'Explore floor plans and cutaways':'Choose a design with a fitted footprint first';
+  showFloors(view==='floors'?floorStudy:null,floorIndex,cutaway);
+  showReadout(selected,unitMode||mode!=='orbit');
+  // Source lookups complete independently of the user's interaction. Keep
+  // the menu and keyboard focus stable while a lookup refreshes its labels.
+  if(unitMode||!selected)hidePicker();
+  else if(!$('design-picker').hidden)fillPicker(input,result.designs,designId);
+  else if(pendingPicker)togglePicker();
   $('view-design').textContent=selected?.siting?.conflictLabel??(selected?.siting&&selected.siting.status!=='fitted'?(selected.name+' · no fit'):(selected?.name??'Site geometry'));
   $('view-family').textContent=unitMode?'Dwelling plan':!selected?'Plot':selected.isCustom?'Site-specific design':'Generic design';
   const tag=document.querySelector('.model-tag');
   tag.disabled=!unitMode&&!selected;
-  tag.title=unitMode?'Return to dwelling plans':'Find this design in the comparison';
+  tag.title=unitMode?'Return to dwelling plans':'Choose another design';
+  if(unitMode){tag.removeAttribute('aria-expanded');tag.setAttribute('aria-controls','corner-unit-plans');}
+  else {tag.setAttribute('aria-expanded',String(!$('design-picker').hidden));tag.setAttribute('aria-controls','design-picker');}
   const conflict=unitMode?'':overlapNote(selected?.cityPlacement);
+  $('model-conflict').querySelector('[data-action=map-overlap]').hidden=!cityOverlap(selected)||highlight==='city-placement';
   $('model-conflict').hidden=!conflict;$('model-conflict').querySelector('span').textContent=conflict;
   document.querySelector('.model-key').style.background=designAccent(designId);
   app.dataset.study=unitMode?'units':'massing';
+  $('dwelling-controls').hidden=true;
   $('corner-unit-plans').hidden=!unitMode;
   document.querySelector('[data-action=massing-study]').toggleAttribute('aria-current',!unitMode);
   document.querySelector('[data-action=unit-plans]').toggleAttribute('aria-current',unitMode);
@@ -440,6 +521,14 @@ function render(){
     unitReason=cornerUnitRestriction({input,result,siting:unitSiting,layout,policyMismatch:data.policyMismatch});
     $('model-panel').dataset.unitUnavailable=String(!!unitReason||!layout?.worldRing?.length);
     $('study-title').textContent='Lat Phrao 71 corner';
+    if(!unitReason&&layout?.floors?.length){
+      const box=$('dwelling-controls');
+      box.hidden=false;
+      box.querySelectorAll('[data-gate]').forEach(b=>b.setAttribute('aria-pressed',String(unitChoice.gate===b.dataset.gate)));
+      const rack=box.querySelector('.dwelling-levels'),focused=rack.contains(document.activeElement);
+      rack.innerHTML=layout.floors.map((f,i)=>'<button data-action="dwelling-floor" data-level="'+i+'" aria-pressed="'+(unitChoice.floor===i)+'">Level '+(i+1)+'</button>').join('');
+      if(focused)rack.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
+    }
     $('view-design').textContent=unitReason?'Site context only':unitChoice.units+' dwelling'+(unitChoice.units===1?'':'s')+' · '+(unitChoice.gate==='main'?'main road':'assumed side gate')+' · floor '+(unitChoice.floor+1);
     unitView?.update({available:!unitReason,reason:unitReason,...unitChoice,storeys:layout?.levels,layoutCase:layout,site:cornerSite,buildings:data.baseBuildings});
   }
@@ -533,13 +622,16 @@ function undoOrRedo(back){
   if(!from.length){notice(back?'No earlier edit.':'No later edit.');return;}
   to.push(clone(input));input=from.pop();editStart=null;editRing=-1;mode='orbit';recalculate();scene?.fit();
 }
-async function preset(id){
+async function preset(id,brief=null){
   parcelRequest?.abort();
   const s=data.sites.find(v=>v.id===id);if(!s)return;
   mode='orbit';editStart=null;editRing=-1;view='3d';highlight=null;
   const fetchBoundary=!s.plot?.length&&s.boundaryClass==='municipal-parcel';
   if(fetchBoundary)boundaryStatus.set(id,'loading');
-  change(()=>{input={...defaults(s),use:input.use,target:input.target,development:input.development};});scene?.fit();
+  change(()=>{input={...defaults(s),use:input.use,target:input.target,development:input.development};
+    if(brief)try{input=readBrief(brief,input)??input;}
+    catch{notice('The shared settings could not be read. Showing the original study plot.');}
+  });scene?.fit();
   if(!fetchBoundary)return;
   const controller=new AbortController();parcelRequest=controller;
   try{
@@ -554,7 +646,38 @@ function updateProp(prop,v){
   input[prop]=v;
   if(prop==='roadWidth'&&input.roadStatus==='registered'&&(v===null||v<5.4||v>5.65))input.roadStatus='assumed';
 }
-function chooseDesign(id){designId=id;highlight=null;render();}
+function chooseDesign(id){
+  if(!result?.designs?.some(d=>d.id===id))return;
+  designId=id;highlight=null;render();
+}
+function hidePicker(restore=false){
+  pendingPicker=false;
+  const picker=$('design-picker');
+  if(picker.hidden)return;
+  picker.hidden=true;
+  const tag=document.querySelector('.model-tag');
+  tag.setAttribute('aria-expanded','false');
+  if(restore)tag.focus({preventScroll:true});
+}
+function togglePicker(){
+  const picker=$('design-picker');
+  if(!picker.hidden){hidePicker(true);return;}
+  if(!result?.designs?.length||unitMode)return;
+  if(committed!==revision){pendingPicker=!pendingPicker;return;}
+  pendingPicker=false;
+  fillPicker(input,result.designs,designId);
+  picker.hidden=false;
+  document.querySelector('.model-tag').setAttribute('aria-expanded','true');
+  picker.querySelector('button[aria-pressed=true]')?.focus({preventScroll:true});
+}
+$('design-picker').addEventListener('keydown',e=>{
+  if(!['ArrowUp','ArrowDown','Home','End'].includes(e.key))return;
+  const items=Array.from($('design-picker').querySelectorAll('button'));
+  const i=items.indexOf(document.activeElement);
+  const next=e.key==='Home'?0:e.key==='End'?items.length-1:(i+(e.key==='ArrowUp'?-1:1)+items.length)%items.length;
+  e.preventDefault();items[next]?.focus();
+});
+document.addEventListener('focusin',e=>{if(!e.target.closest('.model-tag,#design-picker'))hidePicker();});
 function focusReturnedReference(){
   if(!returnToReference||!dialog.open||dialogTab!=='context')return;
   const target=Array.from($('dialog-content').querySelectorAll('.reference-map-action')).find(b=>
@@ -567,6 +690,7 @@ function focusReturnedReference(){
 }
 function panelBody(){
   const active=document.activeElement;
+  const nearbyField=dialogTab==='context'&&active?.closest('.yv-find')?{id:active.id,start:active.selectionStart,end:active.selectionEnd}:null;
   if(dialogTab==='context'&&active?.classList.contains('reference-map-action')){
     returnToReference={id:active.dataset.reference,kind:active.dataset.kind,scroll:false};
   }
@@ -584,7 +708,11 @@ function panelBody(){
     const link=document.createElement('a');link.className='dossier-link';link.href='./data/parcel-register.html';link.target='_blank';link.rel='noopener';link.textContent='Open parcel evidence register';panel.append(link);
     const atlas=link.cloneNode();atlas.href='./data/design-catalogue.html';atlas.textContent='Open the plot-by-plot design catalogue';panel.append(atlas);
   }
-  focusReturnedReference();
+  if(nearbyField){
+    const field=$(nearbyField.id);
+    field?.focus({preventScroll:true});
+    if(Number.isInteger(nearbyField.start))field?.setSelectionRange(nearbyField.start,nearbyField.end);
+  }else focusReturnedReference();
 }
 let dialogOpener=null;
 function openPanel(tab,opener=document.activeElement){
@@ -601,9 +729,29 @@ function openPanel(tab,opener=document.activeElement){
         const options=document.createElement('div');options.className='export-choices';
         const b=document.createElement('button');b.dataset.action='save-unit-layout';
         b.innerHTML='<b>Dwelling plan and measurements · JSON</b><small>Selected entrance, all floors, per-unit areas, stair geometry and checks.</small>';
-        options.append(b);content.append(options);
+        const plan=document.createElement('button');plan.dataset.action='save-sheets';
+        plan.innerHTML='<b>Dwelling drawings · printable HTML</b><small>Site at 1:400 and all floors at 1:50. Includes door openings, stairs, room schedules and access warnings.</small>';
+        options.append(plan,b);content.append(options);
       }
     }else content.innerHTML='<div class="export-choices"><button data-action="save-brief"><b>Architect comparison · printable HTML</b><small>Same-scale plans, floor areas, net programme area and checks for every option.</small></button><button data-action="save-plot"><b>Parcel and scenario · GeoJSON</b><small>WGS 84 coordinates, road settings and design inputs. Import again to resume.</small></button><button data-action="save-report"><b>Feasibility results · JSON</b><small>All floor schedules, rule checks and source references.</small></button><button data-action="save-csv"><b>Rule comparison · CSV</b><small>Open every design checklist in a spreadsheet.</small></button></div>';
+    if(!unitMode&&floorStudy?.count){
+      const button=document.createElement('button');
+      button.dataset.action='save-sheets';
+      button.innerHTML='<b>Design drawings · printable HTML</b><small>'+escapeLabel(design().name)+' · Exterior, floor plans, cutaways and room areas. Open offline or print to A4.</small>';
+      content.querySelector('.export-choices').prepend(button);
+    }
+    if(result?.valid&&(!unitMode||!unitReason)){
+      const site=readSite();
+      const baseline=site&&site.boundaryClass!=='supplied'?defaults(site):null;
+      const address=studyLink(location.href,{input,baseline,designId,view,floorIndex,cutaway,unitChoice:unitMode?unitChoice:null});
+      content.prepend(linkControls(address,unitMode));
+      const drawing=document.createElement('button');
+      drawing.dataset.action='save-cad';
+      const level=unitMode?unitChoice.floor:view==='floors'?floorIndex:0;
+      const hasLevels=unitMode||floorStudy?.levels?.length;
+      drawing.innerHTML='<b>'+(hasLevels?'CAD floor layers':'CAD site outline')+' · DXF</b><small>Metres · WGS 84 / UTM 47N. '+(hasLevels?'Level '+(level+1)+' is visible. Thaw the other A-L layers to switch floors.':'Parcel and frontage only. No footprint was placed.')+' Check the survey before use.</small>';
+      content.querySelector('.export-choices')?.insertBefore(drawing,content.querySelector('[data-action=save-brief],[data-action=save-unit-layout]'));
+    }
   }else if(tab!=='import')panelBody();
   if(!dialog.open){dialog.showModal();dialog.scrollTop=0;}
 }
@@ -638,7 +786,7 @@ function showMenu(anchor,kind){
   if(!menu.hidden&&anchor===menuAnchor){closeMenu();return;}
   closeMenu();menuAnchor=anchor;
   if(kind==='layers'){
-    for(const [key,label] of Object.entries({buildings:'Existing buildings',roads:'Streets and rail',envelope:'Buildable envelope',places:'Nearby places',planting:'Permeable planting',zone:'Zoning extent'})){
+    for(const [key,label] of Object.entries({buildings:'Existing buildings',roads:'Streets and rail',envelope:'Buildable envelope',places:'Nearby places',planting:'Planting and illustrative trees',zone:'Zoning extent'})){
       const l=document.createElement('label');const c=document.createElement('input');c.type='checkbox';c.checked=layers[key];c.dataset.layer=key;l.append(c,document.createTextNode(label));menu.append(l);
     }
   }else {
@@ -655,6 +803,30 @@ function save(kind){
   if(!result.valid){notice('A valid parcel boundary is required to export designs.');return;}
   const name='Y4-'+input.siteId+'-'+input.use;
   const development=getDevelopmentRanges(result.designs,input.development??{});
+  if(kind==='save-cad'){
+    if(unitMode&&unitReason){notice(unitReason);return;}
+    const unit=unitMode?selectedUnitCase():null;
+    const activeFloor=unit?unitChoice.floor:view==='floors'?floorIndex:0;
+    try{
+      const drawing=cadDrawing({input,result,data,design:unit?null:design(),unit,activeFloor});
+      const scheme=unit?unitChoice.gate+'-'+unitChoice.units+'-homes-'+unit.levels+'-storeys':designId;
+      download('Parcel-Studio-'+input.siteId+'-'+scheme+'.dxf',drawing,'application/dxf');
+    }catch{notice('CAD export could not resolve this outline. Review the plot geometry first.');}
+  }
+  if(kind==='save-sheets'){
+    if(unitMode){
+      if(unitReason){notice(unitReason);return;}
+      const unit=selectedUnitCase();
+      const doc=cornerSheets({site:cornerSite,buildings:data.baseBuildings,unit,ink:cornerInk,boundary:$('boundary-basis').textContent});
+      if(!doc){notice('No corner floor plan is available.');return;}
+      download('Lat-Phrao-71-'+unit.gate+'-'+unit.unitsRequested+'-unit-'+unit.levels+'-storey.html',doc,'text/html;charset=utf-8');
+      return;
+    }
+    const study=designSheets({input,result,study:floorStudy,design:design(),title:$('study-title').textContent,
+      boundary:$('boundary-basis').textContent,overlap:overlapNote(design()?.cityPlacement)});
+    if(!study){notice('Choose an option with a complete floor layout.');return;}
+    download(name+'-'+designId+'-drawings.html',study,'text/html;charset=utf-8');
+  }
   if(kind==='save-brief')download(name+'-comparison.html',clientStudy({input,result,data,development}), 'text/html;charset=utf-8');
   if(kind==='save-plot')download(name+'.geojson',JSON.stringify(exportedFeature(input,data.origin),null,2),'application/geo+json');
   if(kind==='save-report')download(name+'-results.json',JSON.stringify({format:'Y4 Studio feasibility 2',siteEvidence:reviewSite()?{origin:input.originSiteId??reviewSite().id,edited:!readSite()||readSite()?.boundaryClass==='supplied',evidence:reviewSite().evidence??null}:null,buildingArchive:data.buildingArchive??null,legalReview:Object.fromEntries(result.designs.map(d=>[d.id,legalReviewRows({result,input,designId:d.id,site:reviewSite()})])),created:new Date().toISOString(),zone:'Y.4-28',sceneSource:data.provenance,zoneEvidence:data.zoneKind,policyMismatch:!!data.policyMismatch,development,developmentAssumptions:input.development??{},interpretation:'Conditional on stated road, retained structure and project assumptions; review open checks before relying on capacities.',geometryCoordinates:'Floor rings in metres east/north relative to origin in EPSG:32647',origin:data.origin,parcel:exportedFeature(input,data.origin),result},null,2),'application/json');
@@ -720,17 +892,18 @@ document.addEventListener('click',e=>{
   const link=e.target.closest('a[href]');
   if(!link)return;
   const url=new URL(link.href);
-  if(url.origin!==location.origin||!/(?:\/retained-cases|\/data\/(?:design-catalogue|credits|parcel-register))(?:\.html)?\/?$/.test(url.pathname))return;
-  const workspace=unitMode&&previousWorkspace?previousWorkspace:{input,designId,view};
+  if(url.origin!==location.origin||!/(?:\/project|\/retained-cases|\/data\/(?:design-catalogue|credits|parcel-register))(?:\.html)?\/?$/.test(url.pathname))return;
+  const workspace=unitMode&&previousWorkspace?previousWorkspace:{input,designId,view,floorIndex,cutaway};
   const site=data.sites.find(s=>s.id===workspace.input.siteId);
   const supplied=site?.boundaryClass==='supplied'?site:null;
   link.href=reportDestination(link.href,{...workspace,supplied,unitChoice},supplied?null:site?.id);
 },true);
 document.addEventListener('click',e=>{
   const trigger=e.target.closest('[data-action],[data-view]');
+  if(!e.target.closest('.model-tag,#design-picker'))hidePicker();
   if(!menu.hidden&&!menu.contains(e.target)&&trigger!==menuAnchor)closeMenu();
   if(!trigger)return;
-  if(trigger.dataset.view){if(referenceSelection&&trigger.dataset.view!=='plan')clearMapReference();if(mode!=='orbit'&&trigger.dataset.view!=='plan'){if(committed!==revision||!result.valid){notice('Finish or cancel the current edit first.');return;}finishEdit();}view=trigger.dataset.view;render();return;}
+  if(trigger.dataset.view){if(referenceSelection&&trigger.dataset.view!=='plan')clearMapReference();if(mode!=='orbit'&&trigger.dataset.view!=='plan'){if(committed!==revision||!result.valid){notice('Finish or cancel the current edit first.');return;}finishEdit();}view=trigger.dataset.view;if(view!=='plan'&&highlight==='city-placement')highlight=null;if(view==='floors'){highlight=null;cutaway=false;}render();return;}
   const action=trigger.dataset.action,id=trigger.dataset.design;
   if(!['plot-menu','layers'].includes(action))closeMenu();
   switch(action){
@@ -753,15 +926,49 @@ document.addEventListener('click',e=>{
     case 'clearance':{
       const value=trigger.dataset.value;if(['keep-mapped','assume-removal'].includes(value)&&input.contextClearance!==value)change(()=>{input.contextClearance=value;});break;
     }
+    case 'retry-buildings':retryBuildings();break;
     case 'design-context':openPanel('context');document.querySelector('#dialog-content [data-design-context], #dialog-content #design-context')?.scrollIntoView({block:'start'});break;
     case 'open-corner':preset('CORNER-71');break;
     case 'workspace':e.preventDefault();closeUnitStudy();closePanel();window.scrollTo({top:0,behavior:'instant'});break;
     case 'toggle-inputs':setInputDisclosure(trigger.getAttribute('aria-expanded')!=='true');break;
     case 'back-to-model':returnToModel();break;
+    case 'pick-design':{
+      const next=trigger.dataset.option;
+      hidePicker(true);chooseDesign(next);break;
+    }
+    case 'inspect-active':openPanel('rules',trigger);break;
+    case 'dwelling-gate':case 'dwelling-floor':{
+      if(!unitMode||unitReason)break;
+      const panel=$('model-panel'),before=panel.getBoundingClientRect();
+      const next=action==='dwelling-gate'?{...unitChoice,gate:trigger.dataset.gate}:{...unitChoice,floor:Number(trigger.dataset.level)};
+      selectUnitChoice(next);
+      if(!panel.classList.contains('expanded')&&before.top<innerHeight&&before.bottom>0)
+        window.scrollBy(0,panel.getBoundingClientRect().top-before.top);
+      break;
+    }
+    case 'floor-level':{
+      if(view==='floors'&&floorStudy?.levels[+trigger.dataset.level]){
+        floorIndex=+trigger.dataset.level;render();
+      }
+      break;
+    }
+    case 'floor-plan':case 'floor-cut':cutaway=action==='floor-cut';render();break;
+    case 'save-floor':{
+      if(floorStudy&&design()&&committed===revision){
+        download('Parcel-Studio-'+designId+'-L'+(floorIndex+1)+'.svg',
+          drawingFile(floorStudy,floorIndex,design(),$('study-title').textContent,$('boundary-basis').textContent),'image/svg+xml');
+      }else notice('Wait for the updated floor study.');
+      break;
+    }
     case 'show-current-design':{
+      if(!unitMode){togglePicker();break;}
       const current=unitMode?$('corner-unit-plans').querySelector('.cu-choice[aria-pressed=true], .cu-choice[aria-checked=true]'):
         $('designs').querySelector('.selected .concept-select');
       current?.focus({preventScroll:true});(current??$('corner-unit-plans')).scrollIntoView({block:'center'});break;
+    }
+    case 'map-overlap':{
+      if(!cityOverlap(design()))break;
+      clearMapReference();highlight='city-placement';view='plan';mode='orbit';render();scene.fit();break;
     }
     case 'conflict-rule':{
       openPanel('rules',trigger);
@@ -775,7 +982,12 @@ document.addEventListener('click',e=>{
     }
     case 'boundary':case 'legal':case 'sources':case 'context':case 'export':openPanel(action,trigger);break;
     case 'rules':if(id)chooseDesign(id);openPanel('rules',trigger);break;
-    case 'design':chooseDesign(id);break;
+    case 'design':{
+      chooseDesign(id);
+      const panel=$('model-panel');
+      if(panel.getBoundingClientRect().bottom<innerHeight*.4)panel.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+      break;
+    }
     case 'close-dialog':closePanel();break;
     case 'plot-menu':case 'layers':showMenu(trigger,action);break;
     case 'envelope':layers.envelope=!layers.envelope;highlight=null;model();break;
@@ -799,8 +1011,8 @@ document.addEventListener('click',e=>{
     case 'undo':undoOrRedo(true);break;case 'redo':undoOrRedo(false);break;
     case 'import':$('import-file').click();break;
     case 'expand':{const expanded=$('model-panel').classList.toggle('expanded');trigger.setAttribute('aria-label',expanded?'Restore model size':'Expand model');trigger.title=trigger.getAttribute('aria-label');trigger.replaceChildren(createElement(expanded?Minimize2:Maximize2,{class:'lucide','aria-hidden':'true'}));break;}
-    case 'clear-highlight':highlight=null;model();break;
-    case 'save-brief':case 'save-plot':case 'save-report':case 'save-csv':save(action);break;
+    case 'clear-highlight':highlight=null;render();break;
+    case 'save-cad':case 'save-sheets':case 'save-brief':case 'save-plot':case 'save-report':case 'save-csv':save(action);break;
   }
 });
 document.addEventListener('focusin',e=>{if(e.target.matches('input[type=number]'))gestureStart=clone(input);});
@@ -832,21 +1044,23 @@ document.addEventListener('change',e=>{
   if(el.dataset.layer){layers[el.dataset.layer]=el.checked;model();}
 });
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){if(!menu.hidden)closeMenu();else if($('model-panel').classList.contains('expanded'))$('model-panel').classList.remove('expanded');else if(!dialog.open&&mode!=='orbit')finishEdit(true);}
+  if($('review-dialog').open)return;
+  if(e.key==='Escape'){if(pendingPicker||!$('design-picker').hidden)hidePicker(true);else if(!menu.hidden)closeMenu();else if(!dialog.open&&$('model-panel').classList.contains('expanded'))document.querySelector('[data-action=expand]').click();else if(!dialog.open&&mode!=='orbit')finishEdit(true);}
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'&&!e.target.matches('input,select,textarea')&&!dialog.open){e.preventDefault();undoOrRedo(!e.shiftKey);}
 });
 function highlightRule(key){
+  if(view==='floors'){view='3d';render();}
   highlight=key;
   if(['road-height','road-edge','road-height-2','road-edge-2','corner-chamfer','retained-separation','side','water'].includes(key))layers.envelope=true;
   if(key==='zone')layers.zone=true;
   if(key==='planting')layers.planting=true;
-  if(key==='siting-access'){view='plan';mode='orbit';}
+  if(key==='siting-access'||(key==='city-placement'&&cityOverlap(design()))){view='plan';mode='orbit';render();}
   model();
 }
 document.addEventListener('rule-highlight',e=>highlightRule(e.detail.key));
 document.addEventListener('rule-show',e=>{
   if(e.detail.designId!==designId)chooseDesign(e.detail.designId);
-  closePanel();clearMapReference();highlightRule(e.detail.key);if(e.detail.key==='siting-access'){render();scene?.fitSiting?.();}
+  closePanel();clearMapReference();highlightRule(e.detail.key);if(e.detail.key==='siting-access'){render();scene?.fitSiting?.();}else if(e.detail.key==='city-placement'){scene?.fit();}
   $('model-panel').scrollIntoView({block:'nearest'});
 });
 document.addEventListener('inspector-design',e=>chooseDesign(e.detail.designId));
@@ -868,6 +1082,93 @@ scene=createScene($('scene'),{
   onScale(label,pixels){$('scale-label').textContent=label;$('scale-line').style.width=pixels+'px';},
   onViewChange(change){northAngle=change.northAngle;$('north-arrow').style.transform='rotate('+northAngle+'deg)';}
 });
+function captureReview(){
+  if(!result||committed!==revision){notice('The study is still updating. Try again when the model is ready.');return null;}
+  if(mode!=='orbit'){notice('Finish or cancel the plot edit before opening a review.');return null;}
+  const record=(picked,layout=null,choice=null,hold='')=>{
+    const source=picked?.cityPlacement;
+    const basis=layout?'Corner layout · mapped access assumptions':
+      source?.checkedAgainst==='exact archived design geometry'?'Archived roof comparison'+(source.checkedOn?' · '+source.checkedOn:''):
+      source?.checkedAgainst==='municipal geometry'?'Municipal inventory · '+source.coverage+' coverage':
+      'Municipal comparison unavailable';
+    return saveObservation({input,result,site:reviewSite(),design:picked,unit:layout,unitChoice:choice,unitReason:hold,
+      boundary:$('boundary-basis').textContent,evidence:basis,baseBuildings:data.baseBuildings,view,floorIndex,cutaway});
+  };
+  const live=unitMode?record(null,selectedUnitCase(),unitChoice,unitReason):record(design());
+  // All choices come from the active result. No sample cell is filled from a
+  // different brief. Each corner layout must pass the current siting guard.
+  const alternatives=[];
+  if(unitMode&&!unitReason){
+    const current=selectedUnitCase();
+    for(const other of cornerUnitCases.flatMap(c=>[c,...(c.alternates??[])])){
+      if(other===current)continue;
+      const hold=cornerUnitRestriction({input,result,siting:unitSiting,layout:other,policyMismatch:data.policyMismatch});
+      const choice={units:other.unitsRequested,gate:other.gate,storeys:other.levels,floor:0};
+      const item=record(null,other,choice,hold);
+      item.id='case-'+choice.gate+'-'+choice.units+'-'+choice.storeys;
+      if(choice.units===current.unitsRequested&&choice.storeys===current.levels)alternatives.unshift(item);
+      else alternatives.push(item);
+    }
+  }else if(!unitMode&&result.valid){
+    for(const option of result.designs){
+      if(option.id===designId)continue;
+      const item=record(option);
+      item.id='design-'+option.id;
+      if(option.id===(designId==='low'?'step':'low'))alternatives.unshift(item);
+      else alternatives.push(item);
+    }
+  }
+  if(!unitMode&&result.valid&&['A','B'].includes(input.siteId)){
+    const peer=exampleStudy({data,siteId:input.siteId==='A'?'B':'A',designId,brief:input});
+    if(peer)alternatives.push(peer);
+  }
+  return {live,alternatives,version:committed};
+}
+
+function reopenObservation(s){
+  const replay=clone(s.replay);
+  const saved=replay.input;
+  const site=data.sites.find(v=>v.id===saved.siteId);
+  if(replay.municipal&&site?.boundaryClass!=='municipal-parcel'){
+    notice('Municipal record unavailable. Select the site again before continuing.');return;
+  }
+  parcelRequest?.abort();
+  clearMapReference();
+  const prev=unitMode&&previousWorkspace?previousWorkspace:{input:clone(input),view,floorIndex,cutaway,designId};
+  unitMode=false;previousWorkspace=null;
+  hidePicker();closePanel();mode='orbit';highlight=null;editRing=-1;editStart=null;
+  if(site&&site.boundaryClass!=='supplied'){
+    if(replay.municipal&&!site.plot?.length)preset(site.id);
+    input={...saved,plot:clone(site.plot??[]),holes:clone(site.holes??[])};
+  }else{
+    // Supplied boundaries can be replaced in the same session. Always reopen
+    // the saved coordinates as custom, with their register reference intact.
+    input={...saved,siteId:'custom'};
+  }
+  remember(prev.input);
+  designId=replay.designId;
+  view=['3d','plan','section','floors'].includes(replay.view)?replay.view:'3d';
+  floorIndex=Number.isInteger(replay.floorIndex)?Math.max(0,replay.floorIndex):0;
+  cutaway=!!replay.cutaway;
+  if(replay.unitChoice){
+    unitMode=true;previousWorkspace=prev;
+    unitChoice=replay.unitChoice;
+    if(view==='floors')view='3d';
+  }
+  recalculate();scene.fit();
+  if(unitMode)scene.fitUnit?.();
+  const url=new URL(location.href);
+  url.hash='';url.search='';
+  const standard=site&&site.boundaryClass!=='supplied'?site:null;
+  const link=location.protocol==='file:'?null:studyLink(url.href,{
+    input,baseline:standard?defaults(standard):null,designId,view,floorIndex,cutaway,unitChoice:unitMode?unitChoice:null
+  });
+  try{history.replaceState(null,'',link??url.href);}catch{/* Some file viewers disable history changes. */}
+  if(unitMode&&!link)setUnitUrl();
+  window.scrollTo({top:0,behavior:'instant'});
+  notice('Reopened '+s.label+'. Checks use the current evidence.');
+}
+const reviewDesk=createReviewDesk({capture:captureReview,restore:reopenObservation,notice});
 const entry=new URLSearchParams(location.search);
 unitView=createCornerUnitView($('corner-unit-plans'),{
   onChange:choice=>selectUnitChoice(choice),
@@ -892,14 +1193,17 @@ if(resumed){
   // Always use the current source polygon for a named site. Municipal parcels
   // still pass through their live source/hash verification in preset().
   input={...resumed.input,...(site?{plot:input.plot,holes:input.holes}:{siteId:'custom'})};
-  designId=resumed.designId;view=resumed.view;
+  designId=resumed.designId;view=resumed.view;floorIndex=resumed.floorIndex??0;cutaway=!!resumed.cutaway;
   if(resumed.unitChoice)unitChoice=resumed.unitChoice;
   recalculate();scene.fit();
   if(entry.get('panel')==='units')openUnitStudy(unitChoice,false);
 }else{
 if(['low','step','court','pavilion','local-court','local-bar'].includes(requestedDesign))designId=requestedDesign;
-if(requestedPlot)preset(requestedPlot.id);else recalculate();
-if(['3d','plan','section'].includes(entry.get('view'))){view=entry.get('view');if(committed===revision)render();}
+if(requestedPlot)preset(requestedPlot.id,entry.get('panel')==='units'?null:location.hash);else recalculate();
+if(['3d','plan','section','floors'].includes(entry.get('view'))){
+  view=entry.get('view');if(view==='floors'){floorIndex=Math.max(0,parseInt(entry.get('floor'),10)-1||0);cutaway=entry.get('cut')==='1';}
+  if(committed===revision)render();
+}
 if(entry.get('plot')==='custom')notice('The edited boundary is unavailable in this tab. Showing the Soi 13 starting plot.');
 const selectedVariant=entry.get('variant');
 if(requestedPlot&&requestedDesign?.startsWith('local-')&&/^[a-zA-Z0-9-]{1,100}$/.test(selectedVariant??'')){

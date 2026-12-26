@@ -10,6 +10,10 @@ const toleranceM2 = 1e-7;
 const sourceUrl = buildingArchiveSource + '?f=pjson';
 const encoder = new TextEncoder();
 const spatialCache = new WeakMap();
+// Never serialize city polygons with the result. A receipt alone can give an
+// area but cannot locate an intersection on screen.
+const overlays = new WeakMap();
+export const cityOverlap = design => overlays.get(design?.cityPlacement) ?? null;
 const web = (url) => typeof url === 'string' && url.startsWith('https://');
 const isRing = (r) =>
   Array.isArray(r) &&
@@ -41,9 +45,8 @@ const area = (multi) =>
     (sum, [shell, ...holes]) => sum + ringArea(shell) - holes.reduce((a, r) => a + ringArea(r), 0),
     0,
   );
-function unionArea(parts) {
-  if (!parts.length) return 0;
-  return area(parts.length === 1 ? parts[0] : clipping.union(...parts));
+function unionClips(parts) {
+  return parts.length > 1 ? clipping.union(...parts) : parts[0] ?? [];
 }
 function rounded(v) {
   return v > 0 && v < 1e-5 ? v : Number(v.toFixed(5));
@@ -166,8 +169,10 @@ function evaluate(design, input, data) {
   result.recordCount = result.records.length;
   result.checkedAgainst = 'municipal geometry';
   try {
-    result.plateOverlapM2 = rounded(unionArea(groundClips));
-    if (ab) result.accessOverlapM2 = rounded(unionArea(accessClips));
+    const plate=unionClips(groundClips), access=unionClips(accessClips);
+    result.plateOverlapM2 = rounded(area(plate));
+    if (ab) result.accessOverlapM2 = rounded(area(access));
+    if (complete && result.recordCount && (plate.length || access.length)) overlays.set(result,{plate,access});
   } catch {
     complete = false;
   }
@@ -235,6 +240,7 @@ export function applyCityPlacementReview(result, input, data = {}) {
       ? { ...stored, checkedAgainst: 'exact archived design geometry', checkedOn: register.checkedOn ?? null }
       : live;
     design.cityPlacement = { ...chosen, fingerprint: key };
+    if (overlays.has(chosen)) overlays.set(design.cityPlacement,overlays.get(chosen));
     design.checks = [...(design.checks ?? []).filter((c) => c.key !== 'city-placement'), check(chosen)];
   }
   return result;

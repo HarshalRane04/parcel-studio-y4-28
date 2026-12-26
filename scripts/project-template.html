@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153c34">
+  <title>Parcel Studio · A Bangkok land study by Harshal Rane</title>
+  <meta name="description" content="How four housing options fit a 365 m² parcel in Bangkok, and what changes when existing buildings stay. An interactive case study by Harshal Rane.">
+  <meta property="og:title" content="Parcel Studio · A Bangkok land study">
+  <meta property="og:description" content="A 365 m² plot, four housing options and a close look at the evidence behind each design.">
+  <meta property="og:image" content="https://y4-bangkok-parcel-studio.oculus-rex-6266.chatgpt.site/project/cover.png">
+  <link rel="stylesheet" href="./project/story.css">
+  <noscript><style>
+    .projection,.round,.paving-controls,.figure-toolbar,.fig-no {display:none!important}
+    .practice [data-example][hidden] {display:grid!important}
+    .practice .case-row+.case-row {margin-top:34px}
+    .drawing figcaption {display:flex;justify-content:center}
+  </style></noscript>
+  <link rel="preload" href="./project/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./project/step.svg" as="image">
+</head>
+<body>
+  <!-- parcel-navigation -->
+  <main>
+    <section id="introduction" class="intro wrap">
+      <div class="opening">
+        <p class="eyebrow"><span class="register"></span>Bangkok, Thailand <span class="separator"></span> Y.4-28</p>
+        <h1>What fits on a <em>365 m²</em> plot?</h1>
+        <p class="lead">I built Parcel Studio to help landowners decide when to take an idea to an architect. Start with a plot in Bangkok and a brief for 200 m² of housing. Then see what changes when the existing buildings have to stay.</p>
+        <div class="entry-links">
+          <a id="launch" class="cta" href="./index.html?plot=B&amp;design=step">Open the studio <span aria-hidden="true">↗</span></a>
+          <a class="ink-link" href="#comparison">Compare designs <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="byline"><span>By <a href="https://harshalrane.me" target="_blank" rel="noopener">Harshal Rane</a></span><a href="#practice">How teams use it ↓</a><a href="./project/brief.pdf" download="Parcel Studio.pdf">Case study PDF ↓</a></div>
+      </div>
+      <figure class="drawing" id="viewer" aria-label="Interactive architectural drawings of Soi 13">
+        <div class="figure-toolbar">
+          <div class="projection" role="group" aria-label="Drawing view">
+            <button data-mode="mass" aria-pressed="true">Exterior</button>
+            <button data-mode="plan" aria-pressed="false">Floor plan</button>
+            <button data-mode="cut" aria-pressed="false">Cutaway</button>
+          </div>
+          <label id="level-choice" hidden>Level <select id="level"></select></label>
+          <span class="fig-no" id="fig-no">02 / 04</span>
+        </div>
+        <div class="illustration"><img id="drawing" src="./project/step.svg" alt="Compact stepped block on the illustrative Soi 13 plot" fetchpriority="high"></div>
+        <figcaption>
+          <button class="round" id="previous" aria-label="Previous design">←</button>
+          <div aria-live="polite" aria-atomic="true"><a id="inspect-drawing" href="./index.html?plot=B&amp;design=step"><strong id="design">Compact stepped block</strong> <span aria-hidden="true">↗</span></a>
+          <span id="figure-detail">3 storeys · 9.6 m high · 285 m² open ground</span></div>
+          <button class="round" id="next" aria-label="Next design">→</button>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="comparison" class="lined">
+      <div class="wrap section">
+        <div class="section-intro">
+          <div><p class="eyebrow">01 &nbsp; / &nbsp; Sangkhom Songkhro Soi 13</p>
+            <h2>Four layouts for 200 m²</h2></div>
+          <p>The stepped block leaves 20 m² more ground open than the garden block. It also adds 3.2 m of height. Select a design to inspect how the rooms and stairs fit.</p>
+        </div>
+        <div class="design-grid" id="alternatives"></div>
+        <noscript><div class="design-grid"><!-- static-designs --></div></noscript>
+        <div class="finding">
+          <span class="flag" aria-hidden="true">!</span>
+          <div><h3>Every option overlaps a mapped roof.</h3>
+          <p>These four designs assume redevelopment. Even the smallest overlap, 3.94 m², needs checking on the ground. With mapped buildings kept, neither site-specific design found room for both the building and a 1.5 m pedestrian approach in the tested layouts.</p></div>
+          <a class="ink-link" href="./index.html?plot=B&amp;design=local-bar&amp;view=plan">Inspect the constraint <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="corner" class="wrap section corner">
+      <div class="explanation">
+        <p class="eyebrow">02 &nbsp; / &nbsp; Lat Phrao 71</p>
+        <h2>What if the buildings stay?</h2>
+        <p>On a second plot, I kept the mapped buildings and tested access from two directions. One home gains about 12 m² of usable space with a side entrance. With two homes, at least one falls below the 20 m² threshold from either entrance.</p>
+        <div class="approaches" aria-label="Entrance drawings at the same scale">
+          <a id="main-approach" href="./index.html?plot=CORNER-71&amp;panel=units&amp;homes=1&amp;gate=main"><img loading="lazy" src="./project/access-main-1.svg" alt="Main road access to the proposed footprint"><span>Main road ↗</span></a>
+          <a id="side-approach" href="./index.html?plot=CORNER-71&amp;panel=units&amp;homes=1&amp;gate=side"><img loading="lazy" src="./project/access-side-1.svg" alt="Access from the assumed side gate"><span>Assumed side gate ↗</span></a>
+        </div>
+        <div class="approach-key"><span>New footprint</span><span>Kept roofs</span><span>Entrance</span></div>
+        <small class="credits">© OpenStreetMap contributors · Overture Maps · <a href="./data/credits.html">Map credits</a></small>
+        <p class="qualifier">The side gate is an assumption. Both entrances need a boundary survey and evidence of access rights.</p>
+        <a class="ink-link" id="visit-corner" href="./index.html?plot=CORNER-71&amp;panel=units&amp;homes=1&amp;gate=side">Walk through the corner plans <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="corner-study">
+        <div class="corner-heading"><h3>Usable area per home</h3>
+          <div class="projection" role="group" aria-label="Number of homes"><button data-homes="1" aria-pressed="true">One</button><button data-homes="2" aria-pressed="false">Two</button></div></div>
+        <div id="bars" aria-live="polite"></div>
+        <noscript><p>The two-storey, one-home layouts give 22.79 m² from the main road and 34.81 m² through the assumed side gate. The three-storey pair gives 6.20 and 13.55 m² from the main road, or 16.59 and 33.11 m² from the side gate.</p></noscript>
+        <p class="fine">Concept areas exclude walls and shared circulation. Check the <a href="./data/documents/Ministerial-Regulation-55.pdf#page=4" target="_blank" rel="noopener">20 m² internal area test</a> and the floor measurements before drawing conclusions.</p>
+      </div>
+    </section>
+
+    <section class="practice wrap section" id="practice">
+      <div class="practice-head">
+        <div><p class="eyebrow">03 &nbsp; / &nbsp; In practice</p><h2>From brief to site visit</h2></div>
+        <div role="group" class="projection" aria-label="Project role">
+          <button type="button" data-job="architect" aria-pressed="true">Architect</button>
+          <button type="button" data-job="developer" aria-pressed="false">Developer</button>
+          <button type="button" data-job="site" aria-pressed="false">Site team</button>
+        </div>
+      </div>
+      <article class="case-row" data-example="architect">
+        <div class="case-plate">
+          <div class="case-visual"><img src="./project/step-1-cut.svg" fetchpriority="low" alt="The ground floor of the stepped block, with two studios and a shared stair"></div>
+          <div class="case-key"><b>Ground floor</b><span>80 m² · Two studios</span></div>
+        </div>
+        <div class="case-brief">
+          <p class="eyebrow">Design review &nbsp; / &nbsp; Soi 13</p>
+          <h3>Can we pave another 2 m²?</h3>
+          <p>Both blocks meet the 200 m² brief. A small change to the entrance paving puts the stepped block half a square metre below the planting requirement in the model.</p>
+          <div class="paving-controls"><b>Additional paving</b><div class="projection" role="group" aria-label="Planting converted to paving"><button type="button" data-paving="0" aria-pressed="false">0 m²</button><button type="button" data-paving="2" aria-pressed="true">2 m²</button></div></div>
+          <div id="planting-results" aria-live="polite"></div>
+          <p class="fine">Save the original option, revise the brief and send the client a comparison. Export the floor outlines in metres for the next CAD drawing.</p>
+          <div class="practice-links"><a id="check-paving" class="ink-link" href="./index.html?plot=B&amp;design=step&amp;panel=compare#study=1&amp;paving=2">Compare the blocks ↗</a><a id="drawings" class="ink-link" href="./index.html?plot=B&amp;design=step&amp;panel=export">Plans and DXF ↗</a></div>
+        </div>
+      </article>
+      <article class="case-row" data-example="developer" hidden>
+        <div class="case-plate">
+          <div class="case-visual"><!-- screening-pair --></div>
+          <div class="case-key"><b>Soi 13</b><b>Thep Sena</b></div>
+          <p>Gray marks mapped roofs. The proposed court and entrance are in copper. Both examples use the same scale. © OpenStreetMap contributors and Overture Maps.</p>
+        </div>
+        <div class="case-brief">
+          <p class="eyebrow">Site shortlist &nbsp; / &nbsp; Wang Thonglang</p>
+          <h3>Which plot would you visit first?</h3>
+          <p>Each example has 365 m² of land. Keep the mapped buildings, allow a 1.5 m pedestrian approach and try the same garden court on both.</p>
+          <dl class="trade"><div><dt>Soi 13</dt><dd>No tested fit</dd></div><div><dt>Thep Sena</dt><dd>200 m² over two floors</dd></div></dl>
+          <p class="fine">Thep Sena is worth a closer look. Its 4 m road width is an assumption. Shortlist it, request the survey and track the reply before relying on the floor area.</p>
+          <div class="practice-links"><a class="ink-link" id="site-pair" href="./index.html?plot=A&amp;design=local-court&amp;view=plan&amp;panel=compare&amp;against=B">Compare the plots ↗</a>
+          <a class="ink-link" href="./index.html?plot=A&amp;design=local-court&amp;panel=actions">Review open checks ↗</a></div>
+        </div>
+      </article>
+      <article class="case-row" data-example="site" hidden>
+        <div class="case-plate">
+          <div class="case-visual"><img src="./project/access-side-1.svg" fetchpriority="low" alt="An assumed side entrance and pedestrian route between the existing roofs at Lat Phrao 71"></div>
+          <div class="case-key"><b>Lat Phrao 71</b><span>Assumed side gate</span></div>
+          <p>Concept access only. © OpenStreetMap contributors and Overture Maps.</p>
+        </div>
+        <div class="case-brief">
+          <p class="eyebrow">Site visit &nbsp; / &nbsp; Lat Phrao 71</p>
+          <h3>Where could deliveries arrive?</h3>
+          <p>The drawing tests a pedestrian approach. A site team still needs to measure the gate, overhead clearance, space for turning and an area for unloading.</p>
+          <dl class="trade"><!-- visit-records --></dl>
+          <p class="fine">These are distances to mapped records. Confirm which entrances are active, when school traffic peaks and whether deliveries would obstruct a neighbour. Save the option and open the field notebook to take these checks to site. Bring the visit file back to review your measurements.</p>
+          <div class="practice-links"><a id="field-link" class="ink-link" href="./index.html?plot=CORNER-71&amp;panel=units&amp;homes=1&amp;gate=side&amp;storeys=2&amp;review=field">Prepare a site visit ↗</a>
+          <a class="ink-link" href="./index.html?plot=CORNER-71&amp;panel=neighborhood">Inspect the map records ↗</a></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="lined method">
+      <div class="wrap section">
+        <div class="section-intro">
+          <div><p class="eyebrow">04 &nbsp; / &nbsp; Evidence</p><h2>Where the numbers come from</h2></div>
+          <p>The plot on Soi 13 is illustrative. The road register gives a width of 5.40–5.65 m, but a line on a map cannot establish the legal edge. I kept that uncertainty visible in the model.</p>
+        </div>
+        <div class="methods">
+          <article><h3>Site records</h3><p>Bangkok records, Overture Maps and satellite height estimates inform the surrounding model. Click a building to check the source behind it.</p><a class="ink-link" href="./index.html?plot=B&amp;panel=context">Site context ↗</a></article>
+          <article><h3>One geometry model</h3><p>I used Codex to build the JavaScript tool. The Three.js model, plans, sections and rule checks all use the same floor outlines, measured in metres.</p><a class="ink-link" href="https://github.com/HarshalRane04/parcel-studio-y4-28" target="_blank" rel="noopener">Source code ↗</a></article>
+          <article><h3>Limits of the study</h3><p>The layouts test space and access. An architect still needs to verify the title, road limits, structure, services, fire safety and current local requirements.</p><a class="ink-link" href="./index.html?plot=B&amp;panel=sources">Sources and assumptions ↗</a></article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>Parcel Studio · Harshal Rane</span><a class="ink-link" href="./project/brief.pdf" download="Parcel Studio.pdf">Download PDF ↓</a><a class="ink-link" href="#introduction">Back to top ↑</a></footer>
+  <script type="application/json" id="project-data"><!-- study-data --></script>
+  <script src="./project/story.js"></script>
+</body></html>

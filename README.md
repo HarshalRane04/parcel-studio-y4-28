@@ -1,6 +1,36 @@
 # Parcel Studio
 
-A Bangkok landowner can compare four generic forms and two site-specific alternatives on the same plot, inspect the street section and find the checks that still need a survey. The starting case is Sangkhom Songkhro Soi 13, Wang Thonglang, in residential zone Y.4-28.
+[Open the project story](https://y4-bangkok-parcel-studio.oculus-rex-6266.chatgpt.site/project.html) · [Launch the studio](https://y4-bangkok-parcel-studio.oculus-rex-6266.chatgpt.site/) · [Read the two-page brief](public/project/brief.pdf)
+
+[![A dimensioned three-storey housing proposal on the illustrative Soi 13 plot](public/project/cover.png)](https://y4-bangkok-parcel-studio.oculus-rex-6266.chatgpt.site/project.html)
+
+I built Parcel Studio to help a landowner decide which idea to take to an architect. On Sangkhom Songkhro Soi 13 in Bangkok, four concepts reach the requested 200 m². All four overlap mapped roofs. Keeping the buildings changes the question to whether a new building and its entrance can fit together.
+
+The tool studies residential zone Y.4-28, Wang Thonglang. It compares four standard forms and two site-specific alternatives, with a separate dwelling study at Lat Phrao 71. Plot outlines, rights of access and measured building conditions still require evidence. These are early design studies.
+
+## A working day with Parcel Studio
+
+| Decision | Try it | Take away |
+|---|---|---|
+| Architect reviewing a client change | [Add 2 m² of entry paving](https://y4-bangkok-parcel-studio.oculus-rex-6266.chatgpt.site/?plot=B&design=step&panel=compare#study=1&paving=2). Compare the stepped block and garden block. Inspect individual studio sizes, shared space, flights and openings in **Floors**. | A comparison sheet, floor plans, a cutaway, and a layered DXF in metres. |
+| Developer screening two sites | [Keep the mapped buildings on two 365 m² plots](https://y4-bangkok-parcel-studio.oculus-rex-6266.chatgpt.site/?plot=A&design=local-court&view=plan&panel=compare&against=B). Thep Sena accommodates the tested 200 m² garden court. The Soi 13 search found no fit with the pedestrian approach. | A shortlist with the road assumptions, named follow-ups and missing evidence. A search that found no fit leaves other layouts open for investigation. |
+| Project team preparing a site visit | [Check the assumed side gate at Lat Phrao 71](https://y4-bangkok-parcel-studio.oculus-rex-6266.chatgpt.site/?plot=CORNER-71&panel=units&homes=1&gate=side&storeys=2&review=field). Ask about delivery clearance, staging, ground levels, utilities and busy entrances near the site. | A printable visit sheet, a portable field notebook and an action list. The modeled pedestrian route alone cannot establish vehicle access. |
+
+### Keep decisions and observations separate
+
+1. Use **Save option** before changing the design. Pick a stage and note the decision. Open **Project review** to find the study, compare it with another option or reopen its settings. Reopening calculates with current evidence. A saved observation stays dated.
+2. In **Compare**, the two views use one metric scale. The change column is available when the boundary, use and type of study match. Verify the evidence behind any mapped overlap. An archived intersection area can be available when the underlying municipal polygon is offline.
+3. Under **Follow-up**, use a saved option to record an owner, due date and document reference. **Action list** brings the active studies together in due-date order. Marking a task reviewed leaves the rule checks unchanged. Export a CSV to take to a meeting.
+4. For a site visit, open **Field notebook** on the saved option. Download the visit JSON. On a second device, use **Project review → Saved studies → Open visit file**. Enter observations, download the completed file, and open it again on the original device. Review each proposed change. The original value is kept when edits conflict unless you select the incoming value.
+
+Records live in this browser on this device. The example sites look up a map window around the plot in Bangkok’s building inventory. Drawn and imported custom plots use the local map until you choose **Site context → Check city buildings**. If the city service is unavailable, choose **Retry city lookup** after reconnecting. Private browsing and storage limits may make them temporary. No invitations or emails are sent. A visit file includes the option label, road and gate assumptions, mapped reference names, assignees and site notes. Share it only with the project team. It omits geometry, private decision notes, rule calculations and the other saved options. A CSV or a visit file cannot restore a complete study. Use the GeoJSON for custom geometry.
+
+### Drawing handoff
+
+- **Floors** shows concept rooms, circulation and stairs where the tested plan fits. Unsupported footprints retain the measured shell and state what is missing. Confirm structure, light, ventilation, egress, services and accessibility with the design team.
+- **Export** offers HTML drawing sets for printing. Use A4 at **100%** with browser headers off. Measure the 50 mm calibration bar before scaling a print. At 200 m², the illustrated Soi 13 floor plans use 1:100 for the garden and stepped blocks, 1:125 for the side court and 1:150 for the pavilion. The corner sets use 1:400 site drawings and 1:50 floor plans. Read the scale on each sheet when the design changes.
+- Open the DXF in model space using metres. Coordinates are eastings and northings in WGS 84 / UTM zone 47N (EPSG:32647). Only the selected floor is initially visible. Thaw the other `A-Lnn-*` layers to inspect the remaining levels. A grid coordinate does not establish survey precision.
+- The office and visit workflows draw on [AIA guidance about schematic design](https://www.aia.org/resource-center/defining-the-architects-basic-services) and the site due diligence questions in [RICS guidance, Appendix A](https://www.rics.org/content/dam/ricsglobal/documents/to-be-sorted/valuation-of-development-property---first-edition.pdf). The Bangkok rule sources are listed separately under [data and survey evidence](DATA.md). This project makes no cost or valuation estimates.
 
 ## Three cases to inspect
 
@@ -12,7 +42,7 @@ A Bangkok landowner can compare four generic forms and two site-specific alterna
 
 ## Open on a Mac
 
-Open `dist/index.html` in a current desktop browser. In the portable download, unzip the folder and open `index.html`. The application includes its geometry engine, model, font and map data. The two example sites work offline. When available, the browser fetches the official full-zone polygon from the Bangkok Metropolitan Administration. The offline interior and the complete online boundary are identified separately in the rule checks.
+Open `dist/index.html` in a current desktop browser. In the portable download, unzip the folder and open `index.html`. The application includes its geometry engine, model, font and map data. The two illustrated plots and the corner example work offline. Open `project.html` for the guided examples. When available, the browser fetches the official full-zone polygon from the Bangkok Metropolitan Administration. The offline interior and the complete online boundary are identified separately in the rule checks.
 
 ## Try the Soi 13 comparison
 
@@ -28,7 +58,7 @@ Open `dist/index.html` in a current desktop browser. In the portable download, u
 ## Source and use checks
 
 - The mapped vehicular centreline screen tests exterior-side alignment near three positions on the selected edge. It allows up to 30° of angular difference and a search distance of 10–25 m depending on the entered width. A second candidate within 1.5 m makes the match ambiguous. An offset that differs from half the entered width by more than 2 m flags the numerical street checks for review. These are mapping heuristics. They do not establish public dedication, an absence of intervening title strips or the applicable road datum.
-- On Soi 13 the selected title edge lies about 6.2–6.4 m from the mapped road centreline, versus 2.7 m for half the modeled street width. This discrepancy is a specific reason to request a title and road survey. On a loss of connectivity, the app retains its dated, checked offline interior. When the municipal record responds with changed expected zoning evidence, the relevant zoning checks move to review.
+- On Soi 13 the selected illustrative plot edge lies about 6.2–6.4 m from the mapped road centreline, versus 2.7 m for half the modeled street width. This discrepancy is a specific reason to request a title and road survey. On a loss of connectivity, the app retains its dated, checked offline interior. When the municipal record responds with changed expected zoning evidence, the relevant zoning checks move to review.
 - Thai National MR55 §19 requires each collective-housing unit to contain at least 20 m² of internal residential area. The requested new units cannot fit if their combined minimum exceeds the new gross area. At or above the aggregate floor threshold, individual internal layouts and their common space still require review. [National regulation, page 4](https://download.asa.or.th/03media/04law/cba/mr/mr43-55-upd68.pdf#page=4)
 - Land area is shown in m² and Thai title units. One rai is 1,600 m², one ngan 400 m² and one square wa 4 m². The 365 m² example is 91.25 square wa. [Thai Ministry of Commerce, annex](https://www.dit.go.th/media/x3ic3key/ba5908b5-f8bb-4cdb-bca2-ab86db47930f.pdf)
 
@@ -66,6 +96,27 @@ node tests/browser-check.mjs http://127.0.0.1:5173/
 
 Pass the address printed by Vite if a different port is used. To verify the downloadable build, pass the full file URL of the built HTML to the same browser test.
 
+The project story and its drawings are regenerated from the model by `npm run project` as part of the build. With librsvg installed, `npm run cover` refreshes the social image. With uv and librsvg, `npm run booklet` also refreshes the linked two-page PDF. Verify the linked examples after any changes.
+
+Additional checks can run against a built preview. Adjust the address to match the preview server.
+
+```sh
+uv run tests/context_oracle.py
+uv run tests/corner_oracle.py
+uv run tests/check_cad.py
+node tests/studio-browser.mjs http://127.0.0.1:4173/
+node tests/review-browser.mjs http://127.0.0.1:4173/
+node tests/story-browser.mjs http://127.0.0.1:4173/
+node tests/source-browser.mjs http://127.0.0.1:4173/
+node tests/nearby-browser.mjs http://127.0.0.1:4173/
+node tests/visit-browser.mjs http://127.0.0.1:4173/
+drawings=$(mktemp -d)
+Y4_QA_OUTPUT="$drawings" node tests/print-browser.mjs http://127.0.0.1:4173/
+uv run tests/check_drawing_scale.py "$drawings"
+```
+
+The geometry tests compare output coordinates against independent GEOS calculations. The drawing tests read the emitted DXFs and measure the rendered PDFs. They check consistency with the inputs, which can include illustrative or unverified data.
+
 The pure solver and rule ledger are in `src/engine.js`. The metric model, software fallback and section are in `src/scene.js`. The source and evidence panel is in `src/inspect.js`. The data recipe and original study inputs are under `scripts/`. Runtime source links and the local map licence accompany every build.
 
 ## Parcel records and the corner study
@@ -93,7 +144,7 @@ Custom floor plates use complete rectangular or orthogonal court geometry. The o
 
 For the seven previously held designs, open the retained-building study on the design card to see the tested footprints, floor counts and entrances. On a matching baseline plot the selector can replay reviewed alternatives in the plan, 3D view and rule checklist. An alternate gate or a proposal occupying a school activity area carries a separate condition. Changing the boundary, street, building type or programme runs the normal design search for those inputs. [Read the seven-case study](public/retained-cases.html).
 
-In **View neighborhood evidence**, each located row has **Show on map**. The plan shows the selected reference and its measured relationship to the plot. A venue uses its recorded point. A mapped park uses its polygon, and a located city height observation uses its recorded footprint or a previously checked nearest-point pair. **Back to references** reopens the same row. A point or straight-line distance does not locate the entrance or establish a walking route.
+In **View neighborhood evidence**, search by name or use, select a category or browse the complete set of mapped records within 300 m. The default highlights and the printed comparison keep a shorter set of up to twelve records. Each located row has **Show on map**. The plan shows the selected reference and its measured relationship to the plot. A venue uses its recorded point. A mapped park uses its polygon, and a located city height observation uses its recorded footprint or a previously checked nearest-point pair. **Back to references** reopens the same row. A point or straight-line distance does not locate the entrance or establish a walking route.
 
 ## Corner dwelling floor plans
 

@@ -7,6 +7,7 @@ const end = '<!-- /parcel-navigation -->';
 const appRoot = fileURLToPath(new URL('../', import.meta.url));
 const pages = {
   'public/retained-cases.html': 'retained',
+  'public/project.html': 'project',
   'public/data/credits.html': 'credits',
   'public/data/parcel-register.html': 'register',
   'public/data/design-catalogue.html': 'catalogue'
@@ -42,10 +43,10 @@ export function studioNavigation(page, hostedBase) {
   const relative = ['credits','register','catalogue'].includes(page) ? '../' : './';
   const base = hostedBase ?? relative;
   const study = base + 'index.html';
-  const active = workspace || page === 'catalogue' ? 'massing' : page === 'retained' ? 'retained' : 'sources';
+  const active = workspace || page === 'catalogue' ? 'massing' : page === 'retained' ? 'retained' : page === 'project' ? null : 'sources';
   const current = key => active === key ? ' aria-current="page"' : '';
   const action = name => workspace ? ' data-action="' + name + '"' : '';
-  const logo = '<svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><rect x="1" y="1" width="30" height="30" rx="6" fill="#204e43"/><path d="m6 11.5 10-5 10 5-10 5z m0 5 10 5 10-5 m-20 5 10 5 10-5" fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="1.6"/></svg>';
+  const logo = '<svg aria-hidden="true" viewBox="0 0 34 34" width="34" height="34" fill="none" stroke-linejoin="round"><path d="m2 20 15 8.4L32 20v4L17 32 2 24Z" fill="#89bca0"/><path d="M2 10 17 2l15 8-15 8.4Z" fill="#e8edcd"/><path d="M2 10v7.5L15 25v-7.8Z" fill="#fffdf5"/><path d="M19 18 32 10.5V18l-13 7Z" fill="#dca265"/><path d="M2 10 17 18.35 32 10M17 18.4v8.4M9.6 6l14.9 8" stroke="#163f35" stroke-width="1.6"/></svg>';
   const icon = '<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></svg>';
   function tool(name, label) {
     const inside = (name === 'export' ? icon : '') + '<span>' + label + '</span>';

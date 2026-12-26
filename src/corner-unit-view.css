@@ -1,3 +1,4 @@
+@import './corner-linework.css';
 .cu-study {
   --cu-paper: #fafaf6;
   --cu-rule: var(--line, #d3d9d2);
@@ -261,98 +262,7 @@
 .cu-plan-svg {
   max-height: 380px;
 }
-.cu-plan-svg text,
-.cu-site-svg text {
-  font-family: 'DM Sans', system-ui, sans-serif;
-  fill: var(--cu-ink);
-}
-.cu-plan-svg path,
-.cu-site-svg path,
-.cu-plan-svg line {
-  stroke-linejoin: round;
-}
-.cu-shell {
-  fill: #f9f9f4;
-  stroke: var(--cu-wall);
-  stroke-width: 1.3;
-}
-.cu-unit-a,
-.cu-key-unit {
-  fill: var(--cu-a);
-  background: var(--cu-a);
-}
-.cu-unit-b {
-  fill: var(--cu-b);
-  background: var(--cu-b);
-}
-.cu-space-wall,
-.cu-key-wall {
-  fill: var(--cu-wall);
-  background: var(--cu-wall);
-}
-.cu-space-stair,
-.cu-space-landing,
-.cu-key-stair {
-  fill: var(--cu-stair);
-  background: var(--cu-stair);
-}
-.cu-space-common {
-  fill: #e3ddd0;
-}
-.cu-space-void {
-  fill: white;
-}
-.cu-fixture {
-  fill: #f8faf3;
-  stroke: #789080;
-  stroke-width: 0.9;
-}
-.cu-line {
-  stroke: #576b5d;
-  stroke-width: 0.9;
-}
-.cu-line-tread,
-.cu-line-riser {
-  stroke: #957a3d;
-}
-.cu-door {
-  stroke: #3d827c;
-  stroke-width: 2.3;
-}
-.cu-rise-arrow {
-  fill: none;
-  stroke: #705317;
-  stroke-width: 1.5;
-}
-.cu-room-number circle {
-  fill: #fffff8;
-  stroke: #476759;
-  stroke-width: 0.7;
-}
-.cu-room-number text {
-  font-size: 9px;
-  font-weight: 600;
-}
-.cu-dimension path,
-.cu-scalebar path {
-  fill: none;
-  stroke: #63786b;
-  stroke-width: 1;
-}
-.cu-dimension text,
-.cu-scalebar text,
-.cu-north text {
-  font-size: 10px;
-  font-weight: 600;
-}
-.cu-north path {
-  fill: #4d6858;
-}
-.cu-scalebar text {
-  paint-order: stroke;
-  stroke: var(--cu-paper);
-  stroke-width: 4px;
-}
+
 .cu-parcel {
   fill: #f8f0d8;
   stroke: #9b8351;
@@ -753,20 +663,6 @@
   height: 7px !important;
 }
 
-.cu-fixture-detail {
-  fill: none;
-  stroke: #859789;
-  stroke-width: 0.65;
-}
-.cu-fixture-detail text {
-  font-size: 8.5px;
-  stroke: none;
-  fill: #57745e;
-}
-.cu-fixture-sleeping-bay {
-  fill: transparent;
-  stroke-dasharray: 3 2;
-}
 .cu-floor-notes p {
   font-size: 12px;
   line-height: 1.45;

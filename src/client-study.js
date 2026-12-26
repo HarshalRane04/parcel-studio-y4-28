@@ -22,6 +22,14 @@ const isLocated=result=>result?.valid&&result.area>0;
 const categoryName=value=>asText(value).trim().replaceAll('-', ' ').replaceAll('_',' ');
 const qualityText={recorded:'City record',estimated:'Satellite estimate',unknown:'Height unknown'};
 
+export function mappedUseRow(r){
+  return {
+    name:r.name||r.id||'Mapped use',category:categoryName(r.category)||'Use unknown',
+    distance:measure(r.distanceM,'m'),basis:[asText(r.distanceBasis),r.relation&&r.relation!=='outside'?categoryName(r.relation):null].filter(Boolean).join(' · '),height:'',source:r.sourceUrl,
+    citation:[r.provider,r.sourceDate].filter(Boolean).join(' · ')||'Mapped record'
+  }
+}
+
 /** A single evidence selection feeds the inspector and downloadable comparison. */
 export function designContextEvidence(result){
   const c=result?.designBrief?.context;
@@ -30,11 +38,7 @@ export function designContextEvidence(result){
   for(const [label,value,unit] of [['Net area',g.areaM2,'m²'],['Frontage',g.frontageM,'m'],['Depth',g.depthM,'m'],['Span',g.spanM,'m']]){
     if(Number.isFinite(value))geometry.push(label+' '+measure(value,unit));
   }
-  const uses=(c.uses||[]).map(r=>({
-    name:r.name||r.id||'Mapped use',category:categoryName(r.category)||'Use unknown',
-    distance:measure(r.distanceM,'m'),basis:[asText(r.distanceBasis),r.relation&&r.relation!=='outside'?categoryName(r.relation):null].filter(Boolean).join(' · '),height:'',source:r.sourceUrl,
-    citation:[r.provider,r.sourceDate].filter(Boolean).join(' · ')||'Mapped record'
-  }));
+  const uses=(c.uses||[]).map(mappedUseRow);
   const heights=(sample.examples||[]).map(r=>({
     name:r.name||(r.id?'Building '+r.id:'Building record'),category:categoryName(r.category)||'Use unknown',
     distance:measure(r.distanceM,'m'),basis:asText(r.distanceBasis)||'Plot to exterior footprint',height:measure(r.heightM,'m'),
@@ -377,7 +381,11 @@ export function clientStudy({input, result, data, development, created=new Date(
   const inputs = input.retainedBuildings ?? [];
   const buildingSources = inputs.filter(r=>r.source).map(r=>webLink(r.source,r.name || 'Building source')).filter(Boolean);
   const efficiency = development?.efficiency;
-  const net = efficiency?.status==='ready' ? '<h2>Estimated net programme area</h2><p>User-entered net efficiency '+n(efficiency.low??Number(input.development?.efficiencyLow))+'–'+n(efficiency.high??Number(input.development?.efficiencyHigh))+'% of achieved new gross area. Individual room areas require a measured layout.</p>'+metricTable(['Design','Indicative net area'],development.rows.map(r=>[r.name,r.netArea?n(r.netArea.low)+'–'+n(r.netArea.high)+' m²':'Unknown'])) : '';
+  const measured=result.designs.filter(d=>d.interiorSchedule);
+  const rooms=measured.length?'<h2>Drawn room areas</h2><p>Illustrative interiors include wet rooms and fittings. Shared areas, walls and thresholds are excluded. Check each layout before relying on the figures.</p>'+
+    metricTable(['Design','Total inside rooms','Per floor and room'],measured.map(d=>[d.name,measure(d.interiorSchedule.interiorM2,'m²'),d.interiorSchedule.rooms.map(r=>
+      'L'+r.level+' · '+r.unit+' '+measure(r.interiorM2,'m²')+(r.belowMinimum?' (below minimum)':'')).join(' / ')])):'';
+  const net = efficiency?.status==='ready' ? '<h2>Estimated net programme area</h2><p>User-entered net efficiency '+n(efficiency.low??Number(input.development?.efficiencyLow))+'–'+n(efficiency.high??Number(input.development?.efficiencyHigh))+'% of achieved new gross area. This allowance is separate from the areas measured inside the drawn rooms.</p>'+metricTable(['Design','Indicative net area'],development.rows.map(r=>[r.name,r.netArea?n(r.netArea.low)+'–'+n(r.netArea.high)+' m²':'Unknown'])) : '';
   const limits = [...(result.issues??[])];
   if (!limits.length) limits.push('Reconcile recorded dimensions with the title, public road limits, grade and current as-built survey.');
   const lead=specific.length?specific.length+' site-specific designs and '+(designs.length-specific.length)+' reference designs share the same parcel, north-up scale and rule checks.':designs.length+' designs share the same parcel, north-up scale and rule checks.';
@@ -388,7 +396,7 @@ export function clientStudy({input, result, data, development, created=new Date(
     metricTable(['Design','Floor areas (m²)','New GFA (m²)','Target gap (m²)','Height (m)','Footprint (m²)','Open (m²)','Planted (m²)','Review'],options)+
     '<h2>Site and design assumptions</h2>'+metricTable(['Input','Value'],info)+
     '<h3>Evidence limits</h3><ul>'+limits.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul><p class="note">A mapped plot or road must be reconciled with the title, legal roadway, datum and land-use verification. A planning or construction decision requires the relevant authority.</p>'+
-    edgeSources+(retention.length?'<h3>Located retained buildings</h3>'+metricTable(['Building','Clipped footprint','Height and evidence','Retained GFA','Outline source'],retention)+(buildingSources.length?'<p>'+buildingSources.join(' · ')+'</p>':''):'')+net+
+    edgeSources+(retention.length?'<h3>Located retained buildings</h3>'+metricTable(['Building','Clipped footprint','Height and evidence','Retained GFA','Outline source'],retention)+(buildingSources.length?'<p>'+buildingSources.join(' · ')+'</p>':''):'')+rooms+net+
     printDesignContext(result)+registersHtml+'<h2>Source documents</h2><p class="source-note">Thai excerpts are reproduced alongside the linked clause. The PDF page number refers to the attached edition. Source records for mapped evidence identify their publisher.</p><ol class="references">'+citations+'</ol>'+
     '<footer><p>One proposed building per option. Confirm cadastral survey, public access, road and bank lines, retained buildings, unit or office-room schedules, parking circulation and current planning status. No FAR bonus is claimed.</p><p>Map context from OpenStreetMap, Overture Maps and available Bangkok Metropolitan Administration records. Context height accuracy varies by source and survey date.</p></footer></body></html>';
 }

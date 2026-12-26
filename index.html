@@ -4,7 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#143e37">
-  <title>Parcel Studio · Wang Thonglang</title>
+  <title>Parcel Studio · Bangkok feasibility studies</title>
+  <meta name="description" content="Explore a Bangkok parcel in 3D. Compare six building options, inspect dimensioned floor plans and trace each zoning check to its evidence.">
+  <meta property="og:image" content="https://y4-bangkok-parcel-studio.oculus-rex-6266.chatgpt.site/project/cover.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23104238'/%3E%3Cpath d='m5 12 11-6 11 6-11 6Zm0 6 11 6 11-6M5 15l11 6 11-6' stroke='%23f7f8ee' fill='none' stroke-width='1.7'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -12,7 +14,11 @@
   <!-- parcel-navigation -->
   <main id="workspace" class="page">
     <section class="page-heading">
-      <div class="study-intro"><div class="location"><i data-lucide="map-pin"></i> Bangkok <span>/</span> Wang Thonglang</div><h1 id="study-title">Soi 13 feasibility study</h1><div class="boundary-line"><span id="boundary-basis">Illustrative parcel on mapped streets</span><button data-action="boundary" class="text-btn">Boundary evidence</button></div></div>
+      <div class="study-intro"><div class="location"><i data-lucide="map-pin"></i> Bangkok <span>/</span> Wang Thonglang<a class="story-invite" href="./project.html">Project story ↗</a></div><h1 id="study-title">Soi 13 feasibility study</h1><div class="boundary-line"><span id="boundary-basis">Illustrative parcel on mapped streets</span><button data-action="boundary" class="text-btn">Boundary evidence</button></div></div>
+      <div class="review-tools">
+        <button type="button" id="review-options" aria-haspopup="dialog"><i data-lucide="folders"></i>Project review<span id="review-count" hidden></span></button>
+        <button type="button" id="save-option" aria-haspopup="dialog"><i data-lucide="bookmark-plus"></i>Save option</button>
+      </div>
       <div class="zone-tag"><i data-lucide="land-plot"></i><div><b>Y.4-28</b><span>Low-density residential</span></div></div>
     </section>
     <div class="work-grid">
@@ -50,9 +56,42 @@
       <div class="main-column">
         <section id="corner-unit-plans" hidden aria-label="Corner dwelling layouts"></section>
         <section class="model-panel panel" id="model-panel" aria-label="Site model">
-          <header class="model-header"><h2><i data-lucide="box"></i>Site model</h2><div class="view-switch" aria-label="Projection"><button data-view="3d" aria-pressed="true">3D</button><button data-view="plan" aria-pressed="false">Plan</button><button data-view="section" aria-pressed="false">Section</button></div><button class="quiet-icon" data-action="expand" title="Expand model" aria-label="Expand model"><i data-lucide="maximize-2"></i></button></header>
+          <header class="model-header">
+            <h2 class="sr-only">Site model</h2>
+            <button type="button" class="model-tag" data-action="show-current-design" aria-controls="design-picker" aria-expanded="false">
+              <span class="model-key"></span>
+              <span class="tag-text"><span id="view-family">Generic design</span><strong id="view-design">Low garden block</strong></span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="view-switch" role="group" aria-label="Model view">
+              <button data-view="3d" aria-pressed="true"><i data-lucide="box"></i>3D</button>
+              <button data-view="plan" aria-pressed="false">Plan</button>
+              <button data-view="section" aria-pressed="false">Section</button>
+              <button data-view="floors" aria-pressed="false" title="Explore floor plans and cutaways">Floors</button>
+            </div>
+            <button class="quiet-icon" data-action="expand" title="Expand model" aria-label="Expand model"><i data-lucide="maximize-2"></i></button>
+          </header>
+          <div id="design-picker" class="design-picker" role="group" aria-label="Choose a design" hidden></div>
+          <div id="dwelling-controls" hidden>
+            <div class="dwelling-gates" role="group" aria-label="Model entrance">
+              <button data-action="dwelling-gate" data-gate="main" aria-pressed="true">Main road</button>
+              <button data-action="dwelling-gate" data-gate="side" aria-pressed="false">Assumed side gate</button>
+            </div>
+            <div class="dwelling-levels" role="group" aria-label="Model floor"></div>
+          </div>
+          <div id="floor-controls" hidden>
+            <div class="floor-levels" role="group" aria-label="Choose a floor"></div>
+            <div class="floor-modes" role="group" aria-label="Drawing type">
+              <button data-action="floor-plan" aria-pressed="true">Floor plan</button>
+              <button data-action="floor-cut" aria-pressed="false"><i data-lucide="box"></i>Cutaway</button>
+            </div>
+            <button class="quiet-icon save-svg" data-action="save-floor" aria-label="Download floor drawing as SVG" title="Download floor drawing as SVG"><i data-lucide="download"></i></button>
+          </div>
+          <section class="floor-sheet" id="floor-sheet" aria-label="Dimensioned floor plan" hidden>
+            <div id="plate-drawing"></div>
+            <div id="plate-schedule"></div>
+          </section>
           <div class="surface" id="surface"><div id="scene" data-testid="viewport" aria-label="Georeferenced site model"></div>
-            <button type="button" class="model-tag" data-action="show-current-design"><span class="model-key"></span><span class="tag-text"><span id="view-family">Generic design</span><strong id="view-design">Low garden block</strong></span><i data-lucide="chevron-down"></i></button>
             <button id="clear-highlight" class="clear-highlight" data-action="clear-highlight" type="button" hidden>Clear rule highlight</button>
             <button class="north-control" data-view="plan" title="North-up plan" aria-label="Show north-up plan"><span>N</span><i id="north-arrow"></i></button>
             <div id="viewport-message" class="viewport-message" hidden></div>
@@ -63,7 +102,12 @@
           </div>
           <footer class="model-footer"><span id="model-coords"></span><button class="envelope-switch" data-action="envelope" aria-pressed="false" aria-controls="envelope-explanation" title="Show the active design’s setback envelope and applicable road height plane"><i data-lucide="layers"></i>Envelope</button><span><button data-action="sources">Map credits</button><span class="footer-dot"> · </span><span>UTM 47N</span></span></footer>
           <p id="envelope-explanation" class="envelope-explanation">The outline shows where this design’s clearances allow a footprint. Where applicable, the sloping surface shows the street height limit. FAR, open ground and planting are separate area budgets.</p>
-          <div id="model-conflict" class="model-conflict" hidden><i data-lucide="info"></i><span></span><button type="button" data-action="conflict-rule" class="text-btn">Inspect rule</button></div>
+          <div id="cut-caption" hidden></div>
+          <div id="model-readout" class="model-readout" hidden>
+            <div id="model-values" aria-live="polite" aria-atomic="true"></div>
+            <button id="model-checks" type="button" data-action="inspect-active"><i data-lucide="list-checks"></i><span><b>Rule checks</b><small></small></span><i data-lucide="chevron-right"></i></button>
+          </div>
+          <div id="model-conflict" class="model-conflict" hidden><i data-lucide="info"></i><span></span><button type="button" data-action="map-overlap" class="text-btn" hidden>Show overlap</button><button type="button" data-action="conflict-rule" class="text-btn">Inspect rule</button></div>
         </section>
         <section class="options" aria-label="Design comparison">
           <div class="options-heading"><h2>Design comparison</h2><span>Same plot and requested floor area</span></div>
@@ -80,7 +124,24 @@
       </div>
     </div>
     <div class="study-note"><i data-lucide="info"></i><p id="study-note"></p><button class="text-btn" data-action="sources">Evidence &amp; assumptions</button></div>
+    <footer class="project-footer"><a href="./project.html">Project story <span aria-hidden="true">↗</span></a><span>Parcel Studio · Harshal Rane</span></footer>
   </main>
+  <dialog id="review-dialog" aria-labelledby="rv-heading">
+    <div class="rv-top"><h2 tabindex="-1" id="rv-heading">Project review</h2><button type="button" class="quiet-icon" data-rv="close" aria-label="Close review"><i data-lucide="x"></i></button></div>
+    <nav aria-label="Review tools"></nav>
+    <div class="rv-fresh" hidden>Model evidence changed while this review was open.<button type="button" class="text-btn" data-rv="refresh">Refresh study</button></div>
+    <div class="rv-content"></div>
+    <div class="rv-foot"><span role="status"></span><span class="rv-local"></span></div>
+    <input hidden type="file" id="visit-file" accept=".json,application/json" aria-label="Select a visit file">
+    <dialog id="visit-dialog" aria-labelledby="visit-title">
+      <div class="rv-top"><h2 tabindex="-1" id="visit-title">Site visit</h2><button type="button" class="quiet-icon" data-walk="close" aria-label="Close visit"><i data-lucide="x"></i></button></div>
+      <div class="walk-content"></div>
+      <div class="walk-foot">
+        <span role="status"></span>
+        <div class="rv-tools"></div>
+      </div>
+    </dialog>
+  </dialog>
   <dialog id="detail-dialog" class="side-dialog" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title"></h2><button class="quiet-icon" data-action="close-dialog" aria-label="Close panel"><i data-lucide="x"></i></button></div><div id="dialog-content"></div></dialog>
   <div id="menu" class="popup" hidden></div><div id="toast" role="status" hidden></div>
   <input hidden type="file" id="retained-file" accept=".geojson,.json,application/json,application/geo+json">

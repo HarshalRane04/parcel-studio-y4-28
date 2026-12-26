@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { applyCityPlacementReview, placementFingerprint } from '../src/placement-records.js';
+import { applyCityPlacementReview, placementFingerprint, cityOverlap } from '../src/placement-records.js';
 const rect = (x, y, w, h) => [
   [x, y],
   [x + w, y],
@@ -103,3 +103,16 @@ test('an archived receipt can only be reused for the identical site, plate, rout
   shifted.siting.accessRing[1][0] += 0.001;
   assert.equal(again(shifted).cityPlacement.status, 'not-checked');
 });
+test('a clash can be shown only with current, complete source polygons and never survives export',()=>{
+  const ground=rect(0,0,10,10)
+  const city=[source(1,rect(-5,3,8,4)),source(2,rect(2,3,4,4))]
+  const design=calculate(ground,rect(10,0,4,1),city)
+  const hit=cityOverlap(design)
+  assert.equal(hit.plate.length,1)
+  assert.deepEqual(hit.access,[])
+  assert.equal(design.cityPlacement.plateOverlapM2,24)
+  assert.equal(cityOverlap(structuredClone(design)),null)
+  assert.equal(cityOverlap(JSON.parse(JSON.stringify(design))),null)
+  assert.equal(cityOverlap(calculate(ground,null,city,[0,0,4,5])),null)
+  assert.equal(cityOverlap(calculate(ground,null,[])),null)
+})

@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153c34">
+  <title>Parcel Studio · A Bangkok land study by Harshal Rane</title>
+  <meta name="description" content="How four housing options fit a 365 m² parcel in Bangkok, and what changes when existing buildings stay. An interactive case study by Harshal Rane.">
+  <meta property="og:title" content="Parcel Studio · A Bangkok land study">
+  <meta property="og:description" content="A 365 m² plot, four housing options and a close look at the evidence behind each design.">
+  <meta property="og:image" content="https://y4-bangkok-parcel-studio.oculus-rex-6266.chatgpt.site/project/cover.png">
+  <link rel="stylesheet" href="./project/story.css">
+  <noscript><style>
+    .projection,.round,.paving-controls,.figure-toolbar,.fig-no {display:none!important}
+    .practice [data-example][hidden] {display:grid!important}
+    .practice .case-row+.case-row {margin-top:34px}
+    .drawing figcaption {display:flex;justify-content:center}
+  </style></noscript>
+  <link rel="preload" href="./project/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./project/step.svg" as="image">
+</head>
+<body>
+  <!-- parcel-navigation -->
+<style>/* One header for the modeller and all of its reading views. */
+.ps-header, .ps-header * { box-sizing: border-box; }
+.ps-header {
+  display: block; position: relative; z-index: 5; width: 100%; margin: 0; padding: 0;
+  color: #fdfdf6; background: #153c34; border-bottom: 1px solid #103a30;
+  font: 500 14px/1.4 system-ui, -apple-system, sans-serif; text-align: left;
+}
+.ps-header .ps-header-inner {
+  display: grid; grid-template-columns: auto minmax(0,1fr) auto;
+  align-items: center; gap: clamp(20px,3.15vw,48px); width: 100%; max-width: 1600px;
+  min-height: 62px; padding: 0 clamp(16px,2.4vw,36px); margin: 0 auto;
+}
+.ps-header .ps-brand, .ps-header .ps-sections, .ps-header .ps-tools {
+  display: flex; align-items: center; gap: 0; margin: 0; padding: 0; min-height: 0;
+  background: transparent; border: 0; border-radius: 0; box-shadow: none; flex-wrap: nowrap;
+}
+.ps-header a, .ps-header button {
+  color: #dbe4dc; font: inherit; letter-spacing: normal; text-transform: none;
+  text-decoration: none; border: 0; background: transparent; border-radius: 0;
+  box-shadow: none; cursor: pointer; box-sizing: border-box;
+}
+.ps-header .ps-brand {
+  gap: 8px; color: #fffef7; width: max-content; font-size: 21px;
+  font-weight: 620; letter-spacing: -.045em; white-space: nowrap;
+}
+.ps-header .ps-brand svg { display: block; width: 30px; height: 30px; flex: none; }
+.ps-header .ps-export svg { display: block; width: 16px; height: 16px; flex: none; }
+.ps-header .ps-sections { align-self: stretch; gap: clamp(12px,1.7vw,28px); }
+.ps-header .ps-sections a, .ps-header .ps-tools .ps-tool {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  width: auto; margin: 0; padding: 0; min-height: 40px; font: inherit;
+  line-height: 1.25; color: #d5e2dc; white-space: nowrap;
+}
+.ps-header .ps-sections a {
+  align-self: stretch; border-bottom: 2px solid transparent; padding-top: 2px; letter-spacing: -.01em;
+}
+.ps-header .ps-sections a[aria-current="page"] {
+  color: #fff; border-bottom-color: #e2b174; box-shadow: none; font-weight: inherit;
+}
+.ps-header .ps-tools { gap: clamp(12px,1.6vw,24px); }
+.ps-header .ps-tools .ps-export {
+  color: #153b33; background: #f8f8f1; border: 1px solid #f8f8f1; font-weight: 610;
+  border-radius: 6px; padding: 0 13px; min-height: 36px;
+}
+.ps-header .ps-tools [aria-current="page"], .ps-header .ps-tools [aria-expanded="true"] {
+  text-decoration: underline; text-underline-offset: 4px;
+}
+.ps-header a:hover, .ps-header button:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.ps-header .ps-tools .ps-export:hover { background: #e9efdf; color: #153b33; text-decoration: none; }
+.ps-header :is(a,button):focus-visible { outline: 2px solid #f2c385; outline-offset: 2px; }
+@media (max-width: 936px) {
+  .ps-header .ps-header-inner {
+    grid-template-columns: minmax(0,1fr) auto; gap: 0 12px; min-height: 0; padding: 0 16px;
+  }
+  .ps-header .ps-brand { grid-column: 1; grid-row: 1; font-size: 18px; min-height: 48px; }
+  .ps-header .ps-brand svg { width: 26px; height: 26px; }
+  .ps-header .ps-tools { grid-column: 2; grid-row: 1; gap: 12px; }
+  .ps-header .ps-sections { grid-column: 1 / -1; grid-row: 2; gap: 20px; }
+  .ps-header .ps-sections a { min-height: 41px; }
+}
+@media (max-width: 500px) {
+  .ps-header { font-size: 12px; }
+  .ps-header .ps-header-inner { padding: 0 12px; gap: 0 8px; }
+  .ps-header .ps-brand { gap: 5px; font-size: 17px; }
+  .ps-header .ps-tools { gap: 10px; }
+  .ps-header .ps-tools .ps-export { padding: 0 8px; gap: 4px; min-height: 32px; }
+  .ps-header .ps-sections { justify-content: space-between; gap: 6px; }
+}
+@media (max-width: 398px) {
+  .ps-header .ps-header-inner { padding: 0 9px; }
+  .ps-header .ps-brand { font-size: 15px; gap: 4px; }
+  .ps-header .ps-brand svg { width: 19px; height: 19px; }
+  .ps-header .ps-sections { display: grid; grid-template-columns: .87fr 1fr 1.25fr; gap: 4px; }
+  .ps-header .ps-sections a { min-width: 0; min-height: 43px; text-align: center; white-space: normal; text-wrap: balance; }
+  .ps-header .ps-tools { gap: 8px; }
+  .ps-header .ps-export svg { display: none; }
+}
+@media (max-width: 342px) {
+  .ps-header .ps-brand svg { display:none; }
+  .ps-header .ps-tools { gap:7px; }
+  .ps-header .ps-tools .ps-export { padding-inline:6px; }
+}
+@media print { .ps-header { display: none !important; } }
+</style>
+<div class="ps-header" role="banner"><div class="ps-header-inner"><a class="ps-brand" href="./index.html" aria-label="Parcel Studio workspace"><svg aria-hidden="true" viewBox="0 0 34 34" width="34" height="34" fill="none" stroke-linejoin="round"><path d="m2 20 15 8.4L32 20v4L17 32 2 24Z" fill="#89bca0"/><path d="M2 10 17 2l15 8-15 8.4Z" fill="#e8edcd"/><path d="M2 10v7.5L15 25v-7.8Z" fill="#fffdf5"/><path d="M19 18 32 10.5V18l-13 7Z" fill="#dca265"/><path d="M2 10 17 18.35 32 10M17 18.4v8.4M9.6 6l14.9 8" stroke="#163f35" stroke-width="1.6"/></svg><span>Parcel Studio</span></a><nav class="ps-sections study-navigation studio-nav" aria-label="Feasibility studies"><a data-nav-section="massing" href="./index.html">Massing study</a><a data-nav-section="units" href="./index.html?plot=CORNER-71&amp;panel=units">Corner unit plans</a><a data-nav-section="retained" href="./retained-cases.html">Retained-building study</a></nav><nav class="ps-tools" aria-label="Workspace tools"><a class="ps-tool ps-context" data-nav-tool="context" href="./index.html?panel=context"><span>Site context</span></a><a class="ps-tool ps-sources" data-nav-tool="sources" href="./index.html?panel=sources"><span>Sources</span></a><a class="ps-tool ps-export" data-nav-tool="export" href="./index.html?panel=export"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></svg><span>Export</span></a></nav></div></div>
+<script>(function connectReportNavigation() {
+  const source = new URLSearchParams(location.search);
+  const plot = source.get('fromPlot'), token = source.get('studyReturn');
+  if (!plot || !/^[A-Za-z0-9-]{1,60}$/.test(plot)) return;
+  const design = source.get('fromDesign'), view = source.get('fromView');
+  for (const link of document.querySelectorAll('.ps-header a')) {
+    const url = new URL(link.href);
+    if (link.dataset.navSection === 'retained') {
+      for (const key of ['fromPlot', 'fromDesign', 'fromView']) {
+        if (source.has(key)) url.searchParams.set(key, source.get(key));
+      }
+    } else if (link.dataset.navSection !== 'units') {
+      url.searchParams.set('plot', plot);
+      if (design) url.searchParams.set('design', design);
+      if (view) url.searchParams.set('view', view);
+    }
+    if (/^[a-f0-9]{32}$/.test(token || '')) url.searchParams.set('studyReturn', token);
+    link.href = url.href;
+  }
+})()</script>
+<!-- /parcel-navigation -->
+  <main>
+    <section id="introduction" class="intro wrap">
+      <div class="opening">
+        <p class="eyebrow"><span class="register"></span>Bangkok, Thailand <span class="separator"></span> Y.4-28</p>
+        <h1>What fits on a <em>365 m²</em> plot?</h1>
+        <p class="lead">I built Parcel Studio to help landowners decide when to take an idea to an architect. Start with a plot in Bangkok and a brief for 200 m² of housing. Then see what changes when the existing buildings have to stay.</p>
+        <div class="entry-links">
+          <a id="launch" class="cta" href="./index.html?plot=B&amp;design=step">Open the studio <span aria-hidden="true">↗</span></a>
+          <a class="ink-link" href="#comparison">Compare designs <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="byline"><span>By <a href="https://harshalrane.me" target="_blank" rel="noopener">Harshal Rane</a></span><a href="#practice">How teams use it ↓</a><a href="./project/brief.pdf" download="Parcel Studio.pdf">Case study PDF ↓</a></div>
+      </div>
+      <figure class="drawing" id="viewer" aria-label="Interactive architectural drawings of Soi 13">
+        <div class="figure-toolbar">
+          <div class="projection" role="group" aria-label="Drawing view">
+            <button data-mode="mass" aria-pressed="true">Exterior</button>
+            <button data-mode="plan" aria-pressed="false">Floor plan</button>
+            <button data-mode="cut" aria-pressed="false">Cutaway</button>
+          </div>
+          <label id="level-choice" hidden>Level <select id="level"></select></label>
+          <span class="fig-no" id="fig-no">02 / 04</span>
+        </div>
+        <div class="illustration"><img id="drawing" src="./project/step.svg" alt="Compact stepped block on the illustrative Soi 13 plot" fetchpriority="high"></div>
+        <figcaption>
+          <button class="round" id="previous" aria-label="Previous design">←</button>
+          <div aria-live="polite" aria-atomic="true"><a id="inspect-drawing" href="./index.html?plot=B&amp;design=step"><strong id="design">Compact stepped block</strong> <span aria-hidden="true">↗</span></a>
+          <span id="figure-detail">3 storeys · 9.6 m high · 285 m² open ground</span></div>
+          <button class="round" id="next" aria-label="Next design">→</button>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="comparison" class="lined">
+      <div class="wrap section">
+        <div class="section-intro">
+          <div><p class="eyebrow">01 &nbsp; / &nbsp; Sangkhom Songkhro Soi 13</p>
+            <h2>Four layouts for 200 m²</h2></div>
+          <p>The stepped block leaves 20 m² more ground open than the garden block. It also adds 3.2 m of height. Select a design to inspect how the rooms and stairs fit.</p>
+        </div>
+        <div class="design-grid" id="alternatives"></div>
+        <noscript><div class="design-grid"><a class="design-tile" href="./index.html?plot=B&amp;design=low"><img alt="" loading="lazy" src="./project/low.svg"><strong>Low garden block</strong><span class="pair"><span>Roof overlap</span><b>8.92 m²</b></span></a><a class="design-tile" href="./index.html?plot=B&amp;design=step"><img alt="" loading="lazy" src="./project/step.svg"><strong>Compact stepped block</strong><span class="pair"><span>Roof overlap</span><b>3.94 m²</b></span></a><a class="design-tile" href="./index.html?plot=B&amp;design=court"><img alt="" loading="lazy" src="./project/court.svg"><strong>Side-court L block</strong><span class="pair"><span>Roof overlap</span><b>16.80 m²</b></span></a><a class="design-tile" href="./index.html?plot=B&amp;design=pavilion"><img alt="" loading="lazy" src="./project/pavilion.svg"><strong>Single-storey pavilion</strong><span class="pair"><span>Roof overlap</span><b>31.11 m²</b></span></a></div></noscript>
+        <div class="finding">
+          <span class="flag" aria-hidden="true">!</span>
+          <div><h3>Every option overlaps a mapped roof.</h3>
+          <p>These four designs assume redevelopment. Even the smallest overlap, 3.94 m², needs checking on the ground. With mapped buildings kept, neither site-specific design found room for both the building and a 1.5 m pedestrian approach in the tested layouts.</p></div>
+          <a class="ink-link" href="./index.html?plot=B&amp;design=local-bar&amp;view=plan">Inspect the constraint <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="corner" class="wrap section corner">
+      <div class="explanation">
+        <p class="eyebrow">02 &nbsp; / &nbsp; Lat Phrao 71</p>
+        <h2>What if the buildings stay?</h2>
+        <p>On a second plot, I kept the mapped buildings and tested access from two directions. One home gains about 12 m² of usable space with a side entrance. With two homes, at least one falls below the 20 m² threshold from either entrance.</p>
+        <div class="approaches" aria-label="Entrance drawings at the same scale">
+          <a id="main-approach" href="./index.html?plot=CORNER-71&amp;panel=units&amp;homes=1&amp;gate=main"><img loading="lazy" src="./project/access-main-1.svg" alt="Main road access to the proposed footprint"><span>Main road ↗</span></a>
+          <a id="side-approach" href="./index.html?plot=CORNER-71&amp;panel=units&amp;homes=1&amp;gate=side"><img loading="lazy" src="./project/access-side-1.svg" alt="Access from the assumed side gate"><span>Assumed side gate ↗</span></a>
+        </div>
+        <div class="approach-key"><span>New footprint</span><span>Kept roofs</span><span>Entrance</span></div>
+        <small class="credits">© OpenStreetMap contributors · Overture Maps · <a href="./data/credits.html">Map credits</a></small>
+        <p class="qualifier">The side gate is an assumption. Both entrances need a boundary survey and evidence of access rights.</p>
+        <a class="ink-link" id="visit-corner" href="./index.html?plot=CORNER-71&amp;panel=units&amp;homes=1&amp;gate=side">Walk through the corner plans <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="corner-study">
+        <div class="corner-heading"><h3>Usable area per home</h3>
+          <div class="projection" role="group" aria-label="Number of homes"><button data-homes="1" aria-pressed="true">One</button><button data-homes="2" aria-pressed="false">Two</button></div></div>
+        <div id="bars" aria-live="polite"></div>
+        <noscript><p>The two-storey, one-home layouts give 22.79 m² from the main road and 34.81 m² through the assumed side gate. The three-storey pair gives 6.20 and 13.55 m² from the main road, or 16.59 and 33.11 m² from the side gate.</p></noscript>
+        <p class="fine">Concept areas exclude walls and shared circulation. Check the <a href="./data/documents/Ministerial-Regulation-55.pdf#page=4" target="_blank" rel="noopener">20 m² internal area test</a> and the floor measurements before drawing conclusions.</p>
+      </div>
+    </section>
+
+    <section class="practice wrap section" id="practice">
+      <div class="practice-head">
+        <div><p class="eyebrow">03 &nbsp; / &nbsp; In practice</p><h2>From brief to site visit</h2></div>
+        <div role="group" class="projection" aria-label="Project role">
+          <button type="button" data-job="architect" aria-pressed="true">Architect</button>
+          <button type="button" data-job="developer" aria-pressed="false">Developer</button>
+          <button type="button" data-job="site" aria-pressed="false">Site team</button>
+        </div>
+      </div>
+      <article class="case-row" data-example="architect">
+        <div class="case-plate">
+          <div class="case-visual"><img src="./project/step-1-cut.svg" fetchpriority="low" alt="The ground floor of the stepped block, with two studios and a shared stair"></div>
+          <div class="case-key"><b>Ground floor</b><span>80 m² · Two studios</span></div>
+        </div>
+        <div class="case-brief">
+          <p class="eyebrow">Design review &nbsp; / &nbsp; Soi 13</p>
+          <h3>Can we pave another 2 m²?</h3>
+          <p>Both blocks meet the 200 m² brief. A small change to the entrance paving puts the stepped block half a square metre below the planting requirement in the model.</p>
+          <div class="paving-controls"><b>Additional paving</b><div class="projection" role="group" aria-label="Planting converted to paving"><button type="button" data-paving="0" aria-pressed="false">0 m²</button><button type="button" data-paving="2" aria-pressed="true">2 m²</button></div></div>
+          <div id="planting-results" aria-live="polite"></div>
+          <p class="fine">Save the original option, revise the brief and send the client a comparison. Export the floor outlines in metres for the next CAD drawing.</p>
+          <div class="practice-links"><a id="check-paving" class="ink-link" href="./index.html?plot=B&amp;design=step&amp;panel=compare#study=1&amp;paving=2">Compare the blocks ↗</a><a id="drawings" class="ink-link" href="./index.html?plot=B&amp;design=step&amp;panel=export">Plans and DXF ↗</a></div>
+        </div>
+      </article>
+      <article class="case-row" data-example="developer" hidden>
+        <div class="case-plate">
+          <div class="case-visual"><div class="rv-graphic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 254" role="img" aria-label="Residential garden court · option A" stroke-linejoin="round" font-family="Arial,sans-serif"><path d="M39.598 60.803L24 173.7L165.122 193.197L171.946 143.805L207.226 148.679L216 85.174Z" fill-rule="evenodd" fill="#fcf9ea" stroke="#748773" stroke-width="1.2" /><path d="M46.199 67.903L114.224 76.522L105.819 142.624L37.722 134.005Z" fill-rule="evenodd" fill="#d9dfd4" stroke="#a6b09f" stroke-width="0.85" /><path d="M28.391 207.943L37.722 134.005L92.855 140.915L83.524 214.995Z" fill-rule="evenodd" fill="#d9dfd4" stroke="#a6b09f" stroke-width="0.85" /><path d="M181.395 116.625L203.548 119.474L205.828 101.666L254.977 107.935L243.509 198.897L194.359 192.7L192.864 204.026L170.711 201.176Z" fill-rule="evenodd" fill="#d9dfd4" stroke="#a6b09f" stroke-width="0.85" /><path d="M151.549 84.286L158.815 25.948L211.526 32.501L204.261 90.839Z" fill-rule="evenodd" fill="#d9dfd4" stroke="#a6b09f" stroke-width="0.85" /><path d="M80.532 72.248L92 -17.574L163.801 -8.457L154.755 63.487L138.301 61.35L136.021 79.3Z" fill-rule="evenodd" fill="#d9dfd4" stroke="#a6b09f" stroke-width="0.85" /><path d="M205.044 97.108L212.951 39.339L242.654 43.399L247.925 4.863L275.563 8.567L270.221 47.175L322.718 54.369L314.811 112.137Z" fill-rule="evenodd" fill="#d9dfd4" stroke="#a6b09f" stroke-width="0.85" /><path d="M39.598 60.803L24 173.7L165.122 193.197L171.946 143.805L207.226 148.679L216 85.174Z" fill-rule="evenodd" fill="none" stroke="#667b63" stroke-width="1" /><path d="M39.598 60.803L24 173.7" stroke="#435745" stroke-width="2.6"/><g fill="#28483d" transform="translate(14 242)"><path d="M0 -5V0H35.616v-5" fill="none" stroke="#28483d" stroke-width="1.5"/><text y="-9" font-size="11">5 m</text></g><g transform="translate(222 20)" fill="#29463e"><text font-size="10" text-anchor="middle">N</text><path d="M0 4L4 18L0 15L-4 18Z"/></g></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 254" role="img" aria-label="Residential garden court · option B" stroke-linejoin="round" font-family="Arial,sans-serif"><path d="M186.548 46.984L73.74 30.754L53.452 171.764L102.806 178.864L97.734 214.117L161.188 223.246Z" fill-rule="evenodd" fill="#fcf9ea" stroke="#748773" stroke-width="1.2" /><path d="M186.548 46.984L73.74 30.754L53.452 171.764L102.806 178.864L97.734 214.117L161.188 223.246Z" fill-rule="evenodd" fill="none" stroke="#667b63" stroke-width="1" /><path d="M186.548 46.984L73.74 30.754" stroke="#435745" stroke-width="2.6"/><path d="M135.432 39.629L124.856 38.108L122.421 55.029L132.997 56.551Z" fill-rule="evenodd" fill="#ce6a28" stroke="#a94e12" stroke-width="1" fill-opacity=".55"/><path d="M165.406 61.213L90.013 50.366L83.689 94.322L121.385 99.746L115.061 143.702L152.758 149.125Z" fill-rule="evenodd" fill="#ce6a28" stroke="#a94e12" stroke-width="1.3" fill-opacity=".68" /><g fill="#28483d" transform="translate(14 242)"><path d="M0 -5V0H35.616v-5" fill="none" stroke="#28483d" stroke-width="1.5"/><text y="-9" font-size="11">5 m</text></g><g transform="translate(222 20)" fill="#29463e"><text font-size="10" text-anchor="middle">N</text><path d="M0 4L4 18L0 15L-4 18Z"/></g></svg></div></div>
+          <div class="case-key"><b>Soi 13</b><b>Thep Sena</b></div>
+          <p>Gray marks mapped roofs. The proposed court and entrance are in copper. Both examples use the same scale. © OpenStreetMap contributors and Overture Maps.</p>
+        </div>
+        <div class="case-brief">
+          <p class="eyebrow">Site shortlist &nbsp; / &nbsp; Wang Thonglang</p>
+          <h3>Which plot would you visit first?</h3>
+          <p>Each example has 365 m² of land. Keep the mapped buildings, allow a 1.5 m pedestrian approach and try the same garden court on both.</p>
+          <dl class="trade"><div><dt>Soi 13</dt><dd>No tested fit</dd></div><div><dt>Thep Sena</dt><dd>200 m² over two floors</dd></div></dl>
+          <p class="fine">Thep Sena is worth a closer look. Its 4 m road width is an assumption. Shortlist it, request the survey and track the reply before relying on the floor area.</p>
+          <div class="practice-links"><a class="ink-link" id="site-pair" href="./index.html?plot=A&amp;design=local-court&amp;view=plan&amp;panel=compare&amp;against=B">Compare the plots ↗</a>
+          <a class="ink-link" href="./index.html?plot=A&amp;design=local-court&amp;panel=actions">Review open checks ↗</a></div>
+        </div>
+      </article>
+      <article class="case-row" data-example="site" hidden>
+        <div class="case-plate">
+          <div class="case-visual"><img src="./project/access-side-1.svg" fetchpriority="low" alt="An assumed side entrance and pedestrian route between the existing roofs at Lat Phrao 71"></div>
+          <div class="case-key"><b>Lat Phrao 71</b><span>Assumed side gate</span></div>
+          <p>Concept access only. © OpenStreetMap contributors and Overture Maps.</p>
+        </div>
+        <div class="case-brief">
+          <p class="eyebrow">Site visit &nbsp; / &nbsp; Lat Phrao 71</p>
+          <h3>Where could deliveries arrive?</h3>
+          <p>The drawing tests a pedestrian approach. A site team still needs to measure the gate, overhead clearance, space for turning and an area for unloading.</p>
+          <dl class="trade"><div><dt>Mapped restaurant</dt><dd>7.58 m from plot</dd></div><div><dt>Mapped school</dt><dd>235.74 m from plot</dd></div></dl>
+          <p class="fine">These are distances to mapped records. Confirm which entrances are active, when school traffic peaks and whether deliveries would obstruct a neighbour. Save the option and open the field notebook to take these checks to site. Bring the visit file back to review your measurements.</p>
+          <div class="practice-links"><a id="field-link" class="ink-link" href="./index.html?plot=CORNER-71&amp;panel=units&amp;homes=1&amp;gate=side&amp;storeys=2&amp;review=field">Prepare a site visit ↗</a>
+          <a class="ink-link" href="./index.html?plot=CORNER-71&amp;panel=neighborhood">Inspect the map records ↗</a></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="lined method">
+      <div class="wrap section">
+        <div class="section-intro">
+          <div><p class="eyebrow">04 &nbsp; / &nbsp; Evidence</p><h2>Where the numbers come from</h2></div>
+          <p>The plot on Soi 13 is illustrative. The road register gives a width of 5.40–5.65 m, but a line on a map cannot establish the legal edge. I kept that uncertainty visible in the model.</p>
+        </div>
+        <div class="methods">
+          <article><h3>Site records</h3><p>Bangkok records, Overture Maps and satellite height estimates inform the surrounding model. Click a building to check the source behind it.</p><a class="ink-link" href="./index.html?plot=B&amp;panel=context">Site context ↗</a></article>
+          <article><h3>One geometry model</h3><p>I used Codex to build the JavaScript tool. The Three.js model, plans, sections and rule checks all use the same floor outlines, measured in metres.</p><a class="ink-link" href="https://github.com/HarshalRane04/parcel-studio-y4-28" target="_blank" rel="noopener">Source code ↗</a></article>
+          <article><h3>Limits of the study</h3><p>The layouts test space and access. An architect still needs to verify the title, road limits, structure, services, fire safety and current local requirements.</p><a class="ink-link" href="./index.html?plot=B&amp;panel=sources">Sources and assumptions ↗</a></article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>Parcel Studio · Harshal Rane</span><a class="ink-link" href="./project/brief.pdf" download="Parcel Studio.pdf">Download PDF ↓</a><a class="ink-link" href="#introduction">Back to top ↑</a></footer>
+  <script type="application/json" id="project-data">{"designs":[{"id":"low","name":"Low garden block","levels":[{"gross":100,"rooms":[{"name":"Studio 01","net":32.14},{"name":"Studio 02","net":32.14}]},{"gross":100,"rooms":[{"name":"Studio 03","net":32.14},{"name":"Studio 04","net":32.14}]}],"height":6.4,"footprint":100,"open":265,"total":200,"net":128.56,"overlap":8.92},{"id":"step","name":"Compact stepped block","levels":[{"gross":80,"rooms":[{"name":"Studio 01","net":23.02},{"name":"Studio 02","net":23.02}]},{"gross":80,"rooms":[{"name":"Studio 03","net":47.05}]},{"gross":40,"rooms":[{"name":"Studio 04","net":22.5}]}],"height":9.6,"footprint":80,"open":285,"total":200,"net":115.59,"overlap":3.94},{"id":"court","name":"Side-court L block","levels":[{"gross":100,"rooms":[{"name":"Studio 01","net":45.47},{"name":"Studio 02","net":27.92}]},{"gross":100,"rooms":[{"name":"Studio 03","net":45.47},{"name":"Studio 04","net":27.92}]}],"height":6.4,"footprint":100,"open":265,"total":200,"net":146.79,"overlap":16.8},{"id":"pavilion","name":"Single-storey pavilion","levels":[{"gross":200,"rooms":[{"name":"Studio 01","net":34.77},{"name":"Studio 02","net":34.77},{"name":"Studio 03","net":34.77},{"name":"Studio 04","net":34.77}]}],"height":3.2,"footprint":200,"open":165,"total":200,"net":139.08,"overlap":31.11}],"cases":[{"gate":"main","homes":1,"levels":2,"held":false,"areas":[22.79]},{"gate":"main","homes":2,"levels":3,"held":true,"areas":[6.2,13.55]},{"gate":"side","homes":1,"levels":2,"held":false,"areas":[34.81]},{"gate":"side","homes":2,"levels":3,"held":true,"areas":[16.59,33.11]}],"planting":[[{"name":"Low garden block","planted":139,"required":"≥132.5 m²","status":"pass"},{"name":"Compact stepped block","planted":144,"required":"≥142.5 m²","status":"pass"}],[{"name":"Low garden block","planted":137,"required":"≥132.5 m²","status":"pass"},{"name":"Compact stepped block","planted":142,"required":"≥142.5 m²","status":"fail"}]]}</script>
+  <script src="./project/story.js"></script>
+</body></html>

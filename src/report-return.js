@@ -2,7 +2,7 @@
 // stay in this tab, and an unmarked link always opens the normal starting study.
 const storageKey = 'parcel-studio/report-returns/v1';
 const tokenPattern = /^[a-f0-9]{32}$/;
-const modes = new Set(['3d', 'plan', 'section']);
+const modes = new Set(['3d', 'plan', 'section', 'floors']);
 
 function previousReturns() {
   const returns = JSON.parse(sessionStorage.getItem(storageKey) || '[]');

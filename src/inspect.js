@@ -1,3 +1,4 @@
+import {nearbyBrowser} from './nearby-browser.js';
 import {mapReference} from './reference-map.js';
 import './inspect.css';
 import {buildingDimensions,buildingArchiveSource} from './building-archive.js';
@@ -117,6 +118,7 @@ function ledgerPair(container, label, value) {
   container.append(row);
 }
 
+import {cityOverlap} from './placement-records.js';
 const spatialChecks = new Set(['siting-access','road-edge-2','road-height-2','frontage-map','frontage-map-2','corner-chamfer','retained-separation','zone','target','far','use','osr','land-open','floor-open','planting','road-edge','side','road-height','frontage','existing','corner','exclusions','water','office-access']);
 
 const cityArchive=buildingArchiveSource+'?f=pjson';
@@ -174,7 +176,7 @@ function archiveSection(data,center){
     group.append(textBlock(finite(a.native)?(a.collection||'BMA')+' supplies '+format(a.native)+' city footprints in this query window. '+format(a.recorded)+' carry a city height and '+format(a.matched)+' also match an Overture outline.':(a.collection||'BMA')+' inventory matched '+a.matched+' of '+a.examined+' mapped footprints in the query window. '+a.recorded+' matched records supply heights.'));
     if(finite(a.windowWidth))group.append(textBlock(format(a.windowWidth,'m')+' municipal query window.'+(a.coversPlot===false?' The window covers part of this plot. Outer areas use bundled footprints.':'')));
   }else {
-    group.append(textBlock(a?.status==='loading'?'Checking city building records for this plot.':'Bundled footprints use 2023 satellite height estimates where available. The closest mapped outlines are listed below.'));
+    group.append(textBlock(a?.status==='loading'?'Checking city building records for this plot.':'The closest bundled outlines are listed below. Some heights use satellite estimates from 2023. Check heights and wall positions on site.'));
   }
   group.append(sourceLink('City building inventory ↗',a?.source||cityArchive));
   if(!center)return group;
@@ -199,14 +201,15 @@ function archiveSection(data,center){
 }
 function evidenceRecordTable(rows,withHeight,rawRecords,input,data){
   const headers=['Place or building','Recorded use','Distance',...(withHeight?['Height']:[]),'Evidence'];
-  const grid=node('div','yv-evidence-scroll');grid.tabIndex=0;grid.setAttribute('role','region');
-  grid.setAttribute('aria-label',withHeight?'Building-height evidence, horizontally scrollable':'Nearby use records, horizontally scrollable');
+  const grid=node('div','yv-evidence-list');grid.dataset.records=withHeight?'heights':'places';
   const t=table(headers,[],withHeight?'Sample building records':'Nearby use records'),tbody=t.tBodies[0];
+  t.setAttribute('role','table');
+  for(const heading of t.tHead.querySelectorAll('th'))heading.setAttribute('role','columnheader');
   for(const [index,r] of rows.entries()){
-    const row=tbody.insertRow();row.insertCell().textContent=r.name;row.insertCell().textContent=r.category;
+    const row=tbody.insertRow();row.setAttribute('role','row');row.insertCell().textContent=r.name;row.insertCell().textContent=r.category;
     const distance=row.insertCell();distance.textContent=r.distance;
     if(r.basis)distance.append(node('small','yv-evidence-basis',r.basis));
-    if(withHeight)row.insertCell().textContent=r.height;
+    if(withHeight)row.insertCell().textContent='Height · '+r.height;
     const source=row.insertCell();source.append(r.source?sourceLink(r.citation+' ↗',r.source):document.createTextNode(r.citation));
     if(r.geometryUrl&&r.geometryUrl!==r.source)source.append(sourceLink('Footprint ↗',r.geometryUrl));
     const raw=rawRecords[index],kind=withHeight?'height':'use';
@@ -217,6 +220,7 @@ function evidenceRecordTable(rows,withHeight,rawRecords,input,data){
       b.addEventListener('click',()=>document.dispatchEvent(new CustomEvent('neighborhood-show',{detail:{ref,kind}})));source.append(b);
     }else if(kind==='height'){source.append(node('small','yv-evidence-basis','Location unavailable'));}
 
+    for(const cell of row.cells)cell.setAttribute('role','cell');
   }
   grid.append(t);return grid;
 }
@@ -228,9 +232,12 @@ function siteDesignContext(result,input,data){
     return group;
   }
   if(c.geometry)group.append(textBlock(c.geometry));
-  const uses=disclosure('design-uses','Nearby mapped uses',c.uses.length+' source records',true);
-  if(c.useSummary)uses.body.append(textBlock(c.useSummary));
-  if(c.uses.length)uses.body.append(evidenceRecordTable(c.uses,false,result.designBrief.context.uses,input,data));
+  const context=result.designBrief.context;
+  const uses=disclosure('design-uses','Nearby mapped uses',context.totalUseRecords+' records within '+context.radiusM+' m',true);
+  if(c.uses.length){
+    uses.body.append(textBlock('Highlights include the closest five records and a mix of uses. Search the full list by name or category. Distances are straight lines from the plot.'));
+    uses.body.append(nearbyBrowser({input,data,context,table:evidenceRecordTable}));
+  }
   else uses.body.append(textBlock('No located use record was selected for this parcel.'));
   group.append(uses.el);
   const median=c.stats.find(s=>s[0]==='Median height')?.[1];
@@ -397,7 +404,11 @@ function rules({input, result, designId}, root) {
     item.body.append(details);
     if (check.detail) item.body.append(textBlock(check.detail));
     if (check.source) item.body.append(sourceLink('Read source ↗', check.source));
-    if(spatialChecks.has(check.key)){
+    if(check.key==='city-placement'&&current.cityPlacement?.records?.length){
+      for(const ref of current.cityPlacement.records.slice(0,8))item.body.append(sourceLink('Municipal record '+ref.id+(ref.year?' · '+ref.year:'')+' ↗',ref.sourceUrl));
+      if(!cityOverlap(current))item.body.append(textBlock('Archived areas are available. Showing the exact overlap on the plan requires the corresponding city geometry.'));
+    }
+    if(spatialChecks.has(check.key)||check.key==='city-placement'&&cityOverlap(current)){
       const show=node('button','yv-view yv-show-rule','Show on model');show.type='button';
       show.dataset.showRule=check.key;
       show.addEventListener('click',()=>root.dispatchEvent(new CustomEvent('rule-show',{
@@ -592,6 +603,29 @@ function siteContext({input, result, data, siteId}, root) {
     ledgerPair(areas,'Net plot area',format(result.area,'m²'));
     ledgerPair(areas,'All boundary lengths',format(result.perimeter,'m'));
     setting.append(areas,textBlock('Total boundary length includes the exterior and every interior title boundary. Existing-building overlap and redevelopment rights require evidence for this edited plot.'));
+  }
+  if(center){
+    const status=data.buildingArchive?.status;
+    const message={
+      manual:'Local map only. Check city records to look up buildings around this edited or imported plot.',
+      offline:'Offline. The model uses bundled footprints and any available archived comparisons.',
+      unavailable:'City lookup unavailable. The model uses bundled footprints and any available archived comparisons.',
+      loading:'Checking the Bangkok building inventory. Bundled outlines remain visible while it loads.',
+      loaded:'The model includes municipal observations. Check the source and date of individual heights below.'
+    }[status];
+    if(message){
+      const banner=node('div','city-status');
+      banner.dataset.citySource=status;
+      const summary=node('p','',message);
+      summary.setAttribute('role','status');
+      banner.append(summary);
+      if(['manual','offline','unavailable'].includes(status)){
+        const lookup=node('button','text-btn',status==='manual'?'Check city buildings':'Retry city lookup');
+        lookup.type='button';lookup.dataset.action='retry-buildings';
+        banner.append(lookup,node('small','','The lookup sends a map window around the plot to Bangkok’s public inventory. Your notes and study files stay here.'));
+      }
+      setting.append(banner);
+    }
   }
   root.append(setting);
   if (original) {

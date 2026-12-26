@@ -11,26 +11,26 @@
 .ps-header, .ps-header * { box-sizing: border-box; }
 .ps-header {
   display: block; position: relative; z-index: 5; width: 100%; margin: 0; padding: 0;
-  color: #203c34; background: #fff; border-bottom: 1px solid #cdd6cf;
+  color: #fdfdf6; background: #153c34; border-bottom: 1px solid #103a30;
   font: 500 14px/1.4 system-ui, -apple-system, sans-serif; text-align: left;
 }
 .ps-header .ps-header-inner {
   display: grid; grid-template-columns: auto minmax(0,1fr) auto;
-  align-items: center; gap: clamp(20px,3vw,48px); width: 100%; max-width: 1600px;
-  min-height: 60px; padding: 0 clamp(16px,2.4vw,36px); margin: 0 auto;
+  align-items: center; gap: clamp(20px,3.15vw,48px); width: 100%; max-width: 1600px;
+  min-height: 62px; padding: 0 clamp(16px,2.4vw,36px); margin: 0 auto;
 }
 .ps-header .ps-brand, .ps-header .ps-sections, .ps-header .ps-tools {
   display: flex; align-items: center; gap: 0; margin: 0; padding: 0; min-height: 0;
   background: transparent; border: 0; border-radius: 0; box-shadow: none; flex-wrap: nowrap;
 }
 .ps-header a, .ps-header button {
-  color: #435a50; font: inherit; letter-spacing: normal; text-transform: none;
+  color: #dbe4dc; font: inherit; letter-spacing: normal; text-transform: none;
   text-decoration: none; border: 0; background: transparent; border-radius: 0;
   box-shadow: none; cursor: pointer; box-sizing: border-box;
 }
 .ps-header .ps-brand {
-  gap: 8px; color: #173d33; width: max-content; font-size: 20px;
-  font-weight: 650; letter-spacing: -.045em; white-space: nowrap;
+  gap: 8px; color: #fffef7; width: max-content; font-size: 21px;
+  font-weight: 620; letter-spacing: -.045em; white-space: nowrap;
 }
 .ps-header .ps-brand svg { display: block; width: 30px; height: 30px; flex: none; }
 .ps-header .ps-export svg { display: block; width: 16px; height: 16px; flex: none; }
@@ -38,26 +38,26 @@
 .ps-header .ps-sections a, .ps-header .ps-tools .ps-tool {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   width: auto; margin: 0; padding: 0; min-height: 40px; font: inherit;
-  line-height: 1.25; color: #455b52; white-space: nowrap;
+  line-height: 1.25; color: #d5e2dc; white-space: nowrap;
 }
 .ps-header .ps-sections a {
-  align-self: stretch; border-bottom: 2px solid transparent; padding-top: 2px;
+  align-self: stretch; border-bottom: 2px solid transparent; padding-top: 2px; letter-spacing: -.01em;
 }
 .ps-header .ps-sections a[aria-current="page"] {
-  color: #174c3c; border-bottom-color: #256b50; box-shadow: none; font-weight: inherit;
+  color: #fff; border-bottom-color: #e2b174; box-shadow: none; font-weight: inherit;
 }
 .ps-header .ps-tools { gap: clamp(12px,1.6vw,24px); }
 .ps-header .ps-tools .ps-export {
-  color: #fff; background: #234e40; border: 1px solid #234e40;
-  border-radius: 5px; padding: 0 12px; min-height: 36px;
+  color: #153b33; background: #f8f8f1; border: 1px solid #f8f8f1; font-weight: 610;
+  border-radius: 6px; padding: 0 13px; min-height: 36px;
 }
 .ps-header .ps-tools [aria-current="page"], .ps-header .ps-tools [aria-expanded="true"] {
   text-decoration: underline; text-underline-offset: 4px;
 }
-.ps-header a:hover, .ps-header button:hover { color: #144e38; text-decoration: underline; text-underline-offset: 4px; }
-.ps-header .ps-tools .ps-export:hover { background: #163f32; color: white; text-decoration: none; }
-.ps-header :is(a,button):focus-visible { outline: 2px solid #256b50; outline-offset: 2px; }
-@media (max-width: 880px) {
+.ps-header a:hover, .ps-header button:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.ps-header .ps-tools .ps-export:hover { background: #e9efdf; color: #153b33; text-decoration: none; }
+.ps-header :is(a,button):focus-visible { outline: 2px solid #f2c385; outline-offset: 2px; }
+@media (max-width: 936px) {
   .ps-header .ps-header-inner {
     grid-template-columns: minmax(0,1fr) auto; gap: 0 12px; min-height: 0; padding: 0 16px;
   }
@@ -75,7 +75,7 @@
   .ps-header .ps-tools .ps-export { padding: 0 8px; gap: 4px; min-height: 32px; }
   .ps-header .ps-sections { justify-content: space-between; gap: 6px; }
 }
-@media (max-width: 374px) {
+@media (max-width: 398px) {
   .ps-header .ps-header-inner { padding: 0 9px; }
   .ps-header .ps-brand { font-size: 15px; gap: 4px; }
   .ps-header .ps-brand svg { width: 19px; height: 19px; }
@@ -84,9 +84,14 @@
   .ps-header .ps-tools { gap: 8px; }
   .ps-header .ps-export svg { display: none; }
 }
+@media (max-width: 342px) {
+  .ps-header .ps-brand svg { display:none; }
+  .ps-header .ps-tools { gap:7px; }
+  .ps-header .ps-tools .ps-export { padding-inline:6px; }
+}
 @media print { .ps-header { display: none !important; } }
 </style>
-<div class="ps-header" role="banner"><div class="ps-header-inner"><a class="ps-brand" href="../index.html" aria-label="Parcel Studio workspace"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><rect x="1" y="1" width="30" height="30" rx="6" fill="#204e43"/><path d="m6 11.5 10-5 10 5-10 5z m0 5 10 5 10-5 m-20 5 10 5 10-5" fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="1.6"/></svg><span>Parcel Studio</span></a><nav class="ps-sections study-navigation studio-nav" aria-label="Feasibility studies"><a data-nav-section="massing" href="../index.html">Massing study</a><a data-nav-section="units" href="../index.html?plot=CORNER-71&amp;panel=units">Corner unit plans</a><a data-nav-section="retained" href="../retained-cases.html">Retained-building study</a></nav><nav class="ps-tools" aria-label="Workspace tools"><a class="ps-tool ps-context" data-nav-tool="context" href="../index.html?panel=context"><span>Site context</span></a><a class="ps-tool ps-sources" data-nav-tool="sources" aria-current="page" href="../index.html?panel=sources"><span>Sources</span></a><a class="ps-tool ps-export" data-nav-tool="export" href="../index.html?panel=export"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></svg><span>Export</span></a></nav></div></div>
+<div class="ps-header" role="banner"><div class="ps-header-inner"><a class="ps-brand" href="../index.html" aria-label="Parcel Studio workspace"><svg aria-hidden="true" viewBox="0 0 34 34" width="34" height="34" fill="none" stroke-linejoin="round"><path d="m2 20 15 8.4L32 20v4L17 32 2 24Z" fill="#89bca0"/><path d="M2 10 17 2l15 8-15 8.4Z" fill="#e8edcd"/><path d="M2 10v7.5L15 25v-7.8Z" fill="#fffdf5"/><path d="M19 18 32 10.5V18l-13 7Z" fill="#dca265"/><path d="M2 10 17 18.35 32 10M17 18.4v8.4M9.6 6l14.9 8" stroke="#163f35" stroke-width="1.6"/></svg><span>Parcel Studio</span></a><nav class="ps-sections study-navigation studio-nav" aria-label="Feasibility studies"><a data-nav-section="massing" href="../index.html">Massing study</a><a data-nav-section="units" href="../index.html?plot=CORNER-71&amp;panel=units">Corner unit plans</a><a data-nav-section="retained" href="../retained-cases.html">Retained-building study</a></nav><nav class="ps-tools" aria-label="Workspace tools"><a class="ps-tool ps-context" data-nav-tool="context" href="../index.html?panel=context"><span>Site context</span></a><a class="ps-tool ps-sources" data-nav-tool="sources" aria-current="page" href="../index.html?panel=sources"><span>Sources</span></a><a class="ps-tool ps-export" data-nav-tool="export" href="../index.html?panel=export"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></svg><span>Export</span></a></nav></div></div>
 <script>(function connectReportNavigation() {
   const source = new URLSearchParams(location.search);
   const plot = source.get('fromPlot'), token = source.get('studyReturn');

@@ -1,3 +1,5 @@
+import {finishFor} from './materials.js';
+export {designAccent} from './materials.js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import polygonClipping from 'polygon-clipping';
@@ -6,6 +8,9 @@ import {buildingDetails} from './inspect.js';
 import {deriveDesignBrief} from './design-brief.js';
 import {sectionIntervals,sectionEnvelopeIntervals,sitingEvidence,parcelFootprints} from './client-study.js';
 import {buildUnitModel,drawUnitSection} from './corner-unit-model.js';
+import {elevationFaces, roofInset, cutawayParts, roofDetails, stairOpening, setbackWell} from './architecture.js';
+import {cityOverlap} from './placement-records.js';
+import {planting,treeFaces} from './landscape.js';
 import './scene.css';
 
 // A horizontal metre is a vertical metre. North is -Z in the renderer.
@@ -156,21 +161,10 @@ function stroke(buf,poly,width,height,c) {
 }
 const visualRoadWidth=kind=>({motorway:13,trunk:11,primary:9,secondary:7.5,tertiary:6,residential:4,service:3,footway:1.3,path:1.25,pedestrian:2.5,rail:2.2}[kind] || 3.2);
 const col={
-  ground:'#e4e6db',road:'#f5f4ed',kerb:'#adb6a6',roof:'#dce0d5',wall:'#d1d5c8',edge:'#99a695',
-  site:'#e9e6cb',border:'#bd892d',front:'#cb8b23',garden:'#b9c99d',
+  ground:'#e5e8df',road:'#fcfbf7',kerb:'#bdc6bb',roof:'#dce0d5',wall:'#d1d5c8',edge:'#99a695',
+  site:'#f5ebce',border:'#bd802c',front:'#c57d18',garden:'#b7ce9b',
   envelope:'#aa8a46'
 };
-const designFinishes={
-  low:{accent:'#21665a',roof:'#84b2a2',wall:'#356d62',trim:'#285d55',glass:'#447d72',line:'#a7c4b4',section:'#417b70'},
-  step:{accent:'#946438',roof:'#c9a57f',wall:'#946438',trim:'#76532f',glass:'#a77f55',line:'#dfc7aa',section:'#946438'},
-  court:{accent:'#436b88',roof:'#97b2bf',wall:'#436b88',trim:'#33566c',glass:'#63869c',line:'#bed0d7',section:'#436b88'},
-  pavilion:{accent:'#736080',roof:'#b8a6bd',wall:'#736080',trim:'#61506c',glass:'#907b99',line:'#d8cbd9',section:'#736080'},
-  'local-court':{accent:'#647337',roof:'#929f63',wall:'#63743d',trim:'#465327',glass:'#859450',line:'#d7dfb2',section:'#657738'},
-  'local-bar':{accent:'#923e58',roof:'#c894a2',wall:'#934d64',trim:'#6e3748',glass:'#a7657c',line:'#e2bbca',section:'#924c63'}
-};
-const finishFor=id=>designFinishes[id]||designFinishes.low;
-export const designAccent=id=>finishFor(id).accent;
-
 export function renderPlanThumbnail(input,design){
   const canvas=document.createElement('canvas');
   const w=66,h=52,ratio=Math.min(window.devicePixelRatio||1,2);
@@ -207,7 +201,7 @@ export function renderPlanThumbnail(input,design){
 function hash(r){return Math.abs(Math.floor(Math.sin(r[0][0]*.6+r[0][1]) * 65535));}
 function shadeSet(ring){
   const i=hash(ring)%4;
-  return [['#dce0d5','#d1d4c6'],['#e5e4d7','#d9d7c9'],['#d9ded3','#cdd2c6'],['#e0e0d6','#d3d7ca']][i];
+  return [['#eeeee8','#dddfd8'],['#f1f0e9','#e1e0d8'],['#e6eae5','#d5dbd3'],['#eeeee9','#dddfda']][i];
 }
 function cutBuilding(record,plot,plotBounds,holes=[]){
   const rings=[record.ring,...(record.holes||[])];
@@ -259,26 +253,27 @@ function buildStreets(data,group,mats){
   const mesh=addBatch(group,surface,mats.flat);if(mesh)mesh.castShadow=false;
   addBatch(group,stripe,mats.contextEdges,true);
 }
-function elevationProfile(floor,mesh,diagram,highlight,finish) {
+function elevationProfile(floor,mesh,diagram,highlight,finish,study,index,last,belowCut) {
   const ring=openRing(floor.ring);if(ring.length<3)return;
   const lo=floor.bottom,hi=floor.top;
   const rings=[ring,...(floor.holes||[]).map(openRing)];
-  roof(mesh,rings,hi,finish.roof);
-  for(const r of rings){walls(mesh,r,lo,hi,finish.wall);outline(diagram,r,hi+.014,finish.trim);}
-  if(hi-lo<.7)return;
-  for(let i=0;i<ring.length;i++){
-    const p=ring[i],q=ring[(i+1)%ring.length];
-    const dx=q[0]-p[0],dy=q[1]-p[1],len=Math.hypot(dx,dy);if(len<1)continue;
-    const sign=signedArea(ring)>=0?1:-1;
-    const a=[p[0]+sign*dy/len*.012,p[1]-sign*dx/len*.012],b=[q[0]+sign*dy/len*.012,q[1]-sign*dx/len*.012];
-    const inter=(t)=>[a[0]+t*dx,a[1]+t*dy];
-    quad(mesh,world(a,hi-.23),world(b,hi-.23),world(b,hi-.08),world(a,hi-.08),finish.trim);
-    const bays=Math.max(1,Math.round(len/2.55));
-    for(let j=0;j<bays;j++){
-      const l=inter((j+.17)/bays),r=inter((j+.83)/bays);
-      quad(mesh,world(l,lo+.85),world(r,lo+.85),world(r,hi-.64),world(l,hi-.64),finish.glass);
+  const coping=last?roofInset(floor):!belowCut?setbackWell(study,index)?.map(study.frame.world):null;
+  const deck=coping?hi-.23:hi;
+  const opening=belowCut&&stairOpening(study,index+1);
+  roof(mesh,coping?[coping]:opening?[...rings,opening]:rings,deck,finish.roof);
+  if(coping){
+    roof(mesh,[ring,coping],hi,'#f5eedd');
+    walls(mesh,coping,deck,hi,'#becbbb');
+    outline(diagram,coping,hi,'#668474');
+    for(const detail of roofDetails(study,index)){
+      roof(mesh,[detail.ring],detail.top,detail.colour);
+      if(detail.top-detail.bottom>.01)walls(mesh,detail.ring,detail.bottom,detail.top,detail.side);
     }
-    line(diagram,world(a,hi-.055),world(b,hi-.055),highlight?'#f8cb70':finish.line);
+  }
+  for(const hole of rings.slice(1))walls(mesh,hole,lo,hi,finish.wall);
+  for(const r of rings)outline(diagram,r,hi,highlight?'#f8cb70':finish.trim);
+  for(const face of elevationFaces(floor,finish,study,index)){
+    for(const {points,c} of face.items)quad(mesh,...points.map(([e,n,z])=>world([e,n],z)),c);
   }
 }
 function lineDistance(point,a,b){
@@ -455,10 +450,10 @@ export function createScene(host,callbacks={}) {
   const controls=new OrbitControls(camera,canvas);controls.enableDamping=false;controls.maxPolarAngle=Math.PI*.446;
   controls.minPolarAngle=.015;controls.minZoom=.015;controls.maxZoom=15;controls.screenSpacePanning=false;
   controls.rotateSpeed=.70;controls.zoomSpeed=.8;controls.enablePan=true;controls.target.set(0,0,0);controls.update();
-  const ambient=new THREE.HemisphereLight(0xf6fcf8,0xc4cfc3,2.25);scene.add(ambient);
-  const sun=new THREE.DirectionalLight(0xfffbf2,1.65);sun.position.set(-100,150,-75);sun.castShadow=true;
+  const ambient=new THREE.HemisphereLight(0xf8fdff,0xe1e2dc,2.35);scene.add(ambient);
+  const sun=new THREE.DirectionalLight(0xfff9eb,1.37);sun.position.set(-100,150,68);sun.castShadow=true;
   sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-110,right:110,top:110,bottom:-110,near:1,far:550});
-  sun.shadow.normalBias=.14;sun.shadow.bias=-.00055;sun.shadow.radius=2.7;sun.shadow.intensity=.75;scene.add(sun,sun.target);
+  sun.shadow.normalBias=.07;sun.shadow.bias=-.00023;sun.shadow.radius=1.85;sun.shadow.intensity=.75;scene.add(sun,sun.target);
   const mats={
     solid:new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,metalness:0,side:THREE.DoubleSide}),
     flat:new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}),
@@ -472,9 +467,9 @@ export function createScene(host,callbacks={}) {
   const buildings=new THREE.Group(),roads=new THREE.Group(),proposal=new THREE.Group();scene.add(buildings,roads,proposal);
   let state={input:{plot:[],frontEdge:0},designId:'low',view:'3d',mode:'orbit',layers:{}},dataRef,tiles=[],records=[],plotKey='',oldBounds=[0,0,0,0];
   let size={w:Math.max(1,host.clientWidth),h:Math.max(1,host.clientHeight)},span=52,sectionZoom=1,first=true,disposed=false,raf=0;
-  let orbitDirection=new THREE.Vector3(-.83,1.02,.94).normalize(),drag=null,press=null,blockClick=false,hovered=null,lastHover=0;
+  let orbitDirection=new THREE.Vector3(-1.18,1.04,.87).normalize(),drag=null,press=null,blockClick=false,hovered=null,lastHover=0;
   const rt=new THREE.Raycaster(),groundPlane=new THREE.Plane(new THREE.Vector3(0,1,0),0),v3=new THREE.Vector3();
-  let footprintCache=null,unitModel=null;
+  let footprintCache=null,unitModel=null,cutParts=null;
   function mappedFootprints(){
     if((!isUnitView(state)&&!state.designId?.startsWith('local-'))||!state.result?.valid||!state.data||!state.result?.designBrief?.context?.siting)return [];
     if(footprintCache?.result===state.result&&footprintCache.buildings===state.data.buildings)return footprintCache.parts;
@@ -499,6 +494,7 @@ export function createScene(host,callbacks={}) {
   const stripe=document.createElementNS(diagramSvg.namespaceURI,'pattern');stripe.id=svgId+'-hatch';stripe.setAttribute('width','6');stripe.setAttribute('height','6');stripe.setAttribute('patternUnits','userSpaceOnUse');
   const slash=document.createElementNS(diagramSvg.namespaceURI,'path');slash.setAttribute('d','M-1 1L1 -1M0 6L6 0M5 7L7 5');slash.style.stroke='#8b8373';slash.style.strokeWidth='.8';stripe.append(slash);definition.append(stripe);diagramSvg.prepend(definition);
   const occupied=makeStroke('y4-siting-occupied');occupied.style.fill='url(#'+stripe.id+')';occupied.setAttribute('clip-path','url(#'+svgId+')');diagramSvg.insertBefore(occupied,parcelStroke);
+  const overlapGround=makeStroke('y4-city-plate'),overlapAccess=makeStroke('y4-city-access');
   const referenceArea=makeStroke('y4-ref-area'),referenceHalo=makeStroke('y4-ref-halo'),referenceTrace=makeStroke('y4-ref-distance');
   const referencePins=['y4-ref-origin','y4-ref-end','y4-ref-point'].map(cls=>{
     const c=document.createElementNS(diagramSvg.namespaceURI,'circle');c.classList.add(cls);diagramSvg.append(c);return c;
@@ -507,6 +503,7 @@ export function createScene(host,callbacks={}) {
   const swatch=(cls,name)=>{const s=document.createElement('span');s.className=cls;s.textContent=name;key.append(s);return s;};
   swatch('y4-key-parcel','Parcel');const proposalKey=swatch('y4-key-proposal','Proposed roof');
   const existingKey=swatch('y4-key-existing','Context roofs'),keptKey=swatch('y4-key-occupied','Mapped existing'),retainedKey=swatch('y4-key-retained','Declared retained'),plantKey=swatch('y4-key-plant','Planting'),accessKey=swatch('y4-key-access','Pedestrian sketch');
+  const plateConflict=swatch('y4-conflict-ground','Roof overlap'),accessConflict=swatch('y4-conflict-access','Access overlap');
   const secondUnitKey=swatch('y4-key-proposal','Unit B');secondUnitKey.hidden=true;secondUnitKey.style.setProperty('--proposal-roof','#bedbd6');
   const stairsKey=swatch('y4-key-proposal','Stairs / landings');stairsKey.style.setProperty('--proposal-roof','#e9d6a5');stairsKey.hidden=true;
   const card=document.createElement('aside');card.className='y4-building-card';card.hidden=true;
@@ -561,15 +558,49 @@ export function createScene(host,callbacks={}) {
   function pickVertex(mouse){const pts=editPoints();let d=17,id=-1;pts.forEach((p,i)=>{const s=project(p,.2),n=Math.hypot(mouse[0]-s[0],mouse[1]-s[1]);if(n<d){id=i;d=n;}});return id;}
   function pickEdge(mouse){const pts=openRing(state.input.plot);let d=26,id=-1;pts.forEach((p,i)=>{const n=lineDistance(mouse,project(p,.2),project(pts[(i+1)%pts.length],.2));if(n<d){id=i;d=n;}});return id;}
   function redraw(){if(raf||disposed)return;raf=requestAnimationFrame(()=>{raf=0;paint();});}
-  function resize(){size={w:Math.max(1,mount.clientWidth),h:Math.max(1,mount.clientHeight)};renderer?.setSize(size.w,size.h,false);frustum();redraw();}
+  function resize(){
+    const old=size;
+    size={w:Math.max(1,mount.clientWidth),h:Math.max(1,mount.clientHeight)};
+    renderer?.setSize(size.w,size.h,false);
+    // Preserve a deliberate zoom. Reframe idle studies when their workspace
+    // changes shape or when the floor drawing gives the canvas back its size.
+    const changed=old.w!==size.w||old.h!==size.h;
+    if(changed&&state.input.plot?.length>=3&&size.w>20&&size.h>20&&!activeReference&&state.mode==='orbit'&&camera.zoom===1&&!state.highlight){
+      if(cutParts)fitDesign();
+      else if(unitModel)fitUnit(true);
+      else if(state.view!=='section'&&(!old.w||old.w<20||Math.abs(old.w/old.h-size.w/size.h)>.055))fit();
+    }
+    frustum();redraw();
+  }
   function frustum(){const aspect=size.w/size.h;camera.left=-span*aspect/2;camera.right=span*aspect/2;camera.top=span/2;camera.bottom=-span/2;camera.updateProjectionMatrix();}
   function fit(scope='plot'){
     const overview=scope==='zone',pts=openRing(overview?state.data?.zone:state.input.plot),hasPlot=pts.length>=3,b=hasPlot?bounds(pts):[-12,-12,12,12];
     const x=(b[0]+b[2])/2,n=(b[1]+b[3])/2;
     const ext=Math.max(b[2]-b[0],b[3]-b[1],10);
     const isPlan=state.view==='plan', env=!overview && state.layers?.envelope && !isPlan;
-    span=Math.max(22,ext*(isPlan?1.92:1.42),ext*(isPlan?1.8:1.52)/Math.max(.48,size.w/size.h));
+    const aspect=Math.max(.4,size.w/size.h);
+    span=Math.max(12,ext*(isPlan?1.32:1.13),ext*(isPlan?1.35:1.32)/aspect);
     let y=isPlan||overview?0:Math.max(1,(state.result?.designs?.find(d=>d.id===state.designId)?.height||7)*.32);
+    // Frame projected corners, not the square bounding extent. A long site
+    // viewed across its width can fill the canvas without clipping the model.
+    let offsetX=0,offsetN=0;
+    if(hasPlot && !overview && state.mode==='orbit' && !env){
+      const selected=state.result?.designs?.find(d=>d.id===state.designId);
+      const dir=isPlan?new THREE.Vector3(0,1,.00015).normalize():orbitDirection;
+      const right=new THREE.Vector3(dir.z,0,-dir.x).normalize(),up=new THREE.Vector3().crossVectors(dir,right);
+      let loX=Infinity,hiX=-Infinity,loY=Infinity,hiY=-Infinity;
+      function include(p,h){
+        const v=new THREE.Vector3(p[0]-x,h-y,-p[1]+n);
+        const a=v.dot(right),b=v.dot(up);
+        loX=Math.min(loX,a);hiX=Math.max(hiX,a);loY=Math.min(loY,b);hiY=Math.max(hiY,b);
+      }
+      for(const p of pts)include(p,0);
+      for(const road of modelRoads(state.input,selected))for(const t of [0,road.edge.len])include(road.edge.at(t,-1.4),0);
+      if(!isPlan)for(const floor of selected?.floors||[])for(const p of floor.ring)include(p,floor.top);
+      const shift=right.clone().multiplyScalar((loX+hiX)/2).addScaledVector(up,(loY+hiY)/2);
+      offsetX=shift.x;offsetN=-shift.z;y+=shift.y;
+      span=Math.max(8,(hiY-loY)/(isPlan?.72:.79),(hiX-loX)/(isPlan?.73:.77)/aspect);
+    }
     if(env&&pts.length>2){
       const active=state.result?.designs?.find(d=>d.id===state.designId);
       const surfaces=joinedSurfaces(active?.envelope||state.result?.envelope);
@@ -577,14 +608,14 @@ export function createScene(host,callbacks={}) {
       const heights=planeSurfaces(surfaces,modelRoads(state.input,active),key).flatMap(({road,poly})=>poly[0].map(p=>planeHeight(road,p)));
       if(heights.length){const z=Math.max(...heights);span=Math.max(span,z*1.55);y=Math.max(y,z*.29);}
     }
-    controls.target.set(x,y,-n);camera.zoom=1;sectionZoom=1;frustum();
+    controls.target.set(x+offsetX,y,-n-offsetN);camera.zoom=1;sectionZoom=1;frustum();
     const direction=isPlan?new THREE.Vector3(0,1,.00015):orbitDirection;
     camera.position.copy(controls.target).addScaledVector(direction,Math.max(240,span*3));
-    camera.lookAt(controls.target);controls.update();updateShadowCenter(x,n,Math.max(72,Math.min(350,ext*3)));redraw();
+    camera.lookAt(controls.target);controls.update();updateShadowCenter(x,n,Math.max(34,Math.min(350,ext*1.6)));redraw();
   }
   function fitDesign(includeSiting=false){
     const selected=state.result?.designs?.find(d=>d.id===state.designId);
-    const floors=unitModel?unitPieces().map(p=>({ring:p.ring,bottom:p.bottom,top:p.top})):
+    const floors=cutParts?[...cutParts]:unitModel?unitPieces().map(p=>({ring:p.ring,bottom:p.bottom,top:p.top})):
       selected?.floors?.filter(f=>f.ring?.length>=3&&Number.isFinite(f.top)&&Number.isFinite(f.bottom))||[];
     if(!floors.length||state.view==='section'){fit();return false;}
     if(unitModel&&includeSiting&&state.unitScheme.approachRing?.length){
@@ -596,7 +627,7 @@ export function createScene(host,callbacks={}) {
     const rings=floors.flatMap(f=>f.ring),b=bounds(rings),x=(b[0]+b[2])/2,n=(b[1]+b[3])/2;
     const hi=Math.max(...floors.map(f=>f.top)),lo=Math.min(...floors.map(f=>f.bottom)),plan=state.view==='plan';
     const target=new THREE.Vector3(x,plan?0:(lo+hi)/2,-n);
-    const direction=plan?new THREE.Vector3(0,1,.00015).normalize():camera.position.clone().sub(controls.target).normalize();
+    const direction=plan?new THREE.Vector3(0,1,.00015).normalize():cutParts?new THREE.Vector3(-.76,2.12,.65).normalize():camera.position.clone().sub(controls.target).normalize();
     const right=new THREE.Vector3(direction.z,0,-direction.x).normalize(),up=new THREE.Vector3().crossVectors(direction,right);
     const extrema=[Infinity,Infinity,-Infinity,-Infinity],p=new THREE.Vector3();
     for(const floor of floors)for(const [east,north] of floor.ring)for(const z of [floor.bottom,floor.top]){
@@ -609,7 +640,7 @@ export function createScene(host,callbacks={}) {
     span=Math.max(8,(extrema[3]-extrema[1])/.68,(extrema[2]-extrema[0])/.72/(size.w/size.h));
     controls.target.copy(target);camera.zoom=1;frustum();
     camera.position.copy(target).addScaledVector(direction,Math.max(240,span*3));
-    camera.lookAt(target);controls.update();updateShadowCenter(x,n,Math.max(65,span*1.6));redraw();
+    camera.lookAt(target);controls.update();updateShadowCenter(x,n,Math.max(25,span*1.55));redraw();
     return true;
   }
   function fitUnit(includeGate=false){
@@ -668,7 +699,7 @@ export function createScene(host,callbacks={}) {
       const q=map(center(plot));ctx.beginPath();ctx.arc(q[0],q[1],4,0,Math.PI*2);ctx.fillStyle='#704622';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.3;ctx.stroke();
     }
   }
-  function updateShadowCenter(x,n,r){sun.target.position.set(x,0,-n);sun.position.set(x-110,160,-n-80);Object.assign(sun.shadow.camera,{left:-r,right:r,top:r,bottom:-r});sun.shadow.camera.updateProjectionMatrix();}
+  function updateShadowCenter(x,n,r){sun.target.position.set(x,0,-n);sun.position.set(x-100,155,-n-112);Object.assign(sun.shadow.camera,{left:-r,right:r,top:r,bottom:-r});sun.shadow.camera.updateProjectionMatrix();}
   function load(data){
     // Keep GPU buffers for unchanged tiles when a municipal window replaces local outlines.
     const previous=new Map(tiles.map(t=>[t.key,t])),blocks=new Map();
@@ -720,6 +751,10 @@ export function createScene(host,callbacks={}) {
       roof(soil,[r],.105,focus==='planting'?'#72a668':col.garden);
       if(focus==='planting')outline(edges,r,.117,'#547643');
     }
+    if(valid && d && !cutParts && state.view==='3d' && !editing && !focus && state.layers?.planting!==false){
+      const pt=([x,n,z])=>world([x,n],z);
+      for(const tree of planting(d))treeFaces(tree,(a,b,c,colour)=>tri(model,pt(a),pt(b),pt(c),colour));
+    }
     if(valid&&unitModel){
       for(const part of unitPieces()){
         const rings=[part.ring,...part.holes];
@@ -731,7 +766,21 @@ export function createScene(host,callbacks={}) {
       }
       if(state.unitScheme.approachRing?.length){roof(soil,[state.unitScheme.approachRing],.015,'#a6c8cc');outline(edges,state.unitScheme.approachRing,.023,'#477782');}
     }
-    if(valid)for(const floor of d?.floors||[])elevationProfile(floor,model,fine,['far','target','use','floor-open','road-height'].includes(focus),finishFor(d.id));
+    if(valid&&cutParts){
+      for(const part of cutParts){
+        const rings=[part.ring,...part.holes];
+        roof(model,rings,part.top,part.colour);
+        for(const ring of rings){
+          walls(model,ring,part.bottom,part.top,part.side);
+          if(part.top-part.bottom>.20)outline(fine,ring,part.top+.002,part.ink);
+        }
+      }
+    }
+    if(valid&&d)for(const [index,floor] of d.floors.entries()){
+      if(cutParts&&index>=state.floorIndex)break;
+      elevationProfile(floor,model,fine,['far','target','use','floor-open','road-height'].includes(focus),
+        finishFor(d.id),state.floorStudy,index,!cutParts&&state.view==='3d'&&index===d.floors.length-1,!!cutParts);
+    }
     if(plot.length>1) {
       const closed=(state.mode!=='draw'||state.editRing>=0)&&plot.length>2;
       outline(edges,plot,.165,valid||editing?col.border:'#a44535',closed);
@@ -885,6 +934,11 @@ export function createScene(host,callbacks={}) {
     parcelStroke.setAttribute('d',plan?[plot,...(state.input.holes||[])].map(r=>projectedPath(r,.18)).join(''):'');
     roofStroke.setAttribute('d',plan?(design?.floors||[]).flatMap(f=>[f.ring,...(f.holes||[])].map(r=>projectedPath(r,f.top))).join(''):'');
     roofStroke.style.stroke=finishFor(design?.id).trim;
+    const overlap=plan&&!ref&&focus==='city-placement'?cityOverlap(design):null;
+    for(const [parts,path,legend] of [[overlap?.plate,overlapGround,plateConflict],[overlap?.access,overlapAccess,accessConflict]]){
+      legend.hidden=!parts?.length;
+      path.setAttribute('d',parts?.flatMap(polygon=>polygon.map(r=>projectedPath(r,.23))).join('')??'');
+    }
     const reserved=mappedFootprints(),keep=keepMapped(state);
     const drawReserved=(plan||showing)&&(state.layers?.buildings!==false||showing)&&reserved.length>0;
     keptKey.hidden=!drawReserved;keptKey.textContent=keep?'Mapped existing':'Assumed removed';keptKey.className=keep?'y4-key-occupied':'y4-key-removed';
@@ -1037,20 +1091,35 @@ export function createScene(host,callbacks={}) {
       ctx.beginPath();ctx.moveTo(xy[0][0],xy[0][1]);for(const p of xy.slice(1))ctx.lineTo(p[0],p[1]);
       ctx.strokeStyle=colour;ctx.lineWidth=width;ctx.stroke();
     };
-    function enqueue(outer,low,high,caps,hero=false,holes=[],retained=false,unitPart=null){
+    function enqueue(outer,low,high,caps,hero=false,holes=[],retained=false,unitPart=null,floor=null,index=0){
       if(outer.length<3)return;
       const top=projected(outer,high),idDepth=center(outer);
       const key=project(idDepth,(low+high)/2)[2],faces=[];
+      const detail=hero&&floor&&state.view==='3d'?elevationFaces(floor,finish,state.floorStudy,index):null;
       if(high-low>.1 && state.view!=='plan')for(const ring of [outer,...holes]){
         const bot=projected(ring,low),cap=projected(ring,high);
         for(let i=0;i<ring.length;i++){
         const j=(i+1)%ring.length,dx=ring[j][0]-ring[i][0],dn=ring[j][1]-ring[i][1];
         const lit=(dx*.42+dn*.8)/(Math.hypot(dx,dn)||1);
-        faces.push({z:(cap[i][2]+cap[j][2])/2,p:[bot[i],bot[j],cap[j],cap[i]],fill:unitPart?unitPart.side:retained?'#af8170':hero?(lit>.1?finish.glass:finish.wall):(lit>.1?'#d5d8cb':'#c3cbbe')});
+        faces.push({detail:ring===outer?detail?.find(f=>f.i===i)?.items:null,z:(cap[i][2]+cap[j][2])/2,p:[bot[i],bot[j],cap[j],cap[i]],fill:unitPart?unitPart.side:retained?'#af8170':hero?(lit>.1?finish.glass:finish.wall):(lit>.1?'#d5d8cb':'#c3cbbe')});
         }
       }
       faces.sort((a,b)=>b.z-a.z);
-      meshQueue.push({key,draw:()=>{for(const f of faces)polygon(f.p,f.fill,unitPart?.ink??(hero?finish.line:'#bac3b5'),.6);polygon(top,caps,unitPart?.ink??(retained?retainedInk:hero?finish.trim:'#b0b9ac'),unitPart?.kind==='stair'?.55:.85,holes.map(r=>projected(r,high)));}});
+      meshQueue.push({key,draw:()=>{
+        for(const f of faces){
+          polygon(f.p,f.fill,unitPart?.ink??(hero?finish.line:'#bac3b5'),.6);
+          if(f.detail)for(const {c,points} of f.detail)polygon(points.map(([e,n,z])=>project([e,n],z)),c);
+        }
+        const opening=cutParts&&hero&&stairOpening(state.floorStudy,index+1);
+        polygon(top,caps,unitPart?.ink??(retained?retainedInk:hero?finish.trim:'#b0b9ac'),unitPart?.kind==='stair'?.55:.85,(opening?[...holes,opening]:holes).map(r=>projected(r,high)));
+        if(detail&&!cutParts){
+          const inner=index===state.floorStudy?.levels.length-1?roofInset(floor):setbackWell(state.floorStudy,index)?.map(state.floorStudy.frame.world);
+          if(inner){
+            polygon(top,'#f1ead9',finish.trim,.65,[projected(inner,high)]);
+            for(const part of roofDetails(state.floorStudy,index))polygon(projected(part.ring,part.top),part.colour);
+          }
+        }
+      }});
     }
     const pxPerM=size.w/(camera.right-camera.left)*camera.zoom;
     if(state.layers?.zone || state.highlight==='zone'){
@@ -1099,7 +1168,24 @@ export function createScene(host,callbacks={}) {
         if(state.unitScheme.approachRing?.length)polygon(projected(state.unitScheme.approachRing,.015),'#a6c8cc','#477782',1);
         for(const part of unitPieces())enqueue(part.ring,part.bottom,part.top,part.colour,false,part.holes,false,part);
       }
-      for(const f of d?.floors||[])enqueue(openRing(f.ring),f.bottom,f.top,finish.roof,true,(f.holes||[]).map(openRing));
+      for(const [index,f] of (d?.floors||[]).entries()){
+        if(cutParts&&index>=state.floorIndex)break;
+        enqueue(openRing(f.ring),f.bottom,f.top,finish.roof,true,(f.holes||[]).map(openRing),false,null,f,index);
+      }
+      if(d&&!cutParts&&state.view==='3d'&&state.mode==='orbit'&&!focus&&state.layers?.planting!==false){
+        for(const tree of planting(d)){
+          const triangles=[];
+          treeFaces(tree,(a,b,c,colour)=>{
+            const pts=[a,b,c].map(p=>project(p,p[2]));
+            triangles.push({pts,z:pts.reduce((sum,p)=>sum+p[2],0),colour});
+          });
+          triangles.sort((a,b)=>b.z-a.z);
+          meshQueue.push({key:project(tree.pos,tree.radius*1.9)[2],draw:()=>{
+            for(const {pts,colour} of triangles)polygon(pts,colour,colour,.45);
+          }});
+        }
+      }
+      if(cutParts)for(const part of cutParts)enqueue(part.ring,part.bottom,part.top,part.colour,false,part.holes,false,part);
     }
     if(plot.length>=2){
       const closed=state.mode!=='draw'||state.editRing>=0;
@@ -1154,6 +1240,8 @@ export function createScene(host,callbacks={}) {
     if(prev.unitScheme!==state.unitScheme||prev.unitFloor!==state.unitFloor){
       unitModel=state.unitScheme?buildUnitModel(state.unitScheme,state.unitFloor??0):null;
     }
+    cutParts=state.cutaway&&state.floorStudy?cutawayParts(state.floorStudy,state.floorIndex):null;
+    mount.dataset.cutaway=cutParts?String(state.floorIndex+1):'';
     mount.dataset.unitCase=unitModel?state.unitScheme.id:'';
     mount.dataset.unitFloor=unitModel?String(unitModel.active+1):'';
     const plot=openRing(state.input.plot);
@@ -1184,7 +1272,7 @@ export function createScene(host,callbacks={}) {
     if(first||changedSite){fit();first=false;}
     else if(prev.view!==state.view){
       if(state.view==='plan'){
-        if(prev.view==='3d')orbitDirection.copy(camera.position).sub(controls.target).normalize();
+        if(prev.view==='3d'&&!prev.cutaway)orbitDirection.copy(camera.position).sub(controls.target).normalize();
         const dist=Math.max(240,camera.position.distanceTo(controls.target));
         controls.target.y=0;camera.position.copy(controls.target).add(new THREE.Vector3(0,dist,.00015*dist));
         camera.lookAt(controls.target);controls.update();
@@ -1193,7 +1281,9 @@ export function createScene(host,callbacks={}) {
         camera.lookAt(controls.target);controls.update();
       }else sectionZoom=1;
     }
-    if(unitModel&&!prev.unitScheme)fitUnit(true);
+    if(cutParts&&(!prev.cutaway||prev.floorIndex!==state.floorIndex||prev.floorStudy!==state.floorStudy))fitDesign();
+    else if(prev.cutaway&&!cutParts)fit();
+    else if(unitModel&&!prev.unitScheme)fitUnit(true);
     else if(prev.unitScheme&&!isUnitView(state))fit();
     redraw();
   }

@@ -115,13 +115,41 @@
 .yv-show-rule{display:block}
 .yv-site-name{font-size:13px;margin:6px 0}.yv-building-details .yv-ledger-row{grid-template-columns:minmax(76px,.85fr) minmax(0,1.45fr)}
 .yv-disclosure .yv-building-details .yv-heading{display:none}
-.yv-evidence-scroll{overflow-x:auto;max-width:100%;margin-bottom:10px}
-.yv-evidence-scroll table{min-width:420px;table-layout:auto}
-.yv-evidence-scroll :is(th,td){text-align:left;vertical-align:top}
-.yv-evidence-scroll td:nth-child(3){white-space:normal;min-width:57px}
-.yv-evidence-scroll td:last-child{min-width:78px}
-.yv-evidence-scroll td a{display:block}
-.yv-evidence-basis{display:block;color:#596c62;font-size:10px}
+.side-dialog{scroll-padding-top:74px}
+.yv-nearby{scroll-margin-top:8px}
+.yv-find,.yv-result-count,.yv-record-pages,.yv-evidence-list tr{display:grid;align-items:start;gap:8px;min-width:0}
+.yv-find{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);margin-block:14px 4px}
+.yv-find label{font-size:12px;font-weight:600;display:grid;gap:4px;color:#405949;min-width:0}
+.yv-find input,.yv-find select{padding:7px 8px;font:400 14px/1.35 'DM Sans',sans-serif;border-radius:6px;width:100%;min-width:0;min-height:39px;color:#173d33;border:1px solid #bccdc3;background:white}
+.yv-find select{height:39px;appearance:auto;text-overflow:ellipsis}
+.yv-result-count,.yv-record-pages{grid-template-columns:1fr auto;align-items:center;margin:4px 0;min-height:36px;font-size:12px;color:#465f53}
+.yv-result-count button{font-size:13px;min-height:34px}
+.yv-record-pages{grid-template-columns:auto 1fr auto;text-align:center;gap:10px;margin-bottom:14px}
+.yv-record-pages button{border:1px solid #cad7ce;border-radius:6px;background:#fff;color:#21503e;padding:8px 12px;font-size:13px;font-weight:600}
+.yv-record-pages button:disabled{opacity:.5;cursor:default}
+.yv-evidence-list{margin-bottom:12px;min-width:0}
+.yv-evidence-list table,.yv-evidence-list tbody{display:block;width:100%;min-width:0}
+.yv-evidence-list thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap;overflow:hidden}
+.yv-evidence-list tbody tr{grid-template-columns:minmax(0,1fr) minmax(91px,.6fr);padding:13px 0;gap:2px 12px;border-top:1px solid #d9e2da}
+.yv-evidence-list tbody tr:last-child{border-bottom:1px solid #d9e2da}
+.yv-evidence-list .yv-table tbody td{display:block;padding:0;min-width:0;border:none;overflow-wrap:anywhere;text-align:left;font-size:13px;color:#455e52}
+.yv-evidence-list .yv-table td:first-child{font-size:14px;line-height:1.4;font-weight:620;color:var(--yv-ink)}
+.yv-evidence-list .yv-table td:nth-child(2){grid-column:1;grid-row:2;text-transform:capitalize}
+.yv-evidence-list .yv-table td:nth-child(3){grid-column:2;grid-row:1/3;text-align:right;font-size:14px;font-weight:620;color:var(--yv-ink)}
+.yv-evidence-basis{display:block;color:#53675b;font-size:11.5px;font-weight:400;line-height:1.35;margin-top:2px}
+.yv-evidence-list .yv-table tbody td:last-child{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;grid-column:1/-1;gap:1px 14px;margin-top:6px}
+.yv-evidence-list .yv-table td:last-child a{grid-column:1;max-width:100%;width:fit-content;text-align:left;font-size:12px}
+.yv-evidence-list .yv-table .reference-map-action{grid-column:2;grid-row:1/3;margin:0;background:#f4f8f3;border:1px solid #c7d8cd;border-radius:6px;min-height:36px;padding:6px 11px;font-size:13px}
+.yv-evidence-list .reference-map-action:hover,.yv-record-pages button:enabled:hover{background:#e9f2ea;border-color:#829c8a}
+@media(max-width:540px){
+  .yv-find input,.yv-find select{font-size:16px}
+  .yv-evidence-list .yv-table .reference-map-action{min-height:41px}
+}
+@media(max-width:350px){
+  .yv-find{grid-template-columns:1fr}
+  .yv-evidence-list .yv-table tbody td:last-child{gap:2px 8px}
+  .yv-evidence-list .yv-table .reference-map-action{padding-inline:7px}
+}
 .comparison-content .comparison-table[data-columns="6"]{min-width:790px}
 .comparison-content .comparison-table[data-columns="6"] tr>th:first-child{width:140px}
 .reference-map-action{display:block;cursor:pointer;background:transparent;border:0;border-bottom:1px solid #99b4a6;padding:2px 0;margin:5px 0 2px;color:#1e614b;font-family:inherit;font-size:12px;font-weight:600;line-height:1.4;text-align:left}.reference-map-action:focus-visible{outline:2px solid #43896c}.reference-map-action:hover{color:#103c2c;border-color:currentColor}

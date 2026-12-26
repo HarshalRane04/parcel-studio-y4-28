@@ -6,13 +6,17 @@
   "packageManager": "npm@11.17.0",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "vite build",
+    "build": "node scripts/render-project.mjs && vite build",
+    "project": "node scripts/render-project.mjs",
+    "booklet": "npm run project && uv run scripts/project-brief.py",
+    "cover": "npm run project && rsvg-convert public/project/cover.svg -o public/project/cover.png",
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --test src/engine.test.js tests/*.test.js"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "5.3.0",
     "@noble/hashes": "2.0.1",
+    "@tarikjabiri/dxf": "2.10.1",
     "earcut": "3.2.4",
     "lucide": "1.86.0",
     "polygon-clipping": "0.15.7",
